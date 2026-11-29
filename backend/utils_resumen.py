@@ -1,0 +1,556 @@
+from models import Competencia, ConfigNivel
+
+MODALIDADES_LISTA = ('EBA', 'EBR_PRIMARIA', 'EBR_SECUNDARIA')
+
+MODALIDAD_CONFIG = {
+    'EBA': {
+        'nombre': 'EBA Avanzado (4.º Grado)',
+        'nombre_corto': 'EBA · 4.º Grado',
+        'grados': ('CUARTO',),
+        'grado_defecto': 'CUARTO',
+        'areas': ('lectura', 'matematica'),
+        'nivel_institucion_label': 'Básica Alternativa - Avanzado',
+    },
+    'EBR_PRIMARIA': {
+        'nombre': 'EBR Primaria (2.º, 4.º y 6.º Grado)',
+        'nombre_corto': 'EBR Primaria',
+        'grados': ('SEGUNDO', 'CUARTO', 'SEXTO'),
+        'grado_defecto': 'CUARTO',
+        'areas': ('matematica', 'lectura'),
+        'nivel_institucion_label': 'Básica Regular - Primaria',
+    },
+    'EBR_SECUNDARIA': {
+        'nombre': 'EBR Secundaria (1.º a 5.º Grado)',
+        'nombre_corto': 'EBR Secundaria',
+        'grados': ('PRIMERO', 'SEGUNDO', 'TERCERO', 'CUARTO', 'QUINTO'),
+        'grado_defecto': 'PRIMERO',
+        'areas': ('matematica', 'lectura', 'escritura'),
+        'nivel_institucion_label': 'Básica Regular - Secundaria',
+    },
+}
+
+
+def parse_modalidad(valor, fallback='EBA'):
+    s = str(valor or '').strip()
+    return s if s in MODALIDADES_LISTA else fallback
+
+
+def grados_por_modalidad(modalidad):
+    return MODALIDAD_CONFIG[parse_modalidad(modalidad)]['grados']
+
+
+def areas_por_modalidad(modalidad):
+    return MODALIDAD_CONFIG[parse_modalidad(modalidad)]['areas']
+
+
+def areas_registro_por_modalidad(modalidad):
+    mod = parse_modalidad(modalidad)
+    if mod == 'EBR_SECUNDARIA':
+        return ('matematica', 'comunicacion')
+    return MODALIDAD_CONFIG[mod]['areas']
+
+
+def nivel_institucion_por_modalidad(modalidad):
+    return MODALIDAD_CONFIG[parse_modalidad(modalidad)]['nivel_institucion_label']
+
+
+def preguntas_por_defecto(area, grado='CUARTO', modalidad='EBA'):
+    if area == 'escritura':
+        return 6
+    if area == 'lectura':
+        return 16
+    mod = parse_modalidad(modalidad)
+    if mod == 'EBA':
+        return 28
+    if mod == 'EBR_PRIMARIA':
+        return 20
+    return 25
+
+
+def permite_parcial_area(_area, _usa_parcial=True):
+    return True
+
+
+def permite_omitida_area(_area):
+    return True
+
+
+def valor_por_defecto_area(_area):
+    return 'O'
+
+
+def normalizar_valor_area(_area, valor):
+    if valor in ('A', 'P', 'I', 'O'):
+        return valor
+    return 'O'
+
+
+def filtrar_competencias_por_modalidad(competencias, area, modalidad='EBA'):
+    if parse_modalidad(modalidad) != 'EBR_SECUNDARIA':
+        return []
+    return sorted(
+        [
+            c
+            for c in competencias
+            if c.area == area and (c.modalidad or 'EBR_SECUNDARIA') == 'EBR_SECUNDARIA'
+        ],
+        key=lambda c: c.orden,
+    )
+
+
+def sanitizar_mapa_preguntas(raw_mapa, modalidad, area, competencias=None):
+    mod = parse_modalidad(modalidad)
+    if mod != 'EBR_SECUNDARIA':
+        return None
+    if not isinstance(raw_mapa, dict):
+        return None
+
+    if competencias is None:
+        competencias = Competencia.query.all()
+    comp_validas = filtrar_competencias_por_modalidad(competencias, area, mod)
+    comp_ids = {c.id for c in comp_validas}
+
+    limpio = {}
+    for codigo, val in raw_mapa.items():
+        if not isinstance(val, dict):
+            continue
+        try:
+            comp_id = int(val.get('competencia_id'))
+        except (TypeError, ValueError):
+            continue
+        if comp_id not in comp_ids:
+            continue
+        limpio[str(codigo)] = {'competencia_id': comp_id, 'capacidad_id': None}
+
+    return limpio if limpio else None
+
+
+def generar_codigos_preguntas(evaluacion, competencias=None):
+    if competencias is None:
+        competencias = Competencia.query.all()
+
+    mod = parse_modalidad(getattr(evaluacion, 'modalidad', None))
+    comps_validas = filtrar_competencias_por_modalidad(competencias, evaluacion.area, mod)
+    comp_por_id = {c.id: c for c in comps_validas}
+    mapa_manual = (
+        evaluacion.mapa_preguntas
+        if mod == 'EBR_SECUNDARIA' and isinstance(evaluacion.mapa_preguntas, dict)
+        else {}
+    )
+
+    def buscar_competencia(codigo):
+        if mod != 'EBR_SECUNDARIA':
+            return None
+        asig = mapa_manual.get(codigo)
+        if not isinstance(asig, dict):
+            return None
+        try:
+            comp_id = int(asig.get('competencia_id'))
+        except (TypeError, ValueError):
+            return None
+        return comp_por_id.get(comp_id)
+
+    if evaluacion.area == 'escritura':
+        total = max(1, int(evaluacion.num_preguntas or 6))
+        lista = []
+        for i in range(1, total + 1):
+            cod = f'CRITERIO {i:02d}'
+            comp = buscar_competencia(cod)
+            lista.append({
+                'codigo': cod,
+                'etiqueta': cod,
+                'texto_num': None,
+                'titulo': None,
+                'competencia_id': comp.id if comp else None,
+                'competencia_nombre': comp.nombre if comp else None,
+                'capacidad_id': None,
+                'capacidad_nombre': None,
+            })
+        return lista
+
+    if evaluacion.area == 'lectura' and evaluacion.estructura_textos:
+        lista = []
+        for texto in evaluacion.estructura_textos:
+            t_num = int(texto.get('texto_num', 1))
+            cant = int(texto.get('num_preguntas', 5))
+            titulo = texto.get('titulo') or f'TEXTO {t_num:02d}'
+            for p in range(1, cant + 1):
+                cod = f'T{t_num}-P{p}'
+                comp = buscar_competencia(cod)
+                lista.append({
+                    'codigo': cod,
+                    'etiqueta': cod,
+                    'texto_num': t_num,
+                    'titulo': titulo,
+                    'competencia_id': comp.id if comp else None,
+                    'competencia_nombre': comp.nombre if comp else None,
+                    'capacidad_id': None,
+                    'capacidad_nombre': None,
+                })
+        return lista
+
+    default_n = preguntas_por_defecto(evaluacion.area, evaluacion.grado, mod)
+    total = max(1, int(evaluacion.num_preguntas or default_n))
+    lista = []
+    for i in range(1, total + 1):
+        cod = f'P{i}'
+        comp = buscar_competencia(cod)
+        lista.append({
+            'codigo': cod,
+            'etiqueta': cod,
+            'texto_num': None,
+            'titulo': None,
+            'competencia_id': comp.id if comp else None,
+            'competencia_nombre': comp.nombre if comp else None,
+            'capacidad_id': None,
+            'capacidad_nombre': None,
+        })
+    return lista
+
+
+def obtener_nivel_logro(pct, area, config_niveles):
+    rangos = sorted(
+        [c for c in config_niveles if c.area == area],
+        key=lambda x: x.porcentaje_min,
+    )
+    redondeado = round(pct)
+    for r in rangos:
+        if r.porcentaje_min <= redondeado <= r.porcentaje_max:
+            return r.nivel
+    if redondeado <= 25:
+        return 'PREVIO AL INICIO'
+    if redondeado <= 50:
+        return 'INICIO'
+    if redondeado <= 75:
+        return 'PROCESO'
+    return 'SATISFACTORIO'
+
+
+def calcular_resumen_evaluacion(
+    evaluacion,
+    config_niveles=None,
+    competencias=None,
+):
+    if config_niveles is None:
+        config_niveles = ConfigNivel.query.all()
+    if competencias is None:
+        competencias = Competencia.query.all()
+
+    mod = parse_modalidad(getattr(evaluacion, 'modalidad', None))
+    preguntas = generar_codigos_preguntas(evaluacion, competencias)
+    total_preg = len(preguntas)
+    estudiantes = sorted(evaluacion.estudiantes, key=lambda s: s.orden)
+
+    niveles = {
+        'PREVIO AL INICIO': 0,
+        'INICIO': 0,
+        'PROCESO': 0,
+        'SATISFACTORIO': 0,
+    }
+
+    global_a = global_p = global_i = global_o = 0
+    suma_adecuadas = 0
+    por_estudiante = []
+
+    mapa_resp_por_est = {}
+    for est in estudiantes:
+        mapa = {r.pregunta_codigo: r.valor for r in est.respuestas}
+        mapa_resp_por_est[est.id] = mapa
+
+        a = p = i = o = 0
+        for preg in preguntas:
+            val = normalizar_valor_area(
+                evaluacion.area,
+                mapa.get(preg['codigo'], 'O'),
+            )
+            if val == 'A':
+                a += 1
+            elif val == 'P':
+                p += 1
+            elif val == 'I':
+                i += 1
+            else:
+                o += 1
+
+        global_a += a
+        global_p += p
+        global_i += i
+        global_o += o
+        suma_adecuadas += a
+
+        pct = (a / total_preg * 100.0) if total_preg > 0 else 0.0
+        nivel = obtener_nivel_logro(pct, evaluacion.area, config_niveles)
+        if nivel in niveles:
+            niveles[nivel] += 1
+
+        por_estudiante.append({
+            'estudiante_id': est.id,
+            'orden': est.orden,
+            'apellidos_nombres': est.apellidos_nombres,
+            'adecuadas': a,
+            'parciales': p,
+            'inadecuadas': i,
+            'omitidas': o,
+            'porcentaje_adecuadas': round(pct, 1),
+            'nivel_logro': nivel,
+        })
+
+    n_est = len(estudiantes)
+    por_pregunta = []
+    for preg in preguntas:
+        a = p = i = o = 0
+        for est in estudiantes:
+            val = normalizar_valor_area(
+                evaluacion.area,
+                mapa_resp_por_est[est.id].get(preg['codigo'], 'O'),
+            )
+            if val == 'A':
+                a += 1
+            elif val == 'P':
+                p += 1
+            elif val == 'I':
+                i += 1
+            else:
+                o += 1
+
+        pct_logro = (a / n_est * 100.0) if n_est > 0 else 0.0
+        por_pregunta.append({
+            'codigo': preg['codigo'],
+            'etiqueta': preg['etiqueta'],
+            'texto_num': preg['texto_num'],
+            'competencia_id': preg['competencia_id'],
+            'competencia_nombre': preg['competencia_nombre'],
+            'capacidad_id': None,
+            'capacidad_nombre': None,
+            'adecuadas': a,
+            'parciales': p,
+            'inadecuadas': i,
+            'omitidas': o,
+            'total_respuestas': n_est,
+            'porcentaje_logro': round(pct_logro, 1),
+        })
+
+    por_texto = []
+    if evaluacion.area == 'lectura' and evaluacion.estructura_textos:
+        for t in evaluacion.estructura_textos:
+            t_num = int(t.get('texto_num', 1))
+            cant = int(t.get('num_preguntas', 5))
+            items_t = [pq for pq in por_pregunta if pq['texto_num'] == t_num]
+            ad = sum(x['adecuadas'] for x in items_t)
+            pa = sum(x['parciales'] for x in items_t)
+            ina = sum(x['inadecuadas'] for x in items_t)
+            om = sum(x['omitidas'] for x in items_t)
+            denom = cant * n_est
+            por_texto.append({
+                'texto_num': t_num,
+                'titulo': t.get('titulo') or f'TEXTO {t_num:02d}',
+                'num_preguntas': cant,
+                'adecuadas': ad,
+                'parciales': pa,
+                'inadecuadas': ina,
+                'omitidas': om,
+                'porcentaje_logro': round((ad / denom * 100.0) if denom > 0 else 0.0, 1),
+            })
+
+    por_competencia = []
+    comps_area = filtrar_competencias_por_modalidad(competencias, evaluacion.area, mod)
+    for comp in comps_area:
+        items_c = [pq for pq in por_pregunta if pq['competencia_id'] == comp.id]
+        ad = sum(x['adecuadas'] for x in items_c)
+        pa = sum(x['parciales'] for x in items_c)
+        ina = sum(x['inadecuadas'] for x in items_c)
+        om = sum(x['omitidas'] for x in items_c)
+        tot = ad + pa + ina + om
+        por_competencia.append({
+            'competencia_id': comp.id,
+            'orden': comp.orden,
+            'nombre': comp.nombre,
+            'adecuadas': ad,
+            'parciales': pa,
+            'inadecuadas': ina,
+            'omitidas': om,
+            'total': tot,
+            'adecuadas_pct': round((ad / tot * 100.0) if tot > 0 else 0.0, 1),
+            'parciales_pct': round((pa / tot * 100.0) if tot > 0 else 0.0, 1),
+            'inadecuadas_pct': round((ina / tot * 100.0) if tot > 0 else 0.0, 1),
+            'omitidas_pct': round((om / tot * 100.0) if tot > 0 else 0.0, 1),
+        })
+
+    total_celdas = n_est * total_preg
+    prom_adecuadas = (suma_adecuadas / n_est) if n_est > 0 else 0.0
+    prom_adecuadas_pct = (prom_adecuadas / total_preg * 100.0) if total_preg > 0 else 0.0
+    participacion_pct = min(
+        100.0,
+        (evaluacion.evaluados / evaluacion.matriculados * 100.0)
+        if evaluacion.matriculados > 0
+        else 0.0,
+    )
+
+    dificiles = sorted(por_pregunta, key=lambda x: x['porcentaje_logro'])[:3]
+    faciles = sorted(por_pregunta, key=lambda x: -x['porcentaje_logro'])[:3]
+
+    return {
+        'evaluacion_id': evaluacion.id,
+        'total_estudiantes_registrados': n_est,
+        'total_preguntas': total_preg,
+        'participacion_pct': round(participacion_pct, 1),
+        'promedio_adecuadas': round(prom_adecuadas, 1),
+        'promedio_adecuadas_pct': round(prom_adecuadas_pct, 1),
+        'totales_globales': {
+            'adecuadas': global_a,
+            'parciales': global_p,
+            'inadecuadas': global_i,
+            'omitidas': global_o,
+            'total_celdas': total_celdas,
+            'adecuadas_pct': round((global_a / total_celdas * 100.0) if total_celdas > 0 else 0.0, 1),
+            'parciales_pct': round((global_p / total_celdas * 100.0) if total_celdas > 0 else 0.0, 1),
+            'inadecuadas_pct': round((global_i / total_celdas * 100.0) if total_celdas > 0 else 0.0, 1),
+            'omitidas_pct': round((global_o / total_celdas * 100.0) if total_celdas > 0 else 0.0, 1),
+        },
+        'niveles': niveles,
+        'por_estudiante': por_estudiante,
+        'por_pregunta': por_pregunta,
+        'por_texto': por_texto,
+        'por_competencia': por_competencia,
+        'por_capacidad': [],
+        'preguntas_mas_dificiles': dificiles,
+        'preguntas_mas_faciles': faciles,
+    }
+
+
+def consolidar_bloques(items, competencias=None, modalidad='EBA'):
+    if competencias is None:
+        competencias = Competencia.query.all()
+
+    mod = parse_modalidad(modalidad)
+    grados_mod = grados_por_modalidad(mod)
+    areas_mod = areas_por_modalidad(mod)
+
+    resultado = {}
+    for area in areas_mod:
+        resultado[area] = {}
+        comps_area = filtrar_competencias_por_modalidad(competencias, area, mod)
+
+        for grado in grados_mod:
+            sub = [
+                it
+                for it in items
+                if it['evaluacion']['area'] == area
+                and it['evaluacion']['grado'] == grado
+                and (it['evaluacion'].get('modalidad') or 'EBA') == mod
+            ]
+            ad = pa = ina = om = 0
+            previo = inicio = proceso = satisf = 0
+            matriculados = evaluados = preguntas_max = 0
+            preg_map = {}
+
+            comp_map = {
+                comp.id: {
+                    'competencia_id': comp.id,
+                    'orden': comp.orden,
+                    'nombre': comp.nombre,
+                    'adecuadas': 0,
+                    'parciales': 0,
+                    'inadecuadas': 0,
+                    'omitidas': 0,
+                    'total': 0,
+                    'adecuadas_pct': 0.0,
+                    'parciales_pct': 0.0,
+                    'inadecuadas_pct': 0.0,
+                    'omitidas_pct': 0.0,
+                }
+                for comp in comps_area
+            }
+
+            for it in sub:
+                ev = it['evaluacion']
+                res = it['resumen']
+                g = res['totales_globales']
+                n = res['niveles']
+                matriculados += ev['matriculados']
+                evaluados += res['total_estudiantes_registrados']
+                preguntas_max = max(preguntas_max, res['total_preguntas'])
+
+                ad += g['adecuadas']
+                pa += g['parciales']
+                ina += g['inadecuadas']
+                om += g['omitidas']
+                previo += n['PREVIO AL INICIO']
+                inicio += n['INICIO']
+                proceso += n['PROCESO']
+                satisf += n['SATISFACTORIO']
+
+                for pq in res['por_pregunta']:
+                    cod = pq['codigo']
+                    if cod not in preg_map:
+                        preg_map[cod] = dict(pq)
+                    else:
+                        prev = preg_map[cod]
+                        prev['adecuadas'] += pq['adecuadas']
+                        prev['parciales'] += pq['parciales']
+                        prev['inadecuadas'] += pq['inadecuadas']
+                        prev['omitidas'] += pq['omitidas']
+                        prev['total_respuestas'] += pq['total_respuestas']
+                        prev['porcentaje_logro'] = round(
+                            (prev['adecuadas'] / prev['total_respuestas'] * 100.0)
+                            if prev['total_respuestas'] > 0
+                            else 0.0,
+                            1,
+                        )
+
+                for rc in res['por_competencia']:
+                    prev_c = comp_map.get(rc['competencia_id'])
+                    if prev_c:
+                        prev_c['adecuadas'] += rc['adecuadas']
+                        prev_c['parciales'] += rc['parciales']
+                        prev_c['inadecuadas'] += rc['inadecuadas']
+                        prev_c['omitidas'] += rc['omitidas']
+                        prev_c['total'] += rc['total']
+
+            por_comp = []
+            for comp in comps_area:
+                c = comp_map[comp.id]
+                ctot = c['total']
+                c['adecuadas_pct'] = round((c['adecuadas'] / ctot * 100.0) if ctot > 0 else 0.0, 1)
+                c['parciales_pct'] = round((c['parciales'] / ctot * 100.0) if ctot > 0 else 0.0, 1)
+                c['inadecuadas_pct'] = round((c['inadecuadas'] / ctot * 100.0) if ctot > 0 else 0.0, 1)
+                c['omitidas_pct'] = round((c['omitidas'] / ctot * 100.0) if ctot > 0 else 0.0, 1)
+                por_comp.append(c)
+
+            tot_celdas = ad + pa + ina + om
+            tot_niv = previo + inicio + proceso + satisf
+
+            resultado[area][grado] = {
+                'area': area,
+                'grado': grado,
+                'fichas_count': len(sub),
+                'matriculados': matriculados,
+                'evaluados': evaluados,
+                'preguntas_max': preguntas_max or preguntas_por_defecto(area, grado, mod),
+                'adecuadas': ad,
+                'parciales': pa,
+                'inadecuadas': ina,
+                'omitidas': om,
+                'total_celdas': tot_celdas,
+                'adecuadas_pct': round((ad / tot_celdas * 100.0) if tot_celdas > 0 else 0.0, 1),
+                'parciales_pct': round((pa / tot_celdas * 100.0) if tot_celdas > 0 else 0.0, 1),
+                'inadecuadas_pct': round((ina / tot_celdas * 100.0) if tot_celdas > 0 else 0.0, 1),
+                'omitidas_pct': round((om / tot_celdas * 100.0) if tot_celdas > 0 else 0.0, 1),
+                'niveles': {
+                    'PREVIO AL INICIO': previo,
+                    'INICIO': inicio,
+                    'PROCESO': proceso,
+                    'SATISFACTORIO': satisf,
+                },
+                'niveles_pct': {
+                    'PREVIO AL INICIO': round((previo / tot_niv * 100.0) if tot_niv > 0 else 0.0, 1),
+                    'INICIO': round((inicio / tot_niv * 100.0) if tot_niv > 0 else 0.0, 1),
+                    'PROCESO': round((proceso / tot_niv * 100.0) if tot_niv > 0 else 0.0, 1),
+                    'SATISFACTORIO': round((satisf / tot_niv * 100.0) if tot_niv > 0 else 0.0, 1),
+                },
+                'por_pregunta': list(preg_map.values()),
+                'por_competencia': por_comp,
+                'por_capacidad': [],
+            }
+
+    return resultado

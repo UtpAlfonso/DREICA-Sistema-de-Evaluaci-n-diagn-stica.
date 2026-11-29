@@ -1,0 +1,462 @@
+export type ModalidadEducativa = 'EBA' | 'EBR_PRIMARIA' | 'EBR_SECUNDARIA';
+export type RolUsuario = 'docente' | 'directivo' | 'ugel' | 'admin';
+export type AreaEvaluacion = 'matematica' | 'lectura' | 'escritura';
+export type AreaUsuario = AreaEvaluacion | 'comunicacion';
+export type GradoEscolar =
+  | 'PRIMERO'
+  | 'SEGUNDO'
+  | 'TERCERO'
+  | 'CUARTO'
+  | 'QUINTO'
+  | 'SEXTO';
+export type EstadoFicha = 'borrador' | 'enviado';
+
+// A = ✔ (Adecuada), P = · (Parcial), I = X (Inadecuada), O = - (Omitida)
+export type ValorRespuesta = 'A' | 'P' | 'I' | 'O';
+
+export type NivelLogroNombre =
+  | 'PREVIO AL INICIO'
+  | 'INICIO'
+  | 'PROCESO'
+  | 'SATISFACTORIO';
+
+export const MODALIDADES_LISTA: ModalidadEducativa[] = [
+  'EBA',
+  'EBR_PRIMARIA',
+  'EBR_SECUNDARIA',
+];
+
+export interface ModalidadConfig {
+  id: ModalidadEducativa;
+  nombre: string;
+  nombreCorto: string;
+  subtitulo: string;
+  descripcion: string;
+  grados: GradoEscolar[];
+  gradoDefecto: GradoEscolar;
+  areas: AreaEvaluacion[];
+  tieneEscritura: boolean;
+  usaCapacidadesMatematica: boolean;
+  etiquetaComunicacion: boolean;
+  nivelInstitucionLabel: string;
+}
+
+export const MODALIDADES_CONFIG: Record<ModalidadEducativa, ModalidadConfig> = {
+  EBA: {
+    id: 'EBA',
+    nombre: 'EBA Avanzado (4.º Grado)',
+    nombreCorto: 'EBA · 4.º Grado',
+    subtitulo: 'Educación Básica Alternativa',
+    descripcion:
+      'Modalidad exclusiva de 4.º grado en Comprensión Lectora y Matemática (Adecuadas, Parciales, Inadecuadas y Omitidas).',
+    grados: ['CUARTO'],
+    gradoDefecto: 'CUARTO',
+    areas: ['lectura', 'matematica'],
+    tieneEscritura: false,
+    usaCapacidadesMatematica: false,
+    etiquetaComunicacion: false,
+    nivelInstitucionLabel: 'Básica Alternativa - Avanzado',
+  },
+  EBR_PRIMARIA: {
+    id: 'EBR_PRIMARIA',
+    nombre: 'EBR Primaria (2.º, 4.º y 6.º Grado)',
+    nombreCorto: 'EBR Primaria',
+    subtitulo: 'Educación Básica Regular · Nivel Primaria',
+    descripcion:
+      'Evaluación diagnóstica en 2.º, 4.º y 6.º grado para Matemática y Comprensión Lectora (Adecuadas, Parciales, Inadecuadas y Omitidas).',
+    grados: ['SEGUNDO', 'CUARTO', 'SEXTO'],
+    gradoDefecto: 'CUARTO',
+    areas: ['matematica', 'lectura'],
+    tieneEscritura: false,
+    usaCapacidadesMatematica: false,
+    etiquetaComunicacion: false,
+    nivelInstitucionLabel: 'Básica Regular - Primaria',
+  },
+  EBR_SECUNDARIA: {
+    id: 'EBR_SECUNDARIA',
+    nombre: 'EBR Secundaria (1.º a 5.º Grado)',
+    nombreCorto: 'EBR Secundaria',
+    subtitulo: 'Educación Básica Regular · Nivel Secundaria',
+    descripcion:
+      'Grados 1.º a 5.º: Matemática (4 competencias), Lectura (3 capacidades) y Escritura (3 capacidades) asignadas por el docente.',
+    grados: ['PRIMERO', 'SEGUNDO', 'TERCERO', 'CUARTO', 'QUINTO'],
+    gradoDefecto: 'PRIMERO',
+    areas: ['matematica', 'lectura', 'escritura'],
+    tieneEscritura: true,
+    usaCapacidadesMatematica: false,
+    etiquetaComunicacion: true,
+    nivelInstitucionLabel: 'Básica Regular - Secundaria',
+  },
+};
+
+export const GRADOS_POR_MODALIDAD: Record<ModalidadEducativa, GradoEscolar[]> = {
+  EBA: MODALIDADES_CONFIG.EBA.grados,
+  EBR_PRIMARIA: MODALIDADES_CONFIG.EBR_PRIMARIA.grados,
+  EBR_SECUNDARIA: MODALIDADES_CONFIG.EBR_SECUNDARIA.grados,
+};
+
+export const AREAS_POR_MODALIDAD: Record<ModalidadEducativa, AreaEvaluacion[]> = {
+  EBA: MODALIDADES_CONFIG.EBA.areas,
+  EBR_PRIMARIA: MODALIDADES_CONFIG.EBR_PRIMARIA.areas,
+  EBR_SECUNDARIA: MODALIDADES_CONFIG.EBR_SECUNDARIA.areas,
+};
+
+export const GRADOS_EBA: GradoEscolar[] = ['CUARTO'];
+
+export const TODOS_LOS_GRADOS: GradoEscolar[] = [
+  'PRIMERO',
+  'SEGUNDO',
+  'TERCERO',
+  'CUARTO',
+  'QUINTO',
+  'SEXTO',
+];
+
+export const SECCIONES_DISPONIBLES = [
+  'ÚNICA',
+  'A',
+  'B',
+  'C',
+  'D',
+  'E',
+  'F',
+  'G',
+  'H',
+] as const;
+
+export interface Usuario {
+  id: number;
+  nombre: string;
+  correo: string;
+  rol: RolUsuario;
+  modalidad?: ModalidadEducativa | null;
+  codigo_modular: string | null;
+  area: AreaUsuario | null;
+  ugel_asignada: string | null;
+  creado_en: string;
+}
+
+export interface Institucion {
+  codigo_modular: string;
+  nombre: string;
+  modalidad?: ModalidadEducativa;
+  nivel_modalidad: string;
+  gestion: string;
+  tipo_ie: 'PÚBLICA' | 'PRIVADA';
+  direccion: string;
+  departamento: string;
+  provincia: string;
+  distrito: string;
+  ugel: string;
+  centro_poblado: string;
+  codigo_local: string;
+}
+
+export interface Competencia {
+  id: number;
+  area: AreaEvaluacion;
+  orden: number;
+  nombre: string;
+  modalidad?: ModalidadEducativa | 'TODAS';
+  descripcion?: string;
+}
+
+export interface Capacidad {
+  id: number;
+  competencia_id: number;
+  orden: number;
+  nombre: string;
+  descripcion: string;
+}
+
+export interface PlantillaPregunta {
+  id: number;
+  modalidad?: ModalidadEducativa;
+  area: AreaEvaluacion;
+  grado: GradoEscolar;
+  codigo_pregunta: string;
+  texto_nro: number | null;
+  competencia_id: number;
+  capacidad_id?: number | null;
+}
+
+export interface EstructuraTexto {
+  texto_num: number;
+  titulo: string;
+  num_preguntas: number; // 5 or 6
+}
+
+export interface ConfigNivel {
+  id: number;
+  area: AreaEvaluacion;
+  nivel: NivelLogroNombre;
+  porcentaje_min: number;
+  porcentaje_max: number;
+}
+
+export interface SistemaConfig {
+  habilitar_escritura: boolean;
+}
+
+export interface Estudiante {
+  id: number;
+  evaluacion_id: number;
+  orden: number;
+  apellidos_nombres: string;
+  respuestas: Record<string, ValorRespuesta>;
+}
+
+export interface AsignacionPreguntaDocente {
+  competencia_id: number;
+  capacidad_id?: number | null;
+}
+
+export interface Evaluacion {
+  id: number;
+  usuario_id: number;
+  modalidad?: ModalidadEducativa;
+  codigo_modular: string;
+  institucion?: Institucion;
+  grado: GradoEscolar;
+  seccion: string;
+  area: AreaEvaluacion;
+  usa_parcial: boolean;
+  matriculados: number;
+  evaluados: number;
+  docente_aplicador: string;
+  observacion: string;
+  num_preguntas: number;
+  estructura_textos: EstructuraTexto[] | null;
+  mapa_preguntas?: Record<string, AsignacionPreguntaDocente> | null;
+  estado: EstadoFicha;
+  pdf_url: string | null;
+  pdf_nombre: string | null;
+  pdf_tamano: number | null;
+  pdf_actualizado_en?: string | null;
+  creado_en: string;
+  actualizado_en: string;
+  estudiantes?: Estudiante[];
+}
+
+export interface FichaIEGrado {
+  id?: number;
+  modalidad?: ModalidadEducativa;
+  codigo_modular: string;
+  usuario_id?: number;
+  grado: GradoEscolar;
+  secciones: number;
+  matriculados: number;
+  evaluados: number;
+  director_nombre: string;
+  observacion: string;
+  estado: EstadoFicha;
+}
+
+export interface PreguntaDefinicion {
+  codigo: string;
+  etiqueta: string;
+  texto_num?: number;
+  texto_titulo?: string;
+  competencia_id?: number;
+  competencia_nombre?: string;
+  capacidad_id?: number;
+  capacidad_nombre?: string;
+}
+
+export interface ResumenEstudiante {
+  estudiante_id: number;
+  orden: number;
+  apellidos_nombres: string;
+  adecuadas: number;
+  parciales: number;
+  inadecuadas: number;
+  omitidas: number;
+  porcentaje_adecuadas: number;
+  nivel_logro: NivelLogroNombre;
+}
+
+export interface ResumenPregunta {
+  codigo: string;
+  etiqueta: string;
+  texto_num?: number;
+  competencia_id?: number;
+  competencia_nombre?: string;
+  capacidad_id?: number;
+  capacidad_nombre?: string;
+  adecuadas: number;
+  parciales: number;
+  inadecuadas: number;
+  omitidas: number;
+  total_respuestas: number;
+  porcentaje_logro: number;
+}
+
+export interface ResumenTexto {
+  texto_num: number;
+  titulo: string;
+  num_preguntas: number;
+  adecuadas: number;
+  parciales: number;
+  inadecuadas: number;
+  omitidas: number;
+  porcentaje_logro: number;
+}
+
+export interface ResumenCompetencia {
+  competencia_id: number;
+  orden: number;
+  nombre: string;
+  adecuadas: number;
+  parciales: number;
+  inadecuadas: number;
+  omitidas: number;
+  total: number;
+  adecuadas_pct: number;
+  parciales_pct: number;
+  inadecuadas_pct: number;
+  omitidas_pct: number;
+}
+
+export interface ResumenCapacidad {
+  capacidad_id: number;
+  competencia_id: number;
+  competencia_nombre: string;
+  orden: number;
+  nombre: string;
+  adecuadas: number;
+  parciales: number;
+  inadecuadas: number;
+  omitidas: number;
+  total: number;
+  adecuadas_pct: number;
+  parciales_pct: number;
+  inadecuadas_pct: number;
+  omitidas_pct: number;
+}
+
+export interface ConteoNiveles {
+  'PREVIO AL INICIO': number;
+  INICIO: number;
+  PROCESO: number;
+  SATISFACTORIO: number;
+}
+
+export interface ResumenEvaluacion {
+  evaluacion_id: number;
+  total_estudiantes_registrados: number;
+  total_preguntas: number;
+  participacion_pct: number;
+  promedio_adecuadas: number;
+  promedio_adecuadas_pct: number;
+  totales_globales: {
+    adecuadas: number;
+    parciales: number;
+    inadecuadas: number;
+    omitidas: number;
+    total_celdas: number;
+    adecuadas_pct: number;
+    parciales_pct: number;
+    inadecuadas_pct: number;
+    omitidas_pct: number;
+  };
+  niveles: ConteoNiveles;
+  por_estudiante: ResumenEstudiante[];
+  por_pregunta: ResumenPregunta[];
+  por_texto: ResumenTexto[];
+  por_competencia: ResumenCompetencia[];
+  por_capacidad: ResumenCapacidad[];
+  preguntas_mas_dificiles: ResumenPregunta[];
+  preguntas_mas_faciles: ResumenPregunta[];
+}
+
+export interface ConsolidadoItem {
+  evaluacion: Evaluacion;
+  institucion: Institucion;
+  resumen: ResumenEvaluacion;
+}
+
+export const SIMBOLO_RESPUESTA: Record<
+  ValorRespuesta,
+  {
+    simbolo: string;
+    nombre: string;
+    atajo: string;
+    bgClass: string;
+    textClass: string;
+    borderClass: string;
+  }
+> = {
+  A: {
+    simbolo: '✔',
+    nombre: 'Adecuada',
+    atajo: '1',
+    bgClass: 'bg-emerald-50 hover:bg-emerald-100',
+    textClass: 'text-emerald-800 font-semibold',
+    borderClass: 'border-emerald-300',
+  },
+  I: {
+    simbolo: 'X',
+    nombre: 'Inadecuada',
+    atajo: '2',
+    bgClass: 'bg-red-50 hover:bg-red-100',
+    textClass: 'text-red-800 font-semibold',
+    borderClass: 'border-red-300',
+  },
+  O: {
+    simbolo: '-',
+    nombre: 'Omitida',
+    atajo: '3',
+    bgClass: 'bg-slate-100 hover:bg-slate-200',
+    textClass: 'text-slate-700 font-semibold',
+    borderClass: 'border-slate-300',
+  },
+  P: {
+    simbolo: '·',
+    nombre: 'Parcial',
+    atajo: '4',
+    bgClass: 'bg-amber-50 hover:bg-amber-100',
+    textClass: 'text-amber-800 font-bold',
+    borderClass: 'border-amber-300',
+  },
+};
+
+// Paleta fija oficial para todos los gráficos
+export const PALETA_RESPUESTAS = {
+  adecuadas: '#16A34A', // Verde
+  parciales: '#EAB308', // Amarillo
+  inadecuadas: '#DC2626', // Rojo
+  omitidas: '#94A3B8', // Gris
+};
+
+export const PALETA_NIVELES: Record<NivelLogroNombre, string> = {
+  'PREVIO AL INICIO': '#DC2626', // Rojo
+  INICIO: '#EA580C', // Naranja
+  PROCESO: '#EAB308', // Amarillo
+  SATISFACTORIO: '#16A34A', // Verde
+};
+
+export const COLORES_NIVEL: Record<
+  NivelLogroNombre,
+  { bg: string; text: string; hex: string }
+> = {
+  'PREVIO AL INICIO': {
+    bg: 'bg-red-50',
+    text: 'text-red-800',
+    hex: '#DC2626',
+  },
+  INICIO: {
+    bg: 'bg-orange-50',
+    text: 'text-orange-800',
+    hex: '#EA580C',
+  },
+  PROCESO: {
+    bg: 'bg-yellow-50',
+    text: 'text-yellow-800',
+    hex: '#EAB308',
+  },
+  SATISFACTORIO: {
+    bg: 'bg-emerald-50',
+    text: 'text-emerald-800',
+    hex: '#16A34A',
+  },
+};
