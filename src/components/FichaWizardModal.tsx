@@ -84,7 +84,11 @@ export const FichaWizardModal: React.FC<FichaWizardModalProps> = ({
   const areasDisponibles = AREAS_POR_MODALIDAD[modalidad];
   const codigosCatalogo = CODIGOS_POR_MODALIDAD[modalidad];
 
-  const tieneEstudiantes = Boolean(fichaEditar?.estudiantes?.length);
+  const totalEstudiantesEditar =
+    fichaEditar?.total_estudiantes_registrados ??
+    fichaEditar?.estudiantes?.length ??
+    0;
+  const tieneEstudiantes = totalEstudiantesEditar > 0;
   const areasBaseUsuario: AreaEvaluacion[] =
     areaUsuario === 'comunicacion'
       ? areasDisponibles.filter((a) => a === 'lectura' || a === 'escritura')
@@ -244,9 +248,9 @@ export const FichaWizardModal: React.FC<FichaWizardModalProps> = ({
         );
         return false;
       }
-      if (fichaEditar?.estudiantes && eva < fichaEditar.estudiantes.length) {
+      if (totalEstudiantesEditar > 0 && eva < totalEstudiantesEditar) {
         setErrorPaso(
-          `Ya hay ${fichaEditar.estudiantes.length} estudiantes registrados en esta ficha.`
+          `Ya hay ${totalEstudiantesEditar} estudiantes registrados en esta ficha.`
         );
         return false;
       }

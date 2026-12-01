@@ -1,12 +1,14 @@
 from flask import Blueprint, jsonify, request
 from flask_jwt_extended import get_jwt, get_jwt_identity, jwt_required
 from extensions import db
-from models import Competencia, ConfigNivel, Evaluacion, FichaIE, Institucion
+from models import Evaluacion, FichaIE, Institucion
 from utils_resumen import (
     areas_por_modalidad,
-    calcular_resumen_evaluacion,
     consolidar_bloques,
     grados_por_modalidad,
+    obtener_competencias_cacheadas,
+    obtener_config_niveles_cacheados,
+    obtener_o_calcular_resumen,
     parse_modalidad,
 )
 
@@ -114,16 +116,25 @@ def _build_consolidado_ie(codigo):
         .all()
     )
 
-    config_niveles = ConfigNivel.query.all()
-    competencias = Competencia.query.all()
+    config_niveles = obtener_config_niveles_cacheados()
+    competencias = obtener_competencias_cacheadas()
 
     items = []
+    hubo_cambios = False
     for ev in evals:
+        resumen, modificado = obtener_o_calcular_resumen(
+            ev, config_niveles, competencias
+        )
+        if modificado:
+            hubo_cambios = True
         items.append({
-            'evaluacion': ev.to_dict(include_estudiantes=True),
+            'evaluacion': ev.to_dict(include_estudiantes=False),
             'institucion': inst.to_dict() if inst else None,
-            'resumen': calcular_resumen_evaluacion(ev, config_niveles, competencias),
+            'resumen': resumen,
         })
+
+    if hubo_cambios:
+        db.session.commit()
 
     bloques = consolidar_bloques(items, competencias, modalidad)
     fichas_ie = [

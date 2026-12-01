@@ -1,10 +1,12 @@
 import bcrypt
 from flask import Blueprint, jsonify, request
 from flask_jwt_extended import get_jwt, jwt_required
+from cache_utils import cache_get, cache_invalidate
 from extensions import db
 from models import (
     Competencia,
     ConfigNivel,
+    Evaluacion,
     Institucion,
     PlantillaPregunta,
     SistemaConfig,
@@ -24,10 +26,15 @@ def _solo_admin():
 @admin_bp.get('/sistema/config')
 @jwt_required()
 def obtener_sistema_config():
-    cfg = db.session.get(SistemaConfig, 'habilitar_escritura')
-    return jsonify({
-        'habilitar_escritura': (cfg.valor.lower() == 'true') if cfg else True,
-    }), 200
+    habilitar = cache_get(
+        'sistema_config:habilitar_escritura',
+        lambda: (
+            (cfg.valor.lower() == 'true')
+            if (cfg := db.session.get(SistemaConfig, 'habilitar_escritura'))
+            else True
+        ),
+    )
+    return jsonify({'habilitar_escritura': habilitar}), 200
 
 
 @admin_bp.put('/admin/sistema-config')
@@ -47,6 +54,7 @@ def actualizar_sistema_config():
         else:
             cfg.valor = val
         db.session.commit()
+        cache_invalidate('sistema_config:habilitar_escritura')
 
     cfg = db.session.get(SistemaConfig, 'habilitar_escritura')
     return jsonify({
@@ -57,12 +65,16 @@ def actualizar_sistema_config():
 @admin_bp.get('/competencias')
 @jwt_required()
 def listar_competencias():
-    lista = (
-        Competencia.query.filter_by(modalidad='EBR_SECUNDARIA')
-        .order_by(Competencia.id.asc())
-        .all()
+    lista = cache_get(
+        'competencias:dict',
+        lambda: [
+            c.to_dict()
+            for c in Competencia.query.filter_by(modalidad='EBR_SECUNDARIA')
+            .order_by(Competencia.id.asc())
+            .all()
+        ],
     )
-    return jsonify([c.to_dict() for c in lista]), 200
+    return jsonify(lista), 200
 
 
 @admin_bp.get('/capacidades')
@@ -113,8 +125,11 @@ def actualizar_plantilla_preguntas():
 @admin_bp.get('/config-niveles')
 @jwt_required()
 def obtener_config_niveles():
-    niveles = ConfigNivel.query.order_by(ConfigNivel.id.asc()).all()
-    return jsonify([n.to_dict() for n in niveles]), 200
+    niveles = cache_get(
+        'config_niveles:dict',
+        lambda: [n.to_dict() for n in ConfigNivel.query.order_by(ConfigNivel.id.asc()).all()],
+    )
+    return jsonify(niveles), 200
 
 
 @admin_bp.put('/admin/config-niveles')
@@ -135,7 +150,9 @@ def actualizar_config_niveles():
             reg.porcentaje_min = pmin
             reg.porcentaje_max = pmax
 
+    Evaluacion.query.update({Evaluacion.resumen_cache: None})
     db.session.commit()
+    cache_invalidate('config_niveles', 'config_niveles:dict')
     return jsonify([
         n.to_dict() for n in ConfigNivel.query.order_by(ConfigNivel.id.asc()).all()
     ]), 200
@@ -176,6 +193,7 @@ def crear_institucion():
     )
     db.session.add(nueva)
     db.session.commit()
+    cache_invalidate('instituciones*')
     return jsonify(nueva.to_dict()), 201
 
 

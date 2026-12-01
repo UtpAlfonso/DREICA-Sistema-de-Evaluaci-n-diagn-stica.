@@ -1,4 +1,7 @@
-from models import Competencia, ConfigNivel
+from types import SimpleNamespace
+from sqlalchemy.orm import selectinload
+from cache_utils import cache_get
+from models import Competencia, ConfigNivel, Estudiante
 
 MODALIDADES_LISTA = ('EBA', 'EBR_PRIMARIA', 'EBR_SECUNDARIA')
 
@@ -98,6 +101,41 @@ def filtrar_competencias_por_modalidad(competencias, area, modalidad='EBA'):
     )
 
 
+def obtener_competencias_cacheadas():
+    rows = cache_get(
+        'competencias',
+        lambda: [
+            SimpleNamespace(
+                id=c.id,
+                modalidad=c.modalidad,
+                area=c.area,
+                orden=c.orden,
+                nombre=c.nombre,
+                descripcion=c.descripcion or '',
+            )
+            for c in Competencia.query.order_by(Competencia.id.asc()).all()
+        ],
+    )
+    return rows
+
+
+def obtener_config_niveles_cacheados():
+    rows = cache_get(
+        'config_niveles',
+        lambda: [
+            SimpleNamespace(
+                id=n.id,
+                area=n.area,
+                nivel=n.nivel,
+                porcentaje_min=n.porcentaje_min,
+                porcentaje_max=n.porcentaje_max,
+            )
+            for n in ConfigNivel.query.order_by(ConfigNivel.id.asc()).all()
+        ],
+    )
+    return rows
+
+
 def sanitizar_mapa_preguntas(raw_mapa, modalidad, area, competencias=None):
     mod = parse_modalidad(modalidad)
     if mod != 'EBR_SECUNDARIA':
@@ -106,7 +144,7 @@ def sanitizar_mapa_preguntas(raw_mapa, modalidad, area, competencias=None):
         return None
 
     if competencias is None:
-        competencias = Competencia.query.all()
+        competencias = obtener_competencias_cacheadas()
     comp_validas = filtrar_competencias_por_modalidad(competencias, area, mod)
     comp_ids = {c.id for c in comp_validas}
 
@@ -127,7 +165,7 @@ def sanitizar_mapa_preguntas(raw_mapa, modalidad, area, competencias=None):
 
 def generar_codigos_preguntas(evaluacion, competencias=None):
     if competencias is None:
-        competencias = Competencia.query.all()
+        competencias = obtener_competencias_cacheadas()
 
     mod = parse_modalidad(getattr(evaluacion, 'modalidad', None))
     comps_validas = filtrar_competencias_por_modalidad(competencias, evaluacion.area, mod)
@@ -230,16 +268,22 @@ def calcular_resumen_evaluacion(
     evaluacion,
     config_niveles=None,
     competencias=None,
+    estudiantes_override=None,
 ):
     if config_niveles is None:
-        config_niveles = ConfigNivel.query.all()
+        config_niveles = obtener_config_niveles_cacheados()
     if competencias is None:
-        competencias = Competencia.query.all()
+        competencias = obtener_competencias_cacheadas()
 
     mod = parse_modalidad(getattr(evaluacion, 'modalidad', None))
     preguntas = generar_codigos_preguntas(evaluacion, competencias)
     total_preg = len(preguntas)
-    estudiantes = sorted(evaluacion.estudiantes, key=lambda s: s.orden)
+    lista_est = (
+        estudiantes_override
+        if estudiantes_override is not None
+        else evaluacion.estudiantes
+    )
+    estudiantes = sorted(lista_est, key=lambda s: s.orden)
 
     niveles = {
         'PREVIO AL INICIO': 0,
@@ -418,9 +462,51 @@ def calcular_resumen_evaluacion(
     }
 
 
+def recalcular_y_guardar_resumen(
+    evaluacion,
+    config_niveles=None,
+    competencias=None,
+    estudiantes_override=None,
+):
+    if estudiantes_override is None:
+        estudiantes_override = (
+            Estudiante.query.options(selectinload(Estudiante.respuestas))
+            .filter_by(evaluacion_id=evaluacion.id)
+            .order_by(Estudiante.orden.asc())
+            .all()
+        )
+    resumen = calcular_resumen_evaluacion(
+        evaluacion,
+        config_niveles=config_niveles,
+        competencias=competencias,
+        estudiantes_override=estudiantes_override,
+    )
+    evaluacion.resumen_cache = resumen
+    return resumen
+
+
+def obtener_o_calcular_resumen(
+    evaluacion,
+    config_niveles=None,
+    competencias=None,
+):
+    if (
+        isinstance(evaluacion.resumen_cache, dict)
+        and 'totales_globales' in evaluacion.resumen_cache
+        and 'niveles' in evaluacion.resumen_cache
+    ):
+        return evaluacion.resumen_cache, False
+    resumen = recalcular_y_guardar_resumen(
+        evaluacion,
+        config_niveles=config_niveles,
+        competencias=competencias,
+    )
+    return resumen, True
+
+
 def consolidar_bloques(items, competencias=None, modalidad='EBA'):
     if competencias is None:
-        competencias = Competencia.query.all()
+        competencias = obtener_competencias_cacheadas()
 
     mod = parse_modalidad(modalidad)
     grados_mod = grados_por_modalidad(mod)

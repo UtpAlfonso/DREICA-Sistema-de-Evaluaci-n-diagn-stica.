@@ -101,6 +101,7 @@ CREATE TABLE IF NOT EXISTS evaluaciones (
   num_preguntas INT NOT NULL DEFAULT 28,
   estructura_textos JSON NULL,
   mapa_preguntas JSON NULL,
+  resumen_cache JSON NULL,
   estado ENUM('borrador', 'enviado') NOT NULL DEFAULT 'borrador',
   pdf_url VARCHAR(500) NULL,
   pdf_nombre VARCHAR(255) NULL,

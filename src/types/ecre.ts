@@ -235,6 +235,7 @@ export interface Evaluacion {
   pdf_actualizado_en?: string | null;
   creado_en: string;
   actualizado_en: string;
+  total_estudiantes_registrados?: number;
   estudiantes?: Estudiante[];
 }
 

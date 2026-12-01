@@ -8,8 +8,11 @@ from urllib.parse import unquote
 import requests
 from flask import Blueprint, current_app, jsonify, request, send_file
 from flask_jwt_extended import get_jwt, get_jwt_identity, jwt_required
+from sqlalchemy import func
+from sqlalchemy.orm import selectinload
+from cache_utils import cache_invalidate
 from extensions import db
-from models import Evaluacion, Institucion
+from models import Estudiante, Evaluacion, Institucion
 from utils_resumen import (
     MODALIDADES_LISTA,
     MODALIDAD_CONFIG,
@@ -17,8 +20,10 @@ from utils_resumen import (
     calcular_resumen_evaluacion,
     grados_por_modalidad,
     nivel_institucion_por_modalidad,
+    obtener_o_calcular_resumen,
     parse_modalidad,
     preguntas_por_defecto,
+    recalcular_y_guardar_resumen,
     sanitizar_mapa_preguntas,
 )
 
@@ -78,13 +83,33 @@ def listar_evaluaciones():
     filtradas = [
         e for e in lista if e.area in areas_por_modalidad(e.modalidad or 'EBA')
     ]
-    return jsonify([e.to_dict(include_estudiantes=True) for e in filtradas]), 200
+    ids = [e.id for e in filtradas]
+    counts_map = {}
+    if ids:
+        rows = (
+            db.session.query(Estudiante.evaluacion_id, func.count(Estudiante.id))
+            .filter(Estudiante.evaluacion_id.in_(ids))
+            .group_by(Estudiante.evaluacion_id)
+            .all()
+        )
+        counts_map = {eid: int(cnt) for eid, cnt in rows}
+
+    return jsonify([
+        e.to_dict(include_estudiantes=False, estudiantes_count=counts_map.get(e.id, 0))
+        for e in filtradas
+    ]), 200
 
 
 @eval_bp.get('/<int:eval_id>')
 @jwt_required()
 def obtener_evaluacion(eval_id):
-    ev = db.session.get(Evaluacion, eval_id)
+    ev = (
+        Evaluacion.query.options(
+            selectinload(Evaluacion.estudiantes).selectinload(Estudiante.respuestas)
+        )
+        .filter_by(id=eval_id)
+        .first()
+    )
     if not ev:
         return jsonify({'error': 'Evaluación no encontrada.'}), 404
 
@@ -186,6 +211,7 @@ def crear_evaluacion():
         )
         db.session.add(inst)
         db.session.flush()
+        cache_invalidate('instituciones*')
 
     docente = (data.get('docente_aplicador') or '').strip()
     observacion = (data.get('observacion') or '').strip()
@@ -244,6 +270,8 @@ def crear_evaluacion():
         estado='borrador',
     )
     db.session.add(nueva)
+    db.session.flush()
+    nueva.resumen_cache = calcular_resumen_evaluacion(nueva, estudiantes_override=[])
     db.session.commit()
     return jsonify(nueva.to_dict(include_estudiantes=True)), 201
 
@@ -251,7 +279,13 @@ def crear_evaluacion():
 @eval_bp.put('/<int:eval_id>')
 @jwt_required()
 def actualizar_evaluacion(eval_id):
-    ev = db.session.get(Evaluacion, eval_id)
+    ev = (
+        Evaluacion.query.options(
+            selectinload(Evaluacion.estudiantes).selectinload(Estudiante.respuestas)
+        )
+        .filter_by(id=eval_id)
+        .first()
+    )
     if not ev:
         return jsonify({'error': 'Evaluación no encontrada.'}), 404
 
@@ -336,6 +370,7 @@ def actualizar_evaluacion(eval_id):
             data['mapa_preguntas'], mod_ev, ev.area
         )
 
+    recalcular_y_guardar_resumen(ev, estudiantes_override=ev.estudiantes)
     db.session.commit()
     return jsonify(ev.to_dict(include_estudiantes=True)), 200
 
@@ -368,7 +403,10 @@ def resumen_evaluacion(eval_id):
     if not ok:
         return err
 
-    return jsonify(calcular_resumen_evaluacion(ev)), 200
+    resumen, modificado = obtener_o_calcular_resumen(ev)
+    if modificado:
+        db.session.commit()
+    return jsonify(resumen), 200
 
 
 def _ruta_segura_pdf(nombre_interno):

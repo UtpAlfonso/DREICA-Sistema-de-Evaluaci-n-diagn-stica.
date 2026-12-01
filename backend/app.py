@@ -3,12 +3,38 @@ import re
 from dotenv import load_dotenv
 from flask import Flask, jsonify
 from flask_cors import CORS
+from sqlalchemy import text
 
 load_dotenv()
 
 from config import Config  # noqa: E402
 from extensions import db, jwt  # noqa: E402
 from routes import registrar_rutas  # noqa: E402
+
+try:
+    from flask_compress import Compress
+except ImportError:
+    Compress = None
+
+
+def _asegurar_columna_resumen_cache():
+    try:
+        tiene_col = db.session.execute(
+            text(
+                "SELECT COUNT(*) FROM information_schema.COLUMNS "
+                "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'evaluaciones' "
+                "AND COLUMN_NAME = 'resumen_cache'"
+            )
+        ).scalar()
+        if tiene_col == 0:
+            db.session.execute(
+                text(
+                    "ALTER TABLE evaluaciones ADD COLUMN resumen_cache JSON NULL AFTER mapa_preguntas"
+                )
+            )
+            db.session.commit()
+    except Exception:
+        db.session.rollback()
 
 
 def create_app():
@@ -20,6 +46,8 @@ def create_app():
 
     db.init_app(app)
     jwt.init_app(app)
+    if Compress is not None:
+        Compress(app)
 
     cors_origins = list(app.config['CORS_ORIGINS'])
     if os.environ.get('FLASK_ENV', 'development').lower() != 'production':
@@ -42,6 +70,7 @@ def create_app():
     if os.environ.get('AUTO_INIT_DB', 'false').lower() == 'true':
         with app.app_context():
             db.create_all()
+            _asegurar_columna_resumen_cache()
             from models import Competencia, Institucion, Usuario
 
             if Institucion.query.count() == 0:
@@ -59,6 +88,9 @@ def create_app():
                 from seed_competencias import seed_todo
 
                 seed_todo()
+    else:
+        with app.app_context():
+            _asegurar_columna_resumen_cache()
 
     @app.get('/api/health')
     def health():

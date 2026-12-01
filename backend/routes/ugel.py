@@ -3,11 +3,15 @@ import io
 from flask import Blueprint, jsonify, request, send_file
 from flask_jwt_extended import get_jwt, jwt_required
 from openpyxl import Workbook
-from models import Competencia, ConfigNivel, Evaluacion, Institucion
+from cache_utils import cache_get
+from extensions import db
+from models import Evaluacion, Institucion
 from utils_resumen import (
     areas_por_modalidad,
-    calcular_resumen_evaluacion,
     consolidar_bloques,
+    obtener_competencias_cacheadas,
+    obtener_config_niveles_cacheados,
+    obtener_o_calcular_resumen,
     parse_modalidad,
 )
 
@@ -74,16 +78,26 @@ def _filtrar_evaluaciones(modalidad):
 
 
 def _construir_items(evaluaciones, modalidad):
-    config_niveles = ConfigNivel.query.all()
-    competencias = Competencia.query.all()
+    config_niveles = obtener_config_niveles_cacheados()
+    competencias = obtener_competencias_cacheadas()
 
     items = []
+    hubo_cambios = False
     for ev in evaluaciones:
+        resumen, modificado = obtener_o_calcular_resumen(
+            ev, config_niveles, competencias
+        )
+        if modificado:
+            hubo_cambios = True
         items.append({
-            'evaluacion': ev.to_dict(include_estudiantes=True),
+            'evaluacion': ev.to_dict(include_estudiantes=False),
             'institucion': ev.institucion.to_dict() if ev.institucion else None,
-            'resumen': calcular_resumen_evaluacion(ev, config_niveles, competencias),
+            'resumen': resumen,
         })
+
+    if hubo_cambios:
+        db.session.commit()
+
     bloques = consolidar_bloques(items, competencias, modalidad)
     return items, bloques
 
@@ -99,15 +113,26 @@ def consolidado():
     evaluaciones = _filtrar_evaluaciones(modalidad)
     items, bloques = _construir_items(evaluaciones, modalidad)
 
-    catalogo_modalidad = Institucion.query.filter_by(modalidad=modalidad).all()
+    catalogo_modalidad = cache_get(
+        f'instituciones:{modalidad}',
+        lambda: [
+            i.to_dict()
+            for i in Institucion.query.filter_by(modalidad=modalidad)
+            .order_by(Institucion.nombre.asc())
+            .all()
+        ],
+    )
     codigos_registrados = {
-        e.codigo_modular
-        for e in Evaluacion.query.filter_by(modalidad=modalidad).all()
+        row[0]
+        for row in db.session.query(Evaluacion.codigo_modular)
+        .filter(Evaluacion.modalidad == modalidad)
+        .distinct()
+        .all()
     }
     ie_pendientes = [
-        i.to_dict()
+        i
         for i in catalogo_modalidad
-        if i.codigo_modular not in codigos_registrados
+        if i['codigo_modular'] not in codigos_registrados
     ]
 
     return jsonify({

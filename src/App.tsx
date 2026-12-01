@@ -712,7 +712,10 @@ export default function App() {
               ) : (
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {evaluaciones.map((ev) => {
-                    const estCount = ev.estudiantes?.length || 0;
+                    const estCount =
+                      ev.total_estudiantes_registrados ??
+                      ev.estudiantes?.length ??
+                      0;
                     const modEv = ev.modalidad || modalidadUsuario;
                     return (
                       <motion.article

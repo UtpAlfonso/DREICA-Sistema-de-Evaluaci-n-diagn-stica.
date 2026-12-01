@@ -262,6 +262,7 @@ class Evaluacion(db.Model):
     num_preguntas = db.Column(db.Integer, nullable=False, default=28)
     estructura_textos = db.Column(db.JSON, nullable=True)
     mapa_preguntas = db.Column(db.JSON, nullable=True)
+    resumen_cache = db.Column(db.JSON, nullable=True)
     estado = db.Column(
         db.Enum('borrador', 'enviado', name='estado_eval_enum'),
         nullable=False,
@@ -284,8 +285,22 @@ class Evaluacion(db.Model):
         order_by='Estudiante.orden',
     )
 
-    def to_dict(self, include_estudiantes=False):
+    def to_dict(self, include_estudiantes=False, estudiantes_count=None):
         mod = self.modalidad or 'EBA'
+        if include_estudiantes:
+            total_est = len(self.estudiantes)
+        elif estudiantes_count is not None:
+            total_est = int(estudiantes_count)
+        elif (
+            isinstance(self.resumen_cache, dict)
+            and 'total_estudiantes_registrados' in self.resumen_cache
+        ):
+            total_est = int(
+                self.resumen_cache.get('total_estudiantes_registrados') or 0
+            )
+        else:
+            total_est = 0
+
         data = {
             'id': self.id,
             'usuario_id': self.usuario_id,
@@ -304,6 +319,7 @@ class Evaluacion(db.Model):
             'estructura_textos': self.estructura_textos,
             'mapa_preguntas': self.mapa_preguntas if mod == 'EBR_SECUNDARIA' else None,
             'estado': self.estado,
+            'total_estudiantes_registrados': total_est,
             'pdf_url': self.pdf_url,
             'pdf_nombre': self.pdf_nombre,
             'pdf_tamano': self.pdf_tamano,
@@ -339,7 +355,7 @@ class Estudiante(db.Model):
         'Respuesta',
         backref='estudiante',
         cascade='all, delete-orphan',
-        lazy='joined',
+        lazy='selectin',
     )
 
     def to_dict(self):

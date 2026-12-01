@@ -2,6 +2,7 @@ import os
 import bcrypt
 from flask import Blueprint, jsonify, request
 from flask_jwt_extended import create_access_token
+from cache_utils import cache_invalidate
 from extensions import db
 from models import Institucion, Usuario
 from utils_resumen import (
@@ -78,6 +79,7 @@ def registro():
             )
         )
         db.session.flush()
+        cache_invalidate('instituciones*')
 
     if rol == 'docente' and area not in areas_permitidas:
         return jsonify({

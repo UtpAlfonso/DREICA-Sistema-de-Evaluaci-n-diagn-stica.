@@ -31,6 +31,9 @@ def _build_db_config():
     engine_options = {
         'pool_pre_ping': True,
         'pool_recycle': 280,
+        'pool_size': 8,
+        'max_overflow': 8,
+        'pool_timeout': 20,
     }
     use_ssl = (
         'tidbcloud.com' in clean_url.lower()

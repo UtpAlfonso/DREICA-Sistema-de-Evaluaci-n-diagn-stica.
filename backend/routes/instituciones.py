@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
 from flask_jwt_extended import get_jwt, jwt_required
+from cache_utils import cache_get
 from extensions import db
 from models import Institucion
 from utils_resumen import MODALIDADES_LISTA
@@ -20,20 +21,39 @@ def listar_instituciones():
         return jsonify([i.to_dict() for i in lista]), 200
 
     if rol == 'ugel' and claims.get('modalidad'):
-        lista = (
-            Institucion.query.filter_by(modalidad=claims.get('modalidad'))
-            .order_by(Institucion.nombre.asc())
-            .all()
+        mod = claims.get('modalidad')
+        lista = cache_get(
+            f'instituciones:{mod}',
+            lambda: [
+                i.to_dict()
+                for i in Institucion.query.filter_by(modalidad=mod)
+                .order_by(Institucion.nombre.asc())
+                .all()
+            ],
         )
-        return jsonify([i.to_dict() for i in lista]), 200
+        return jsonify(lista), 200
 
     mod_param = (request.args.get('modalidad') or '').strip()
-    query = Institucion.query
     if mod_param in MODALIDADES_LISTA:
-        query = query.filter_by(modalidad=mod_param)
+        lista = cache_get(
+            f'instituciones:{mod_param}',
+            lambda: [
+                i.to_dict()
+                for i in Institucion.query.filter_by(modalidad=mod_param)
+                .order_by(Institucion.nombre.asc())
+                .all()
+            ],
+        )
+        return jsonify(lista), 200
 
-    lista = query.order_by(Institucion.nombre.asc()).all()
-    return jsonify([i.to_dict() for i in lista]), 200
+    lista = cache_get(
+        'instituciones:ALL',
+        lambda: [
+            i.to_dict()
+            for i in Institucion.query.order_by(Institucion.nombre.asc()).all()
+        ],
+    )
+    return jsonify(lista), 200
 
 
 @inst_bp.get('/<string:codigo>')
