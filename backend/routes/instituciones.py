@@ -1,9 +1,8 @@
 from flask import Blueprint, jsonify, request
 from flask_jwt_extended import get_jwt, jwt_required
-from cache_utils import cache_get
 from extensions import db
 from models import Institucion
-from utils_resumen import MODALIDADES_LISTA
+from utils_resumen import MODALIDADES_LISTA, cache_get
 
 inst_bp = Blueprint('instituciones', __name__)
 

@@ -1,7 +1,6 @@
 import bcrypt
 from flask import Blueprint, jsonify, request
 from flask_jwt_extended import get_jwt, jwt_required
-from cache_utils import cache_get, cache_invalidate
 from extensions import db
 from models import (
     Competencia,
@@ -12,7 +11,12 @@ from models import (
     SistemaConfig,
     Usuario,
 )
-from utils_resumen import nivel_institucion_por_modalidad, parse_modalidad
+from utils_resumen import (
+    cache_get,
+    cache_invalidate,
+    nivel_institucion_por_modalidad,
+    parse_modalidad,
+)
 
 admin_bp = Blueprint('admin', __name__)
 

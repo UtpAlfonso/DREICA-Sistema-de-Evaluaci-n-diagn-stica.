@@ -3,11 +3,11 @@ import io
 from flask import Blueprint, jsonify, request, send_file
 from flask_jwt_extended import get_jwt, jwt_required
 from openpyxl import Workbook
-from cache_utils import cache_get
 from extensions import db
 from models import Evaluacion, Institucion
 from utils_resumen import (
     areas_por_modalidad,
+    cache_get,
     consolidar_bloques,
     obtener_competencias_cacheadas,
     obtener_config_niveles_cacheados,

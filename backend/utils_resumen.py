@@ -1,7 +1,42 @@
+import threading
+import time
 from types import SimpleNamespace
 from sqlalchemy.orm import selectinload
-from cache_utils import cache_get
 from models import Competencia, ConfigNivel, Estudiante
+
+_CACHE_LOCK = threading.RLock()
+_CACHE_STORE = {}
+_CACHE_DEFAULT_TTL = 120
+
+
+def cache_get(key, loader, ttl=_CACHE_DEFAULT_TTL):
+    now = time.monotonic()
+    with _CACHE_LOCK:
+        entry = _CACHE_STORE.get(key)
+        if entry is not None:
+            expires_at, value = entry
+            if now < expires_at:
+                return value
+
+    value = loader()
+    with _CACHE_LOCK:
+        _CACHE_STORE[key] = (now + ttl, value)
+    return value
+
+
+def cache_invalidate(*keys):
+    with _CACHE_LOCK:
+        if not keys:
+            _CACHE_STORE.clear()
+            return
+        for key in keys:
+            if key.endswith('*'):
+                prefix = key[:-1]
+                for existing in list(_CACHE_STORE.keys()):
+                    if existing.startswith(prefix):
+                        _CACHE_STORE.pop(existing, None)
+            else:
+                _CACHE_STORE.pop(key, None)
 
 MODALIDADES_LISTA = ('EBA', 'EBR_PRIMARIA', 'EBR_SECUNDARIA')
 

@@ -2,12 +2,12 @@ import os
 import bcrypt
 from flask import Blueprint, jsonify, request
 from flask_jwt_extended import create_access_token
-from cache_utils import cache_invalidate
 from extensions import db
 from models import Institucion, Usuario
 from utils_resumen import (
     MODALIDAD_CONFIG,
     areas_registro_por_modalidad,
+    cache_invalidate,
     nivel_institucion_por_modalidad,
     parse_modalidad,
 )

@@ -10,13 +10,13 @@ from flask import Blueprint, current_app, jsonify, request, send_file
 from flask_jwt_extended import get_jwt, get_jwt_identity, jwt_required
 from sqlalchemy import func
 from sqlalchemy.orm import selectinload
-from cache_utils import cache_invalidate
 from extensions import db
 from models import Estudiante, Evaluacion, Institucion
 from utils_resumen import (
     MODALIDADES_LISTA,
     MODALIDAD_CONFIG,
     areas_por_modalidad,
+    cache_invalidate,
     calcular_resumen_evaluacion,
     grados_por_modalidad,
     nivel_institucion_por_modalidad,
