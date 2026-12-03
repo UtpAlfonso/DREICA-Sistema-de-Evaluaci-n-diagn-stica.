@@ -24,10 +24,14 @@ def _validar_acceso_ie(codigo, solo_lectura=False):
         return False, (jsonify({'error': 'Solo puede acceder a los datos de su propia I.E.'}), 403)
     if not solo_lectura and rol == 'ugel':
         return False, (jsonify({'error': 'El perfil UGEL es de solo lectura.'}), 403)
-    if rol == 'ugel' and claims.get('modalidad'):
+    if rol == 'ugel':
         inst = db.session.get(Institucion, codigo)
-        if inst and (inst.modalidad or 'EBA') != claims.get('modalidad'):
-            return False, (jsonify({'error': 'Esta institución pertenece a otra modalidad.'}), 403)
+        if inst:
+            if claims.get('modalidad') and (inst.modalidad or 'EBA') != claims.get('modalidad'):
+                return False, (jsonify({'error': 'Esta institución pertenece a otra modalidad.'}), 403)
+            ugel_asig = (claims.get('ugel_asignada') or 'TODAS').strip().upper()
+            if ugel_asig and ugel_asig != 'TODAS' and (inst.ugel or '').strip().upper() != ugel_asig:
+                return False, (jsonify({'error': f'Esta institución pertenece a otra jurisdicción ({inst.ugel}).'}), 403)
     return True, None
 
 

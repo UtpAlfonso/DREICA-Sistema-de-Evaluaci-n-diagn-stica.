@@ -1,9 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { X, Info } from 'lucide-react';
-import { AreaEvaluacion, ConfigNivel } from '../types/ecre';
+import {
+  AreaEvaluacion,
+  ConfigNivel,
+  ModalidadEducativa,
+  PARAMETROS_NIVEL_SECUNDARIA,
+} from '../types/ecre';
 
 interface ConfigNivelesModalProps {
   open: boolean;
+  modalidad?: ModalidadEducativa | null;
   areaInicial: AreaEvaluacion;
   niveles: ConfigNivel[];
   habilitarEscritura?: boolean;
@@ -12,8 +18,31 @@ interface ConfigNivelesModalProps {
   onClose: () => void;
 }
 
+const DEFAULT_RANGOS_ITEMS: Record<string, [number, number]> = {
+  'PREVIO AL INICIO': [0, 2],
+  INICIO: [3, 5],
+  PROCESO: [6, 8],
+  SATISFACTORIO: [9, 10],
+};
+
+function normalizarNivelesAItems(niveles: ConfigNivel[]): ConfigNivel[] {
+  const tieneStalePct = niveles.some((n) => n.porcentaje_max > 10);
+  if (!tieneStalePct) {
+    return niveles.map((n) => ({ ...n }));
+  }
+  return niveles.map((n) => {
+    const def = DEFAULT_RANGOS_ITEMS[n.nivel] || [0, 2];
+    return {
+      ...n,
+      porcentaje_min: def[0],
+      porcentaje_max: def[1],
+    };
+  });
+}
+
 export const ConfigNivelesModal: React.FC<ConfigNivelesModalProps> = ({
   open,
+  modalidad,
   areaInicial,
   niveles,
   habilitarEscritura = true,
@@ -21,6 +50,8 @@ export const ConfigNivelesModal: React.FC<ConfigNivelesModalProps> = ({
   onGuardar,
   onClose,
 }) => {
+  const esSecundariaDefinitivo = modalidad === 'EBR_SECUNDARIA';
+  const bloquearEdicion = soloLectura || esSecundariaDefinitivo;
   const [areaTab, setAreaTab] = useState<AreaEvaluacion>(areaInicial);
   const [draft, setDraft] = useState<ConfigNivel[]>([]);
   const [guardando, setGuardando] = useState(false);
@@ -29,7 +60,7 @@ export const ConfigNivelesModal: React.FC<ConfigNivelesModalProps> = ({
   useEffect(() => {
     if (open) {
       setAreaTab(areaInicial);
-      setDraft(niveles.map((n) => ({ ...n })));
+      setDraft(normalizarNivelesAItems(niveles));
       setError(null);
     }
   }, [open, areaInicial, niveles]);
@@ -45,7 +76,7 @@ export const ConfigNivelesModal: React.FC<ConfigNivelesModalProps> = ({
     campo: 'porcentaje_min' | 'porcentaje_max',
     valor: number
   ) => {
-    const num = Math.max(0, Math.min(100, Number.isNaN(valor) ? 0 : valor));
+    const num = Math.max(0, Math.min(10, Number.isNaN(valor) ? 0 : valor));
     setDraft((prev) =>
       prev.map((item) => (item.id === id ? { ...item, [campo]: num } : item))
     );
@@ -58,7 +89,7 @@ export const ConfigNivelesModal: React.FC<ConfigNivelesModalProps> = ({
     for (const item of draft) {
       if (item.porcentaje_min > item.porcentaje_max) {
         setError(
-          `En ${item.nivel} (${item.area}), el porcentaje mínimo no puede superar al máximo.`
+          `En ${item.nivel} (${item.area}), la cantidad mínima de respuestas correctas no puede superar a la máxima.`
         );
         return;
       }
@@ -94,7 +125,7 @@ export const ConfigNivelesModal: React.FC<ConfigNivelesModalProps> = ({
               Configuración de Niveles de Logro
             </h3>
             <p className="text-xs text-slate-500">
-              Rangos porcentuales de respuestas adecuadas por área curricular
+              Rangos por cantidad de respuestas correctas (escala oficial de 10 ítems)
             </p>
           </div>
           <button
@@ -111,49 +142,62 @@ export const ConfigNivelesModal: React.FC<ConfigNivelesModalProps> = ({
           <div className="flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-950">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
             <span>
-              <strong>Nota institucional:</strong> Valores por defecto editables.
-              Ajustar según criterios oficiales del MINEDU y orientaciones de
-              la UGEL correspondiente.
+              {esSecundariaDefinitivo ? (
+                <>
+                  <strong>Parámetros definitivos predeterminados · EBR Secundaria:</strong>{' '}
+                  Los niveles se determinan por cantidad de respuestas correctas (no por porcentaje):
+                  1–2 (0–2) Antes del proceso / Previo al inicio, 3–5 Inicio, 6–8 Proceso y 9–10 Satisfactorio
+                  (proporcional si la prueba tiene otra cantidad de ítems).
+                </>
+              ) : (
+                <>
+                  <strong>Criterio por respuestas correctas (no porcentaje):</strong>{' '}
+                  1–2 respuestas correctas (0–2) = Previo al inicio, 3–5 = Inicio, 6–8 = Proceso y 9–10 = Satisfactorio
+                  (escala oficial de 10 ítems, proporcional si la prueba tiene otra cantidad).
+                </>
+              )}
             </span>
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg bg-emerald-50/80 p-1">
-            <button
-              type="button"
-              onClick={() => setAreaTab('matematica')}
-              className={`flex-1 rounded-md py-1.5 text-xs font-semibold transition-colors ${
-                areaTab === 'matematica'
-                  ? 'bg-white text-emerald-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Matemática
-            </button>
-            <button
-              type="button"
-              onClick={() => setAreaTab('lectura')}
-              className={`flex-1 rounded-md py-1.5 text-xs font-semibold transition-colors ${
-                areaTab === 'lectura'
-                  ? 'bg-white text-emerald-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Comp. Lectora
-            </button>
-            {habilitarEscritura && (
+          {!esSecundariaDefinitivo && (
+            <div className="flex items-center gap-1 rounded-lg bg-emerald-50/80 p-1">
               <button
                 type="button"
-                onClick={() => setAreaTab('escritura')}
+                onClick={() => setAreaTab('matematica')}
                 className={`flex-1 rounded-md py-1.5 text-xs font-semibold transition-colors ${
-                  areaTab === 'escritura'
+                  areaTab === 'matematica'
                     ? 'bg-white text-emerald-900 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Escritura
+                Matemática
               </button>
-            )}
-          </div>
+              <button
+                type="button"
+                onClick={() => setAreaTab('lectura')}
+                className={`flex-1 rounded-md py-1.5 text-xs font-semibold transition-colors ${
+                  areaTab === 'lectura'
+                    ? 'bg-white text-emerald-900 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Comp. Lectora
+              </button>
+              {habilitarEscritura && (
+                <button
+                  type="button"
+                  onClick={() => setAreaTab('escritura')}
+                  className={`flex-1 rounded-md py-1.5 text-xs font-semibold transition-colors ${
+                    areaTab === 'escritura'
+                      ? 'bg-white text-emerald-900 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Escritura
+                </button>
+              )}
+            </div>
+          )}
 
           {error && (
             <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2 text-xs text-red-800">
@@ -162,58 +206,81 @@ export const ConfigNivelesModal: React.FC<ConfigNivelesModalProps> = ({
           )}
 
           <div className="overflow-hidden rounded-lg border border-slate-200">
-            <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-xs font-semibold text-slate-700">
-                <tr>
-                  <th className="px-4 py-2.5 text-left">Nivel de logro</th>
-                  <th className="px-4 py-2.5 text-center">% Mínimo</th>
-                  <th className="px-4 py-2.5 text-center">% Máximo</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {nivelesArea.map((n) => (
-                  <tr key={n.id}>
-                    <td className="px-4 py-2.5 font-medium text-slate-800">
-                      {n.nivel}
-                    </td>
-                    <td className="px-4 py-2.5 text-center">
-                      <input
-                        type="number"
-                        min={0}
-                        max={100}
-                        disabled={soloLectura}
-                        value={n.porcentaje_min}
-                        onChange={(e) =>
-                          handleChange(
-                            n.id,
-                            'porcentaje_min',
-                            parseInt(e.target.value, 10)
-                          )
-                        }
-                        className="w-20 rounded-md border border-slate-300 px-2 py-1 text-center font-mono text-sm tabular-nums disabled:bg-slate-100"
-                      />
-                    </td>
-                    <td className="px-4 py-2.5 text-center">
-                      <input
-                        type="number"
-                        min={0}
-                        max={100}
-                        disabled={soloLectura}
-                        value={n.porcentaje_max}
-                        onChange={(e) =>
-                          handleChange(
-                            n.id,
-                            'porcentaje_max',
-                            parseInt(e.target.value, 10)
-                          )
-                        }
-                        className="w-20 rounded-md border border-slate-300 px-2 py-1 text-center font-mono text-sm tabular-nums disabled:bg-slate-100"
-                      />
-                    </td>
+            {esSecundariaDefinitivo ? (
+              <table className="w-full text-sm">
+                <thead className="bg-slate-50 text-xs font-semibold text-slate-700">
+                  <tr>
+                    <th className="px-4 py-2.5 text-left">Nivel de logro</th>
+                    <th className="px-4 py-2.5 text-center">Respuestas correctas</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {PARAMETROS_NIVEL_SECUNDARIA.map((p) => (
+                    <tr key={p.nivel}>
+                      <td className="px-4 py-2.5 font-semibold text-slate-800">
+                        {p.etiqueta}
+                      </td>
+                      <td className="px-4 py-2.5 text-center font-mono text-xs font-semibold text-emerald-900">
+                        {p.itemsEtiqueta}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <table className="w-full text-sm">
+                <thead className="bg-slate-50 text-xs font-semibold text-slate-700">
+                  <tr>
+                    <th className="px-4 py-2.5 text-left">Nivel de logro</th>
+                    <th className="px-4 py-2.5 text-center">Resp. mínimas</th>
+                    <th className="px-4 py-2.5 text-center">Resp. máximas</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {nivelesArea.map((n) => (
+                    <tr key={n.id}>
+                      <td className="px-4 py-2.5 font-medium text-slate-800">
+                        {n.nivel}
+                      </td>
+                      <td className="px-4 py-2.5 text-center">
+                        <input
+                          type="number"
+                          min={0}
+                          max={10}
+                          disabled={bloquearEdicion}
+                          value={n.porcentaje_min}
+                          onChange={(e) =>
+                            handleChange(
+                              n.id,
+                              'porcentaje_min',
+                              parseInt(e.target.value, 10)
+                            )
+                          }
+                          className="w-20 rounded-md border border-slate-300 px-2 py-1 text-center font-mono text-sm tabular-nums disabled:bg-slate-100"
+                        />
+                      </td>
+                      <td className="px-4 py-2.5 text-center">
+                        <input
+                          type="number"
+                          min={0}
+                          max={10}
+                          disabled={bloquearEdicion}
+                          value={n.porcentaje_max}
+                          onChange={(e) =>
+                            handleChange(
+                              n.id,
+                              'porcentaje_max',
+                              parseInt(e.target.value, 10)
+                            )
+                          }
+                          className="w-20 rounded-md border border-slate-300 px-2 py-1 text-center font-mono text-sm tabular-nums disabled:bg-slate-100"
+                        />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </div>
 
           <div className="flex items-center justify-end gap-3 pt-2">
@@ -222,9 +289,9 @@ export const ConfigNivelesModal: React.FC<ConfigNivelesModalProps> = ({
               onClick={onClose}
               className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
             >
-              {soloLectura ? 'Cerrar' : 'Cancelar'}
+              {bloquearEdicion ? 'Cerrar' : 'Cancelar'}
             </button>
-            {!soloLectura && (
+            {!bloquearEdicion && (
               <button
                 type="submit"
                 disabled={guardando}

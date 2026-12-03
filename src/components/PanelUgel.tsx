@@ -38,6 +38,7 @@ interface PanelUgelProps {
   permitirCambiarModalidad?: boolean;
   onCambiarModalidad?: (m: ModalidadEducativa) => void;
   habilitarEscritura?: boolean;
+  ugelAsignada?: string | null;
   onAbrirFichaSoloLectura: (evaluacion: Evaluacion) => void;
 }
 
@@ -57,8 +58,11 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
   modalidad = 'EBA',
   permitirCambiarModalidad = false,
   onCambiarModalidad,
+  ugelAsignada,
   onAbrirFichaSoloLectura,
 }) => {
+  const ugelFija =
+    ugelAsignada && ugelAsignada !== 'TODAS' ? ugelAsignada : '';
   const [modalidadLocal, setModalidadLocal] = useState<ModalidadEducativa>(modalidad);
   useEffect(() => {
     setModalidadLocal(modalidad);
@@ -120,7 +124,11 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
 
   const [ieInspeccion, setIeInspeccion] = useState<string | null>(null);
 
-  const [filtroUgel, setFiltroUgel] = useState('');
+  const [filtroUgel, setFiltroUgel] = useState(ugelFija);
+  useEffect(() => {
+    setFiltroUgel(ugelFija);
+    setPagina(1);
+  }, [ugelFija]);
   const [filtroProvincia, setFiltroProvincia] = useState('');
   const [filtroDistrito, setFiltroDistrito] = useState('');
   const [filtroTipo, setFiltroTipo] = useState('');
@@ -371,7 +379,12 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
     );
   }
 
-  const tituloAlcance = filtroUgel || 'TODAS LAS UGEL (REGIÓN ICA)';
+  const tituloAlcance =
+    ugelFija || filtroUgel || 'TODAS LAS UGEL (REGIÓN ICA)';
+  const labelPrevio =
+    modalidadActiva === 'EBR_SECUNDARIA'
+      ? 'Antes del proceso'
+      : 'Previo al inicio';
 
   const extrasUgelSlot = (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -535,7 +548,7 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
         <div className="mx-auto h-52 max-w-[260px]">
           <Doughnut
             data={{
-              labels: ['Previo al inicio', 'Inicio', 'Proceso', 'Satisfactorio'],
+              labels: [labelPrevio, 'Inicio', 'Proceso', 'Satisfactorio'],
               datasets: [
                 {
                   data: [
@@ -584,25 +597,35 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
             </p>
 
             {permitirCambiarModalidad ? (
-              <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50/70 p-1 text-xs">
-                {MODALIDADES_LISTA.map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => cambiarModalidad(m)}
-                    className={`rounded-lg px-3 py-1.5 font-semibold transition-colors ${
-                      modalidadActiva === m
-                        ? 'bg-emerald-600 text-white shadow-xs'
-                        : 'text-slate-700 hover:bg-white/80'
-                    }`}
-                  >
-                    {MODALIDADES_CONFIG[m].nombreCorto}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50/70 p-1 text-xs">
+                  {MODALIDADES_LISTA.map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => cambiarModalidad(m)}
+                      className={`rounded-lg px-3 py-1.5 font-semibold transition-colors ${
+                        modalidadActiva === m
+                          ? 'bg-emerald-600 text-white shadow-xs'
+                          : 'text-slate-700 hover:bg-white/80'
+                      }`}
+                    >
+                      {MODALIDADES_CONFIG[m].nombreCorto}
+                    </button>
+                  ))}
+                </div>
+                {ugelFija && (
+                  <span className="inline-flex items-center rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-900">
+                    Jurisdicción asignada: {ugelFija}
+                  </span>
+                )}
               </div>
             ) : (
               <div className="inline-flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-900">
-                <span>Especialista UGEL exclusivo · {modConfig.nombre}</span>
+                <span>
+                  Especialista UGEL exclusivo · {modConfig.nombre}
+                  {ugelFija ? ` · ${ugelFija}` : ''}
+                </span>
               </div>
             )}
           </div>
@@ -657,7 +680,7 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            {modalidadActiva === 'EBR_SECUNDARIA'
+            {modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA'
               ? 'Preguntas y Competencias (DATOS)'
               : 'Resultados por Pregunta (DATOS)'}
           </button>
@@ -670,7 +693,7 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Gráficos UGEL ({modalidadActiva === 'EBR_SECUNDARIA' ? 'Bloques A, B, C' : 'Bloques A y B'} + U1–U7)
+            Gráficos UGEL ({modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA' ? 'Bloques A, B, C' : 'Bloques A y B'} + U1–U7)
           </button>
         </div>
       </div>
@@ -694,19 +717,27 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
 
           <select
             aria-label="Filtrar por UGEL"
-            value={filtroUgel}
+            disabled={Boolean(ugelFija)}
+            value={ugelFija || filtroUgel}
             onChange={(e) => {
+              if (ugelFija) return;
               setFiltroUgel(e.target.value);
               setPagina(1);
             }}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-800"
+            className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-800 disabled:bg-slate-100 disabled:font-semibold disabled:text-emerald-900"
           >
-            <option value="">Todas las UGEL</option>
-            {opcionesFiltros.ugeles.map((u) => (
-              <option key={u} value={u}>
-                {u}
-              </option>
-            ))}
+            {ugelFija ? (
+              <option value={ugelFija}>{ugelFija}</option>
+            ) : (
+              <>
+                <option value="">Todas las UGEL</option>
+                {opcionesFiltros.ugeles.map((u) => (
+                  <option key={u} value={u}>
+                    {u}
+                  </option>
+                ))}
+              </>
+            )}
           </select>
 
           <select
@@ -909,16 +940,15 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
                         <ArrowUpDown className="h-3 w-3" />
                       </button>
                     </th>
-                    <th className="px-3 py-3 text-right font-semibold text-amber-200">
-                      Parciales
-                    </th>
                     <th className="px-3 py-3 text-right font-semibold text-red-200">
                       Inadecuadas
                     </th>
                     <th className="px-3 py-3 text-right font-semibold text-slate-300">
                       Omitidas
                     </th>
-                    <th className="px-2 py-3 text-center font-semibold">Previo</th>
+                    <th className="px-2 py-3 text-center font-semibold">
+                      {modalidadActiva === 'EBR_SECUNDARIA' ? 'Antes proc.' : 'Previo'}
+                    </th>
                     <th className="px-2 py-3 text-center font-semibold">Inicio</th>
                     <th className="px-2 py-3 text-center font-semibold">Proceso</th>
                     <th className="px-2 py-3 text-center font-semibold">
@@ -939,13 +969,13 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
                 <tbody className="divide-y divide-slate-200">
                   {cargando ? (
                     <tr>
-                      <td colSpan={21} className="px-6 py-10 text-center text-slate-500">
+                      <td colSpan={20} className="px-6 py-10 text-center text-slate-500">
                         Cargando consolidado regional...
                       </td>
                     </tr>
                   ) : paginados.length === 0 ? (
                     <tr>
-                      <td colSpan={21} className="px-6 py-10 text-center text-slate-500">
+                      <td colSpan={20} className="px-6 py-10 text-center text-slate-500">
                         No se encontraron fichas para {modConfig.nombreCorto} con los filtros aplicados.
                       </td>
                     </tr>
@@ -995,9 +1025,6 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
                           </td>
                           <td className="px-3 py-2.5 text-right font-mono tabular-nums text-emerald-800 font-semibold whitespace-nowrap">
                             {g.adecuadas} ({g.adecuadas_pct}%)
-                          </td>
-                          <td className="px-3 py-2.5 text-right font-mono tabular-nums text-amber-800 whitespace-nowrap">
-                            {g.parciales} ({g.parciales_pct}%)
                           </td>
                           <td className="px-3 py-2.5 text-right font-mono tabular-nums text-red-800 whitespace-nowrap">
                             {g.inadecuadas} ({g.inadecuadas_pct}%)
@@ -1062,9 +1089,6 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
                       <td className="px-3 py-3 text-right text-emerald-800 whitespace-nowrap">
                         {totales.adecuadas} ({totales.adecuadas_pct}%)
                       </td>
-                      <td className="px-3 py-3 text-right text-amber-800 whitespace-nowrap">
-                        {totales.parciales} ({totales.parciales_pct}%)
-                      </td>
                       <td className="px-3 py-3 text-right text-red-800 whitespace-nowrap">
                         {totales.inadecuadas} ({totales.inadecuadas_pct}%)
                       </td>
@@ -1087,7 +1111,7 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 text-xs text-slate-600">
               <span>
                 Mostrando {paginados.length} de {ordenados.length} fichas · Haga
-                clic en una fila para inspeccionar el consolidado completo de esa I.E.
+                clic en una fila para inspeccionar el consolidado completo de esa I.E. · En reportes estadísticos, Parcial (·) se computa en Inadecuadas (X).
               </span>
               <div className="flex items-center gap-2">
                 <button
@@ -1157,7 +1181,9 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div
               className={`rounded-xl border border-slate-200 bg-white p-5 space-y-3 ${
-                modalidadActiva === 'EBR_SECUNDARIA' ? '' : 'lg:col-span-2'
+                modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA'
+                  ? ''
+                  : 'lg:col-span-2'
               }`}
             >
               <h3 className="font-display text-sm font-bold text-slate-900">
@@ -1169,7 +1195,6 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
                     <tr>
                       <th className="px-2.5 py-2 text-left">Ítem</th>
                       <th className="px-2.5 py-2 text-right">Adec.</th>
-                      <th className="px-2.5 py-2 text-right">Parc.</th>
                       <th className="px-2.5 py-2 text-right">Inad.</th>
                       <th className="px-2.5 py-2 text-right">Omit.</th>
                       <th className="px-2.5 py-2 text-right">% Logro</th>
@@ -1181,9 +1206,6 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
                         <td className="px-2.5 py-1.5 font-semibold">{p.codigo}</td>
                         <td className="px-2.5 py-1.5 text-right text-emerald-800">
                           {p.adecuadas}
-                        </td>
-                        <td className="px-2.5 py-1.5 text-right text-amber-800">
-                          {p.parciales}
                         </td>
                         <td className="px-2.5 py-1.5 text-right text-red-800">
                           {p.inadecuadas}
@@ -1199,9 +1221,12 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
                   </tbody>
                 </table>
               </div>
+              <p className="text-[11px] text-slate-500">
+                Nota: Parcial (·) se computa dentro de Inadecuadas (X).
+              </p>
             </div>
 
-            {modalidadActiva === 'EBR_SECUNDARIA' && (
+            {(modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA') && (
               <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
                 <h3 className="font-display text-sm font-bold text-slate-900">
                   DATOS DE {areaActivaPreg === 'matematica' ? 'COMPETENCIAS' : 'CAPACIDADES'} UGEL · {etiquetaAreaMayus(areaActivaPreg, modalidadActiva)} ({gradoActivoPreg})
@@ -1214,7 +1239,6 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
                           {areaActivaPreg === 'matematica' ? 'Competencia' : 'Capacidad'}
                         </th>
                         <th className="px-2.5 py-2 text-right">Adec.</th>
-                        <th className="px-2.5 py-2 text-right">Parc.</th>
                         <th className="px-2.5 py-2 text-right">Inad.</th>
                         <th className="px-2.5 py-2 text-right">Omit.</th>
                       </tr>
@@ -1225,9 +1249,6 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
                           <td className="px-3 py-2 font-sans text-slate-800">{c.nombre}</td>
                           <td className="px-2.5 py-2 text-right font-semibold text-emerald-800">
                             {c.adecuadas} ({c.adecuadas_pct}%)
-                          </td>
-                          <td className="px-2.5 py-2 text-right text-amber-800">
-                            {c.parciales} ({c.parciales_pct}%)
                           </td>
                           <td className="px-2.5 py-2 text-right text-red-800">
                             {c.inadecuadas} ({c.inadecuadas_pct}%)

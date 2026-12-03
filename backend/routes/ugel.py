@@ -33,6 +33,15 @@ def _resolver_modalidad_ugel():
     return parse_modalidad(request.args.get('modalidad'), 'EBA')
 
 
+def _ugel_fija_usuario():
+    claims = get_jwt()
+    if claims.get('rol') == 'ugel':
+        u = (claims.get('ugel_asignada') or 'TODAS').strip().upper()
+        if u and u != 'TODAS':
+            return u
+    return None
+
+
 def _filtrar_evaluaciones(modalidad):
     area = request.args.get('area', '').strip()
     grado = request.args.get('grado', '').strip().upper()
@@ -40,7 +49,8 @@ def _filtrar_evaluaciones(modalidad):
     provincia = request.args.get('provincia', '').strip().upper()
     tipo = request.args.get('tipo', '').strip().upper()
     estado = request.args.get('estado', '').strip().lower()
-    ugel = request.args.get('ugel', '').strip().upper()
+    ugel_fija = _ugel_fija_usuario()
+    ugel = ugel_fija or request.args.get('ugel', '').strip().upper()
     q = request.args.get('q', '').strip().lower()
 
     areas_permitidas = areas_por_modalidad(modalidad)
@@ -110,6 +120,7 @@ def consolidado():
         return err
 
     modalidad = _resolver_modalidad_ugel()
+    ugel_fija = _ugel_fija_usuario()
     evaluaciones = _filtrar_evaluaciones(modalidad)
     items, bloques = _construir_items(evaluaciones, modalidad)
 
@@ -122,13 +133,20 @@ def consolidado():
             .all()
         ],
     )
-    codigos_registrados = {
-        row[0]
-        for row in db.session.query(Evaluacion.codigo_modular)
+    if ugel_fija:
+        catalogo_modalidad = [
+            i for i in catalogo_modalidad if (i.get('ugel') or '').strip().upper() == ugel_fija
+        ]
+
+    reg_query = (
+        db.session.query(Evaluacion.codigo_modular)
+        .join(Institucion, Evaluacion.codigo_modular == Institucion.codigo_modular)
         .filter(Evaluacion.modalidad == modalidad)
-        .distinct()
-        .all()
-    }
+    )
+    if ugel_fija:
+        reg_query = reg_query.filter(Institucion.ugel == ugel_fija)
+
+    codigos_registrados = {row[0] for row in reg_query.distinct().all()}
     ie_pendientes = [
         i
         for i in catalogo_modalidad
@@ -137,6 +155,7 @@ def consolidado():
 
     return jsonify({
         'modalidad': modalidad,
+        'ugel_asignada': ugel_fija or 'TODAS',
         'items': items,
         'bloques': bloques,
         'catalogo_total': len(catalogo_modalidad),
@@ -177,9 +196,10 @@ def exportar_consolidado():
     headers = [
         'N°', 'Modalidad', 'Distrito', 'Código modular', 'Nombre de I.E.', 'Tipo I.E.',
         'Grado', 'Sección', 'Área', 'UGEL', 'Estado', 'Matriculados', 'Evaluados',
-        'N° Preguntas', 'Adecuadas (n)', 'Adecuadas (%)', 'Parciales (n)',
-        'Parciales (%)', 'Inadecuadas (n)', 'Inadecuadas (%)', 'Omitidas (n)',
-        'Omitidas (%)', 'Previo al inicio', 'Inicio', 'Proceso', 'Satisfactorio',
+        'N° Preguntas', 'Adecuadas (n)', 'Adecuadas (%)', 'Inadecuadas (n)',
+        'Inadecuadas (%)', 'Omitidas (n)', 'Omitidas (%)',
+        'Antes del proceso' if modalidad == 'EBR_SECUNDARIA' else 'Previo al inicio',
+        'Inicio', 'Proceso', 'Satisfactorio',
         'PDF',
     ]
 
@@ -214,8 +234,6 @@ def exportar_consolidado():
                 res['total_preguntas'],
                 g['adecuadas'],
                 f"{g['adecuadas_pct']}%",
-                g['parciales'],
-                f"{g['parciales_pct']}%",
                 g['inadecuadas'],
                 f"{g['inadecuadas_pct']}%",
                 g['omitidas'],
@@ -257,13 +275,15 @@ def exportar_consolidado():
         for fila in armar_filas([it for it in items if it['evaluacion']['area'] == area_cod]):
             ws_a.append(fila)
 
+    tiene_competencias = modalidad in ('EBR_SECUNDARIA', 'EBR_PRIMARIA')
+
     ws_preg = wb.create_sheet('RESULTADOS POR PREGUNTA')
     preg_headers = [
         'Código Modular', 'I.E.', 'Área', 'Grado', 'Sección', 'Ítem',
     ]
-    if modalidad == 'EBR_SECUNDARIA':
+    if tiene_competencias:
         preg_headers.append('Competencia / Capacidad')
-    preg_headers.extend(['Adecuadas', 'Parciales', 'Inadecuadas', 'Omitidas', '% Logro'])
+    preg_headers.extend(['Adecuadas', 'Inadecuadas', 'Omitidas', '% Logro'])
     ws_preg.append(preg_headers)
 
     for it in items:
@@ -278,23 +298,21 @@ def exportar_consolidado():
                 ev['seccion'],
                 pq['codigo'],
             ]
-            if modalidad == 'EBR_SECUNDARIA':
+            if tiene_competencias:
                 row.append(pq.get('competencia_nombre') or 'Sin asignar')
             row.extend([
                 pq['adecuadas'],
-                pq['parciales'],
                 pq['inadecuadas'],
                 pq['omitidas'],
                 f"{pq['porcentaje_logro']}%",
             ])
             ws_preg.append(row)
 
-    if modalidad == 'EBR_SECUNDARIA':
+    if tiene_competencias:
         ws_comp = wb.create_sheet('DATOS COMPETENCIAS')
         ws_comp.append([
             'Área', 'Grado', 'Competencia / Capacidad', 'Adecuadas (n)', 'Adecuadas (%)',
-            'Parciales (n)', 'Parciales (%)', 'Inadecuadas (n)', 'Inadecuadas (%)',
-            'Omitidas (n)', 'Omitidas (%)',
+            'Inadecuadas (n)', 'Inadecuadas (%)', 'Omitidas (n)', 'Omitidas (%)',
         ])
         for area_cod, grados_dict in bloques.items():
             for grado_cod, b in grados_dict.items():
@@ -305,8 +323,6 @@ def exportar_consolidado():
                         c['nombre'],
                         c['adecuadas'],
                         f"{c['adecuadas_pct']}%",
-                        c['parciales'],
-                        f"{c['parciales_pct']}%",
                         c['inadecuadas'],
                         f"{c['inadecuadas_pct']}%",
                         c['omitidas'],

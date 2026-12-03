@@ -17,12 +17,12 @@ import {
   PlantillaPregunta,
   ResumenEvaluacion,
   SIMBOLO_RESPUESTA,
+  etiquetaNivelLogro,
 } from '../types/ecre';
 import {
   AgregadoGradoArea,
   generarDefinicionPreguntas,
   permiteOmitidaArea,
-  permiteParcialArea,
 } from './calculations';
 
 export function etiquetaArea(
@@ -64,8 +64,9 @@ export function exportarMatrizExcel(
   const ieNombre = evaluacion.institucion?.nombre || evaluacion.codigo_modular;
   const areaTexto = etiquetaAreaMayus(evaluacion.area, modalidad);
   const modTexto = MODALIDADES_CONFIG[modalidad].nombreCorto.toUpperCase();
-  const conParcial = permiteParcialArea(evaluacion);
   const conOmitida = permiteOmitidaArea(evaluacion);
+  const tieneComp =
+    modalidad === 'EBR_SECUNDARIA' || modalidad === 'EBR_PRIMARIA';
   const defaultVal = 'O';
 
   const cabeceraInstitucional = [
@@ -80,7 +81,7 @@ export function exportarMatrizExcel(
       'Evaluados:',
       evaluacion.evaluados,
     ],
-    [],
+    ['Nota: En columnas resumen y estadísticas, Parcial (·) se computa dentro de Inadecuadas (X).'],
   ];
 
   const headersMatriz = [
@@ -88,7 +89,6 @@ export function exportarMatrizExcel(
     'APELLIDOS Y NOMBRES / CÓDIGO',
     ...preguntas.map((p) => p.codigo),
     'ADECUADAS',
-    ...(conParcial ? ['PARCIALES'] : []),
     'INADECUADAS',
     ...(conOmitida ? ['OMITIDAS'] : []),
     '% ADECUADAS',
@@ -104,11 +104,10 @@ export function exportarMatrizExcel(
         (p) => SIMBOLO_RESPUESTA[est.respuestas[p.codigo] || defaultVal].simbolo
       ),
       resEst?.adecuadas ?? 0,
-      ...(conParcial ? [resEst?.parciales ?? 0] : []),
       resEst?.inadecuadas ?? 0,
       ...(conOmitida ? [resEst?.omitidas ?? 0] : []),
       `${resEst?.porcentaje_adecuadas ?? 0}%`,
-      resEst?.nivel_logro ?? 'PREVIO AL INICIO',
+      etiquetaNivelLogro(resEst?.nivel_logro ?? 'PREVIO AL INICIO', modalidad),
     ];
   });
 
@@ -117,7 +116,6 @@ export function exportarMatrizExcel(
     'TOTAL ADECUADAS POR ÍTEM',
     ...resumen.por_pregunta.map((p) => p.adecuadas),
     resumen.totales_globales.adecuadas,
-    ...(conParcial ? [resumen.totales_globales.parciales] : []),
     resumen.totales_globales.inadecuadas,
     ...(conOmitida ? [resumen.totales_globales.omitidas] : []),
     `${resumen.promedio_adecuadas_pct}%`,
@@ -143,9 +141,8 @@ export function exportarMatrizExcel(
   const headersPreg = [
     'ÍTEM / PREGUNTA',
     ...(evaluacion.area === 'lectura' ? ['TEXTO'] : []),
-    ...(modalidad === 'EBR_SECUNDARIA' ? ['COMPETENCIA / CAPACIDAD'] : []),
+    ...(tieneComp ? ['COMPETENCIA / CAPACIDAD'] : []),
     'ADECUADAS (✔)',
-    ...(conParcial ? ['PARCIALES (·)'] : []),
     'INADECUADAS (X)',
     ...(conOmitida ? ['OMITIDAS (-)'] : []),
     'TOTAL EVALUADOS',
@@ -157,9 +154,8 @@ export function exportarMatrizExcel(
     ...(evaluacion.area === 'lectura'
       ? [`TEXTO ${String(p.texto_num || 1).padStart(2, '0')}`]
       : []),
-    ...(modalidad === 'EBR_SECUNDARIA' ? [p.competencia_nombre || 'Sin asignar'] : []),
+    ...(tieneComp ? [p.competencia_nombre || 'Sin asignar'] : []),
     p.adecuadas,
-    ...(conParcial ? [p.parciales] : []),
     p.inadecuadas,
     ...(conOmitida ? [p.omitidas] : []),
     p.total_respuestas,
@@ -169,16 +165,14 @@ export function exportarMatrizExcel(
   const wsPreg = XLSX.utils.aoa_to_sheet([headersPreg, ...filasPreg]);
   XLSX.utils.book_append_sheet(wb, wsPreg, 'RESULTADOS POR PREGUNTA');
 
-  if (modalidad === 'EBR_SECUNDARIA' && resumen.por_competencia.length > 0) {
+  if (tieneComp && resumen.por_competencia.length > 0) {
     const wsComp = XLSX.utils.aoa_to_sheet([
-      ['ORDEN', 'COMPETENCIA / CAPACIDAD', 'ADECUADAS', '% ADEC.', 'PARCIALES', '% PARC.', 'INADECUADAS', '% INAD.', 'OMITIDAS', '% OMIT.'],
+      ['ORDEN', 'COMPETENCIA / CAPACIDAD', 'ADECUADAS', '% ADEC.', 'INADECUADAS', '% INAD.', 'OMITIDAS', '% OMIT.'],
       ...resumen.por_competencia.map((c) => [
         c.orden,
         c.nombre,
         c.adecuadas,
         `${c.adecuadas_pct}%`,
-        c.parciales,
-        `${c.parciales_pct}%`,
         c.inadecuadas,
         `${c.inadecuadas_pct}%`,
         c.omitidas,
@@ -213,7 +207,6 @@ export function exportarMatrizPDF(
   const ieNombre = evaluacion.institucion?.nombre || evaluacion.codigo_modular;
   const areaTexto = etiquetaArea(evaluacion.area, modalidad);
   const modTexto = MODALIDADES_CONFIG[modalidad].nombreCorto.toUpperCase();
-  const conParcial = permiteParcialArea(evaluacion);
   const conOmitida = permiteOmitidaArea(evaluacion);
   const defaultVal = 'O';
 
@@ -229,7 +222,7 @@ export function exportarMatrizPDF(
     21
   );
   doc.text(
-    `Docente: ${evaluacion.docente_aplicador}  |  Matriculados: ${evaluacion.matriculados}  |  Evaluados: ${evaluacion.evaluados} (${resumen.participacion_pct}%)  |  Promedio adecuadas: ${resumen.promedio_adecuadas_pct}%`,
+    `Docente: ${evaluacion.docente_aplicador}  |  Matriculados: ${evaluacion.matriculados}  |  Evaluados: ${evaluacion.evaluados} (${resumen.participacion_pct}%)  |  Promedio adecuadas: ${resumen.promedio_adecuadas_pct}%  |  Parcial (~) computa en INAD`,
     14,
     26
   );
@@ -247,7 +240,6 @@ export function exportarMatrizPDF(
       'ESTUDIANTE',
       ...preguntas.map((p) => p.etiqueta),
       'ADEC',
-      ...(conParcial ? ['PARC'] : []),
       'INAD',
       ...(conOmitida ? ['OMIT'] : []),
       'NIVEL DE LOGRO',
@@ -263,10 +255,9 @@ export function exportarMatrizPDF(
         mapPdfSimbolo(est.respuestas[p.codigo] || defaultVal)
       ),
       String(r?.adecuadas ?? 0),
-      ...(conParcial ? [String(r?.parciales ?? 0)] : []),
       String(r?.inadecuadas ?? 0),
       ...(conOmitida ? [String(r?.omitidas ?? 0)] : []),
-      r?.nivel_logro ?? 'PREVIO AL INICIO',
+      etiquetaNivelLogro(r?.nivel_logro ?? 'PREVIO AL INICIO', modalidad),
     ];
   });
 
@@ -299,7 +290,12 @@ export function exportarMatrizPDF(
   );
 }
 
-function construirHojaAreaConsolidado(subset: ConsolidadoItem[]) {
+function construirHojaAreaConsolidado(
+  subset: ConsolidadoItem[],
+  modalidad: ModalidadEducativa = 'EBA'
+) {
+  const labelPrevio =
+    modalidad === 'EBR_SECUNDARIA' ? 'Antes del proceso' : 'Previo al inicio';
   const headers = [
     'N°',
     'UGEL',
@@ -317,13 +313,11 @@ function construirHojaAreaConsolidado(subset: ConsolidadoItem[]) {
     'N.º ítems',
     'Adecuadas (n)',
     'Adecuadas (%)',
-    'Parciales (n)',
-    'Parciales (%)',
     'Inadecuadas (n)',
     'Inadecuadas (%)',
     'Omitidas (n)',
     'Omitidas (%)',
-    'Previo al inicio',
+    labelPrevio,
     'Inicio',
     'Proceso',
     'Satisfactorio',
@@ -350,8 +344,6 @@ function construirHojaAreaConsolidado(subset: ConsolidadoItem[]) {
       resumen.total_preguntas,
       g.adecuadas,
       `${g.adecuadas_pct}%`,
-      g.parciales,
-      `${g.parciales_pct}%`,
       g.inadecuadas,
       `${g.inadecuadas_pct}%`,
       g.omitidas,
@@ -375,6 +367,10 @@ function construirHojasBloques(
   modalidad: ModalidadEducativa = 'EBA'
 ) {
   const grados = GRADOS_POR_MODALIDAD[modalidad];
+  const tieneComp =
+    modalidad === 'EBR_SECUNDARIA' || modalidad === 'EBR_PRIMARIA';
+  const labelPrevioMayus =
+    modalidad === 'EBR_SECUNDARIA' ? 'ANTES DEL PROCESO' : 'PREVIO AL INICIO';
   const areas: AreaEvaluacion[] =
     modalidad === 'EBR_SECUNDARIA' && habilitarEscritura
       ? ['escritura', 'lectura', 'matematica']
@@ -386,9 +382,8 @@ function construirHojasBloques(
       'ÁREA',
       'GRADO',
       'PREGUNTA / CRITERIO',
-      ...(modalidad === 'EBR_SECUNDARIA' ? ['COMPETENCIA / CAPACIDAD'] : []),
+      ...(tieneComp ? ['COMPETENCIA / CAPACIDAD'] : []),
       'ADECUADAS',
-      'PARCIALES',
       'INADECUADAS',
       'OMITIDAS',
       'TOTAL',
@@ -404,9 +399,8 @@ function construirHojasBloques(
           etiquetaAreaMayus(area, modalidad),
           grado,
           p.codigo,
-          ...(modalidad === 'EBR_SECUNDARIA' ? [p.competencia_nombre || 'Sin asignar'] : []),
+          ...(tieneComp ? [p.competencia_nombre || 'Sin asignar'] : []),
           p.adecuadas,
-          p.parciales,
           p.inadecuadas,
           p.omitidas,
           p.total_respuestas,
@@ -423,7 +417,7 @@ function construirHojasBloques(
 
   // CONSOLIDADOS (Bloque B)
   const rowsCons: (string | number)[][] = [
-    ['ÁREA', 'GRADO', 'FICHAS', 'MATRICULADOS', 'EVALUADOS', 'PREVIO AL INICIO', 'INICIO', 'PROCESO', 'SATISFACTORIO', '% ADECUADAS'],
+    ['ÁREA', 'GRADO', 'FICHAS', 'MATRICULADOS', 'EVALUADOS', labelPrevioMayus, 'INICIO', 'PROCESO', 'SATISFACTORIO', '% ADECUADAS'],
   ];
   for (const area of areas) {
     for (const grado of grados) {
@@ -449,10 +443,10 @@ function construirHojasBloques(
     nombreResumen
   );
 
-  // DATOS COMPETENCIAS (Bloque C - exclusivo de EBR Secundaria)
-  if (modalidad === 'EBR_SECUNDARIA') {
+  // DATOS COMPETENCIAS (Bloque C - EBR Primaria oficial y EBR Secundaria manual)
+  if (tieneComp) {
     const rowsComp: (string | number)[][] = [
-      ['ÁREA', 'GRADO', 'COMPETENCIA / CAPACIDAD', 'ADECUADAS', '% ADEC.', 'PARCIALES', '% PARC.', 'INADECUADAS', '% INAD.', 'OMITIDAS', '% OMIT.'],
+      ['ÁREA', 'GRADO', 'COMPETENCIA / CAPACIDAD', 'ADECUADAS', '% ADEC.', 'INADECUADAS', '% INAD.', 'OMITIDAS', '% OMIT.'],
     ];
     for (const area of areas) {
       for (const grado of grados) {
@@ -465,8 +459,6 @@ function construirHojasBloques(
             c.nombre,
             c.adecuadas,
             `${c.adecuadas_pct}%`,
-            c.parciales,
-            `${c.parciales_pct}%`,
             c.inadecuadas,
             `${c.inadecuadas_pct}%`,
             c.omitidas,
@@ -522,12 +514,24 @@ export function exportarDirectivoExcel(
 
   if (mostrarEscritura) {
     const esc = items.filter((i) => i.evaluacion.area === 'escritura');
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(construirHojaAreaConsolidado(esc)), 'RESULTADOS ESCRITURA');
+    XLSX.utils.book_append_sheet(
+      wb,
+      XLSX.utils.aoa_to_sheet(construirHojaAreaConsolidado(esc, modalidad)),
+      'RESULTADOS ESCRITURA'
+    );
   }
   const lec = items.filter((i) => i.evaluacion.area === 'lectura');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(construirHojaAreaConsolidado(lec)), 'RESULTADOS LECTURA');
+  XLSX.utils.book_append_sheet(
+    wb,
+    XLSX.utils.aoa_to_sheet(construirHojaAreaConsolidado(lec, modalidad)),
+    'RESULTADOS LECTURA'
+  );
   const mat = items.filter((i) => i.evaluacion.area === 'matematica');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(construirHojaAreaConsolidado(mat)), 'RESULTADOS MATEMATICA');
+  XLSX.utils.book_append_sheet(
+    wb,
+    XLSX.utils.aoa_to_sheet(construirHojaAreaConsolidado(mat, modalidad)),
+    'RESULTADOS MATEMATICA'
+  );
 
   construirHojasBloques(wb, bloques, mostrarEscritura, 'CONSOLIDADOS IE', modalidad);
   XLSX.writeFile(wb, `ECRE_2026_${modalidad}_IE_${institucion.codigo_modular}.xlsx`);
@@ -582,9 +586,12 @@ export function exportarDirectivoPDF(
     }
   }
 
+  const labelPrevioHead =
+    modalidad === 'EBR_SECUNDARIA' ? 'ANTES PROC.' : 'PREVIO';
+
   autoTable(doc, {
     startY: 27,
-    head: [['ÁREA', 'GRADO', 'FICHAS', 'MATRIC.', 'EVAL.', 'PREVIO', 'INICIO', 'PROCESO', 'SATISF.', '% ADEC.']],
+    head: [['ÁREA', 'GRADO', 'FICHAS', 'MATRIC.', 'EVAL.', labelPrevioHead, 'INICIO', 'PROCESO', 'SATISF.', '% ADEC.']],
     body,
     styles: { fontSize: 8, halign: 'center' },
     headStyles: { fillColor: [30, 58, 138], textColor: [255, 255, 255] },
@@ -607,7 +614,7 @@ export function exportarConsolidadoUGELExcel(
 
   XLSX.utils.book_append_sheet(
     wb,
-    XLSX.utils.aoa_to_sheet(construirHojaAreaConsolidado(items)),
+    XLSX.utils.aoa_to_sheet(construirHojaAreaConsolidado(items, modalidad)),
     'CONSOLIDADO GENERAL'
   );
 
@@ -615,7 +622,7 @@ export function exportarConsolidadoUGELExcel(
     const esc = items.filter((i) => i.evaluacion.area === 'escritura');
     XLSX.utils.book_append_sheet(
       wb,
-      XLSX.utils.aoa_to_sheet(construirHojaAreaConsolidado(esc)),
+      XLSX.utils.aoa_to_sheet(construirHojaAreaConsolidado(esc, modalidad)),
       'RESULTADOS ESCRITURA'
     );
   }
@@ -623,14 +630,14 @@ export function exportarConsolidadoUGELExcel(
   const lec = items.filter((i) => i.evaluacion.area === 'lectura');
   XLSX.utils.book_append_sheet(
     wb,
-    XLSX.utils.aoa_to_sheet(construirHojaAreaConsolidado(lec)),
+    XLSX.utils.aoa_to_sheet(construirHojaAreaConsolidado(lec, modalidad)),
     'RESULTADOS LECTURA'
   );
 
   const mat = items.filter((i) => i.evaluacion.area === 'matematica');
   XLSX.utils.book_append_sheet(
     wb,
-    XLSX.utils.aoa_to_sheet(construirHojaAreaConsolidado(mat)),
+    XLSX.utils.aoa_to_sheet(construirHojaAreaConsolidado(mat, modalidad)),
     'RESULTADOS MATEMATICA'
   );
 
@@ -648,6 +655,8 @@ export function exportarConsolidadoUGELCSV(
   items: ConsolidadoItem[],
   modalidad: ModalidadEducativa = 'EBA'
 ) {
+  const labelPrevio =
+    modalidad === 'EBR_SECUNDARIA' ? 'Antes del proceso' : 'Previo al inicio';
   const headers = [
     'N°',
     'UGEL',
@@ -665,13 +674,11 @@ export function exportarConsolidadoUGELCSV(
     'Preguntas',
     'Adecuadas',
     'Adecuadas %',
-    'Parciales',
-    'Parciales %',
     'Inadecuadas',
     'Inadecuadas %',
     'Omitidas',
     'Omitidas %',
-    'Previo al inicio',
+    labelPrevio,
     'Inicio',
     'Proceso',
     'Satisfactorio',
@@ -704,8 +711,6 @@ export function exportarConsolidadoUGELCSV(
         resumen.total_preguntas,
         g.adecuadas,
         g.adecuadas_pct,
-        g.parciales,
-        g.parciales_pct,
         g.inadecuadas,
         g.inadecuadas_pct,
         g.omitidas,

@@ -24,6 +24,7 @@ import {
   MODALIDADES_CONFIG,
   ModalidadEducativa,
   RolUsuario,
+  UGELES_REGION_ICA,
   Usuario,
 } from '../types/ecre';
 import { api } from '../services/api';
@@ -93,6 +94,15 @@ const CREDENCIALES_POR_MODALIDAD: Record<ModalidadEducativa, CredencialDemoItem[
       icon: BookOpen,
     },
     {
+      id: 19,
+      rolLabel: 'UGEL Palpa · EBA',
+      correo: 'ugel.palpa@ugelica.gob.pe',
+      pass: 'Ugel2026!',
+      detalle: 'Consolidado exclusivo UGEL Palpa · EBA',
+      destacado: false,
+      icon: Building2,
+    },
+    {
       id: 5,
       rolLabel: 'Administrador DRE Ica',
       correo: 'admin@ugelica.gob.pe',
@@ -108,7 +118,7 @@ const CREDENCIALES_POR_MODALIDAD: Record<ModalidadEducativa, CredencialDemoItem[
       rolLabel: 'Representante UGEL · EBR Primaria',
       correo: 'especialista.primaria@ugelica.gob.pe',
       pass: 'Ugel2026!',
-      detalle: 'Especialista exclusivo EBR Primaria (2.º, 4.º y 6.º)',
+      detalle: 'Especialista regional EBR Primaria (2.º, 4.º y 6.º)',
       destacado: true,
       icon: Building2,
     },
@@ -126,7 +136,7 @@ const CREDENCIALES_POR_MODALIDAD: Record<ModalidadEducativa, CredencialDemoItem[
       rolLabel: 'Docente Matemática Primaria',
       correo: 'erojas@primariaica.edu.pe',
       pass: 'Docente2026!',
-      detalle: 'I.E. 22303 · 2.º, 4.º y 6.º Matemática',
+      detalle: 'I.E. 22303 · 10 ítems · 4 competencias oficiales',
       destacado: false,
       icon: Calculator,
     },
@@ -135,9 +145,27 @@ const CREDENCIALES_POR_MODALIDAD: Record<ModalidadEducativa, CredencialDemoItem[
       rolLabel: 'Docente Comp. Lectora Primaria',
       correo: 'mquispe@primariaica.edu.pe',
       pass: 'Docente2026!',
-      detalle: 'I.E. 22303 · 2.º, 4.º y 6.º Lectura',
+      detalle: 'I.E. 22303 · Textos oficiales (10 ítems · 3 capacidades)',
       destacado: false,
       icon: BookOpen,
+    },
+    {
+      id: 15,
+      rolLabel: 'UGEL Ica · Primaria',
+      correo: 'ugel.ica@ugelica.gob.pe',
+      pass: 'Ugel2026!',
+      detalle: 'Consolidado exclusivo UGEL Ica',
+      destacado: false,
+      icon: Building2,
+    },
+    {
+      id: 16,
+      rolLabel: 'UGEL Chincha · Primaria',
+      correo: 'ugel.chincha@ugelica.gob.pe',
+      pass: 'Ugel2026!',
+      detalle: 'Consolidado exclusivo UGEL Chincha',
+      destacado: false,
+      icon: Building2,
     },
     {
       id: 5,
@@ -155,7 +183,7 @@ const CREDENCIALES_POR_MODALIDAD: Record<ModalidadEducativa, CredencialDemoItem[
       rolLabel: 'Representante UGEL · EBR Secundaria',
       correo: 'especialista.secundaria@ugelica.gob.pe',
       pass: 'Ugel2026!',
-      detalle: 'Especialista exclusivo EBR Secundaria (1.º a 5.º)',
+      detalle: 'Especialista regional EBR Secundaria (1.º a 5.º)',
       destacado: true,
       icon: Building2,
     },
@@ -185,6 +213,24 @@ const CREDENCIALES_POR_MODALIDAD: Record<ModalidadEducativa, CredencialDemoItem[
       detalle: 'Lectura y Escritura · Elige el apartado al crear cada ficha',
       destacado: false,
       icon: BookOpen,
+    },
+    {
+      id: 17,
+      rolLabel: 'UGEL Pisco · Secundaria',
+      correo: 'ugel.pisco@ugelica.gob.pe',
+      pass: 'Ugel2026!',
+      detalle: 'Consolidado exclusivo UGEL Pisco',
+      destacado: false,
+      icon: Building2,
+    },
+    {
+      id: 18,
+      rolLabel: 'UGEL Nasca · Secundaria',
+      correo: 'ugel.nasca@ugelica.gob.pe',
+      pass: 'Ugel2026!',
+      detalle: 'Consolidado exclusivo UGEL Nasca',
+      destacado: false,
+      icon: Building2,
     },
     {
       id: 5,
@@ -219,7 +265,8 @@ export const AuthView: React.FC<AuthViewProps> = ({
   const credencialesLista = CREDENCIALES_POR_MODALIDAD[modalidad];
 
   const [modo, setModo] = useState<'login' | 'registro'>('login');
-  const [rolRegistro, setRolRegistro] = useState<'docente' | 'directivo'>('docente');
+  const [rolRegistro, setRolRegistro] = useState<'docente' | 'directivo' | 'ugel'>('docente');
+  const [ugelAsignada, setUgelAsignada] = useState<string>(UGELES_REGION_ICA[0]);
   const [nombre, setNombre] = useState('');
   const [correo, setCorreo] = useState('');
   const [password, setPassword] = useState('');
@@ -286,21 +333,23 @@ export const AuthView: React.FC<AuthViewProps> = ({
         setError('Ingrese sus apellidos y nombres completos.');
         return;
       }
-      if (!/^\d{7}$/.test(codigoModular.trim())) {
-        setError('Ingrese un código modular válido de 7 dígitos.');
-        return;
-      }
-      if (!instEncontrada && esNuevaIe) {
-        if (
-          nuevaIe.nombre.trim().length < 3 ||
-          !nuevaIe.departamento ||
-          !nuevaIe.provincia ||
-          !nuevaIe.distrito.trim()
-        ) {
-          setError(
-            'Complete el nombre de la nueva I.E., Departamento, Provincia y Distrito.'
-          );
+      if (rolRegistro !== 'ugel') {
+        if (!/^\d{7}$/.test(codigoModular.trim())) {
+          setError('Ingrese un código modular válido de 7 dígitos.');
           return;
+        }
+        if (!instEncontrada && esNuevaIe) {
+          if (
+            nuevaIe.nombre.trim().length < 3 ||
+            !nuevaIe.departamento ||
+            !nuevaIe.provincia ||
+            !nuevaIe.distrito.trim()
+          ) {
+            setError(
+              'Complete el nombre de la nueva I.E., Departamento, Provincia y Distrito.'
+            );
+            return;
+          }
         }
       }
       if (password.length < 6) {
@@ -320,10 +369,13 @@ export const AuthView: React.FC<AuthViewProps> = ({
               password,
               rol: rolRegistro as RolUsuario,
               modalidad,
-              codigo_modular: codigoModular.trim(),
+              codigo_modular: rolRegistro === 'ugel' ? null : codigoModular.trim(),
               area: rolRegistro === 'docente' ? area : null,
+              ugel_asignada: rolRegistro === 'ugel' ? ugelAsignada : undefined,
               institucion_nueva:
-                !instEncontrada && esNuevaIe ? nuevaIe : undefined,
+                rolRegistro !== 'ugel' && !instEncontrada && esNuevaIe
+                  ? nuevaIe
+                  : undefined,
             });
       onAuthenticated(resp.usuario);
     } catch (err) {
@@ -486,11 +538,13 @@ export const AuthView: React.FC<AuthViewProps> = ({
                         ? '4 competencias CNEB (asignación manual). Símbolos ✔ · X -.'
                         : modalidad === 'EBA'
                         ? '4.º grado (P1–P28). Símbolos ✔ · X -.'
-                        : '2.º, 4.º y 6.º (P1–P20). Símbolos ✔ · X -.';
+                        : '10 ítems · 4 competencias oficiales. Símbolos ✔ · X -.';
                   } else if (ar === 'lectura') {
                     detalleArea =
                       modalidad === 'EBR_SECUNDARIA'
                         ? '3 capacidades de lectura (asignación manual). Símbolos ✔ · X -.'
+                        : modalidad === 'EBR_PRIMARIA'
+                        ? 'Por textos (10 ítems) · 3 capacidades oficiales. Símbolos ✔ · X -.'
                         : 'Agrupada por Textos 01..n. Símbolos ✔ · X -.';
                   } else if (ar === 'escritura') {
                     detalleArea =
@@ -655,7 +709,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                       : 'text-slate-600 hover:text-emerald-900'
                   }`}
                 >
-                  Registrar cuenta I.E.
+                  Registrar cuenta
                 </button>
               </div>
 
@@ -667,6 +721,8 @@ export const AuthView: React.FC<AuthViewProps> = ({
               <p className="mt-1 text-xs text-slate-600">
                 {modo === 'login'
                   ? 'Ingrese su correo y contraseña o seleccione un acceso rápido.'
+                  : rolRegistro === 'ugel'
+                  ? 'Registre su cuenta de representante UGEL seleccionando la provincia correspondiente (solo lectura regional).'
                   : 'Si el código modular existe se autocompleta; si es una I.E. nueva puede registrarla con su Departamento, Provincia y Distrito.'}
               </p>
 
@@ -686,11 +742,11 @@ export const AuthView: React.FC<AuthViewProps> = ({
                       <span className="block text-xs font-semibold text-slate-700 mb-1.5">
                         Perfil a registrar
                       </span>
-                      <div className="grid grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-3 gap-2">
                         <button
                           type="button"
                           onClick={() => setRolRegistro('docente')}
-                          className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+                          className={`rounded-lg border px-2 py-2 text-xs font-semibold transition-colors ${
                             rolRegistro === 'docente'
                               ? 'border-emerald-600 bg-emerald-50 text-emerald-950'
                               : 'border-slate-200 bg-white text-slate-600'
@@ -701,13 +757,24 @@ export const AuthView: React.FC<AuthViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setRolRegistro('directivo')}
-                          className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+                          className={`rounded-lg border px-2 py-2 text-xs font-semibold transition-colors ${
                             rolRegistro === 'directivo'
                               ? 'border-emerald-600 bg-emerald-50 text-emerald-950'
                               : 'border-slate-200 bg-white text-slate-600'
                           }`}
                         >
                           Directivo de I.E.
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setRolRegistro('ugel')}
+                          className={`rounded-lg border px-2 py-2 text-xs font-semibold transition-colors ${
+                            rolRegistro === 'ugel'
+                              ? 'border-emerald-600 bg-emerald-50 text-emerald-950'
+                              : 'border-slate-200 bg-white text-slate-600'
+                          }`}
+                        >
+                          Representante UGEL
                         </button>
                       </div>
                     </div>
@@ -730,45 +797,73 @@ export const AuthView: React.FC<AuthViewProps> = ({
                       />
                     </div>
 
-                    <div>
-                      <label
-                        htmlFor="auth-codmod"
-                        className="block text-sm font-medium text-slate-700"
-                      >
-                        Código modular de la I.E. (7 dígitos)
-                      </label>
-                      <input
-                        id="auth-codmod"
-                        type="text"
-                        inputMode="numeric"
-                        maxLength={7}
-                        required
-                        value={codigoModular}
-                        onChange={(e) =>
-                          setCodigoModular(
-                            e.target.value.replace(/\D/g, '').slice(0, 7)
-                          )
-                        }
-                        placeholder="Ej. 0275941 o un código nuevo"
-                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-mono text-sm tracking-wider text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-                      />
-                      {instEncontrada && (
-                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-emerald-800">
-                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                          <span>
-                            {instEncontrada.nombre} · {instEncontrada.departamento} /{' '}
-                            {instEncontrada.provincia} / {instEncontrada.distrito}
-                          </span>
+                    {rolRegistro === 'ugel' ? (
+                      <div>
+                        <label
+                          htmlFor="auth-ugel-asignada"
+                          className="block text-sm font-medium text-slate-700"
+                        >
+                          UGEL asignada (Región Ica)
+                        </label>
+                        <select
+                          id="auth-ugel-asignada"
+                          value={ugelAsignada}
+                          onChange={(e) => setUgelAsignada(e.target.value)}
+                          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                        >
+                          {UGELES_REGION_ICA.map((ug) => (
+                            <option key={ug} value={ug}>
+                              {ug}
+                            </option>
+                          ))}
+                        </select>
+                        <p className="mt-1 text-[11px] text-emerald-800">
+                          Visualizará únicamente las instituciones educativas pertenecientes a {ugelAsignada}.
                         </p>
-                      )}
-                    </div>
+                      </div>
+                    ) : (
+                      <>
+                        <div>
+                          <label
+                            htmlFor="auth-codmod"
+                            className="block text-sm font-medium text-slate-700"
+                          >
+                            Código modular de la I.E. (7 dígitos)
+                          </label>
+                          <input
+                            id="auth-codmod"
+                            type="text"
+                            inputMode="numeric"
+                            maxLength={7}
+                            required
+                            value={codigoModular}
+                            onChange={(e) =>
+                              setCodigoModular(
+                                e.target.value.replace(/\D/g, '').slice(0, 7)
+                              )
+                            }
+                            placeholder="Ej. 0275941 o un código nuevo"
+                            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-mono text-sm tracking-wider text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                          />
+                          {instEncontrada && (
+                            <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-emerald-800">
+                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                              <span>
+                                {instEncontrada.nombre} · {instEncontrada.departamento} /{' '}
+                                {instEncontrada.provincia} / {instEncontrada.distrito}
+                              </span>
+                            </p>
+                          )}
+                        </div>
 
-                    {esNuevaIe && !instEncontrada && (
-                      <UbigeoNuevaIeFields
-                        value={nuevaIe}
-                        onChange={setNuevaIe}
-                        compacto
-                      />
+                        {esNuevaIe && !instEncontrada && (
+                          <UbigeoNuevaIeFields
+                            value={nuevaIe}
+                            onChange={setNuevaIe}
+                            compacto
+                          />
+                        )}
+                      </>
                     )}
                   </>
                 )}

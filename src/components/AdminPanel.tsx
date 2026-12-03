@@ -12,6 +12,7 @@ import {
   MODALIDADES_LISTA,
   ModalidadEducativa,
   SistemaConfig,
+  UGELES_REGION_ICA,
   Usuario,
 } from '../types/ecre';
 import { api } from '../services/api';
@@ -367,14 +368,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 <label className="block text-xs font-medium text-slate-700">
                   UGEL asignada
                 </label>
-                <input
-                  type="text"
-                  required
+                <select
                   value={ugelAsignada}
                   onChange={(e) => setUgelAsignada(e.target.value)}
-                  placeholder="TODAS o UGEL ICA"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
-                />
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+                >
+                  <option value="TODAS">TODAS (DRE Ica regional)</option>
+                  {UGELES_REGION_ICA.map((ug) => (
+                    <option key={ug} value={ug}>
+                      {ug}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

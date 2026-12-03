@@ -83,7 +83,17 @@ export const api = {
     return data;
   },
 
-  async registro({ nombre, correo, password, rol, modalidad, codigo_modular, area, institucion_nueva }) {
+  async registro({
+    nombre,
+    correo,
+    password,
+    rol,
+    modalidad,
+    codigo_modular,
+    area,
+    ugel_asignada,
+    institucion_nueva,
+  }) {
     const data = await request('/auth/registro', {
       method: 'POST',
       body: JSON.stringify({
@@ -94,6 +104,7 @@ export const api = {
         modalidad,
         codigo_modular,
         area,
+        ...(ugel_asignada ? { ugel_asignada } : {}),
         ...(institucion_nueva ? { institucion_nueva } : {}),
       }),
     });

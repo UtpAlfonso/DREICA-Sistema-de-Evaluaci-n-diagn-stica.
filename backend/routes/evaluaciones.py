@@ -20,6 +20,7 @@ from utils_resumen import (
     calcular_resumen_evaluacion,
     grados_por_modalidad,
     nivel_institucion_por_modalidad,
+    obtener_estructura_textos_defecto,
     obtener_o_calcular_resumen,
     parse_modalidad,
     preguntas_por_defecto,
@@ -44,6 +45,11 @@ def _verificar_acceso_evaluacion(evaluacion, solo_lectura=False):
             return False, (jsonify({'error': 'El perfil UGEL es de solo lectura.'}), 403)
         if claims.get('modalidad') and mod_ev != claims.get('modalidad'):
             return False, (jsonify({'error': 'Esta ficha pertenece a otra modalidad educativa.'}), 403)
+        ugel_asig = (claims.get('ugel_asignada') or 'TODAS').strip().upper()
+        if ugel_asig and ugel_asig != 'TODAS':
+            inst = evaluacion.institucion or db.session.get(Institucion, evaluacion.codigo_modular)
+            if inst and (inst.ugel or '').strip().upper() != ugel_asig:
+                return False, (jsonify({'error': f'Esta ficha pertenece a otra jurisdicción ({inst.ugel}).'}), 403)
         return True, None
 
     if rol == 'directivo':
@@ -73,8 +79,12 @@ def listar_evaluaciones():
         query = query.filter_by(codigo_modular=claims.get('codigo_modular'))
         if claims.get('modalidad'):
             query = query.filter_by(modalidad=claims.get('modalidad'))
-    elif rol == 'ugel' and claims.get('modalidad'):
-        query = query.filter_by(modalidad=claims.get('modalidad'))
+    elif rol == 'ugel':
+        if claims.get('modalidad'):
+            query = query.filter_by(modalidad=claims.get('modalidad'))
+        ugel_asig = (claims.get('ugel_asignada') or 'TODAS').strip().upper()
+        if ugel_asig and ugel_asig != 'TODAS':
+            query = query.join(Institucion).filter(Institucion.ugel == ugel_asig)
 
     if rol not in ('ugel', 'directivo') and mod_param in MODALIDADES_LISTA:
         query = query.filter_by(modalidad=mod_param)
@@ -230,11 +240,7 @@ def crear_evaluacion():
     estructura_textos = data.get('estructura_textos')
     if area == 'lectura':
         if not estructura_textos:
-            estructura_textos = [
-                {'texto_num': 1, 'titulo': 'TEXTO 01', 'num_preguntas': 5},
-                {'texto_num': 2, 'titulo': 'TEXTO 02', 'num_preguntas': 6},
-                {'texto_num': 3, 'titulo': 'TEXTO 03', 'num_preguntas': 5},
-            ]
+            estructura_textos = obtener_estructura_textos_defecto('lectura', grado, modalidad)
         num_preguntas = sum(int(t.get('num_preguntas', 5)) for t in estructura_textos)
     elif area == 'escritura':
         estructura_textos = None
@@ -317,18 +323,11 @@ def actualizar_evaluacion(eval_id):
             if not area_ok:
                 return jsonify({'error': 'El área no corresponde a su especialidad docente.'}), 403
         ev.area = nueva_area
-        ev.estructura_textos = (
-            [
-                {'texto_num': 1, 'titulo': 'TEXTO 01', 'num_preguntas': 5},
-                {'texto_num': 2, 'titulo': 'TEXTO 02', 'num_preguntas': 6},
-                {'texto_num': 3, 'titulo': 'TEXTO 03', 'num_preguntas': 5},
-            ]
-            if ev.area == 'lectura'
-            else None
-        )
-        ev.num_preguntas = (
-            16 if ev.area == 'lectura' else preguntas_por_defecto(ev.area, ev.grado, mod_ev)
-        )
+        ev.estructura_textos = obtener_estructura_textos_defecto(ev.area, ev.grado, mod_ev)
+        if ev.area == 'lectura' and ev.estructura_textos:
+            ev.num_preguntas = sum(int(t.get('num_preguntas', 5)) for t in ev.estructura_textos)
+        else:
+            ev.num_preguntas = preguntas_por_defecto(ev.area, ev.grado, mod_ev)
         ev.mapa_preguntas = None
 
     if 'grado' in data and data['grado']:
@@ -337,7 +336,11 @@ def actualizar_evaluacion(eval_id):
             return jsonify({
                 'error': f"Grado no válido para {MODALIDAD_CONFIG[mod_ev]['nombre']}."
             }), 400
+        grado_cambio = grado_nuevo != ev.grado
         ev.grado = grado_nuevo
+        if grado_cambio and len(ev.estudiantes) == 0 and mod_ev == 'EBR_PRIMARIA' and ev.area == 'lectura' and 'estructura_textos' not in data:
+            ev.estructura_textos = obtener_estructura_textos_defecto('lectura', ev.grado, mod_ev)
+            ev.num_preguntas = sum(int(t.get('num_preguntas', 1)) for t in ev.estructura_textos)
 
     if 'seccion' in data and data['seccion']:
         ev.seccion = str(data['seccion']).strip().upper()

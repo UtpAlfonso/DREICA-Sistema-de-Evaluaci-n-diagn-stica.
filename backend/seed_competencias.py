@@ -102,16 +102,17 @@ def seed_todo():
     if not db.session.get(SistemaConfig, 'habilitar_escritura'):
         db.session.add(SistemaConfig(clave='habilitar_escritura', valor='true'))
 
-    # 2. Niveles de logro MINEDU
+    # 2. Niveles de logro MINEDU (por cantidad de respuestas correctas, base 10 ítems)
     for area in ('matematica', 'lectura', 'escritura'):
         defaults = [
-            ('PREVIO AL INICIO', 0, 25),
-            ('INICIO', 26, 50),
-            ('PROCESO', 51, 75),
-            ('SATISFACTORIO', 76, 100),
+            ('PREVIO AL INICIO', 0, 2),
+            ('INICIO', 3, 5),
+            ('PROCESO', 6, 8),
+            ('SATISFACTORIO', 9, 10),
         ]
         for nivel, pmin, pmax in defaults:
-            if not ConfigNivel.query.filter_by(area=area, nivel=nivel).first():
+            reg_nivel = ConfigNivel.query.filter_by(area=area, nivel=nivel).first()
+            if not reg_nivel:
                 db.session.add(
                     ConfigNivel(
                         area=area,
@@ -120,6 +121,9 @@ def seed_todo():
                         porcentaje_max=pmax,
                     )
                 )
+            elif reg_nivel.porcentaje_max > 10:
+                reg_nivel.porcentaje_min = pmin
+                reg_nivel.porcentaje_max = pmax
 
     # 3. Competencias y capacidades exclusivas de EBR Secundaria
     for cid, area, orden, nombre, descripcion in COMPETENCIAS_SECUNDARIA_SEED:
@@ -293,6 +297,62 @@ def seed_todo():
             None,
             None,
             'TODAS',
+        ),
+        # Representantes UGEL específicos por provincia (Ica, Chincha, Pisco, Nasca, Palpa)
+        (
+            15,
+            'Mg. Ana María Córdova Levano (UGEL Ica)',
+            'ugel.ica@ugelica.gob.pe',
+            os.environ.get('SEED_UGEL_PASSWORD', 'Ugel2026!'),
+            'ugel',
+            'EBR_PRIMARIA',
+            None,
+            None,
+            'UGEL ICA',
+        ),
+        (
+            16,
+            'Mg. Marco Antonio Yataco Saravia (UGEL Chincha)',
+            'ugel.chincha@ugelica.gob.pe',
+            os.environ.get('SEED_UGEL_PASSWORD', 'Ugel2026!'),
+            'ugel',
+            'EBR_PRIMARIA',
+            None,
+            None,
+            'UGEL CHINCHA',
+        ),
+        (
+            17,
+            'Mg. Sofía Mercedes Navarro Uribe (UGEL Pisco)',
+            'ugel.pisco@ugelica.gob.pe',
+            os.environ.get('SEED_UGEL_PASSWORD', 'Ugel2026!'),
+            'ugel',
+            'EBR_SECUNDARIA',
+            None,
+            None,
+            'UGEL PISCO',
+        ),
+        (
+            18,
+            'Mg. César Augusto Bendezú Gallegos (UGEL Nasca)',
+            'ugel.nasca@ugelica.gob.pe',
+            os.environ.get('SEED_UGEL_PASSWORD', 'Ugel2026!'),
+            'ugel',
+            'EBR_SECUNDARIA',
+            None,
+            None,
+            'UGEL NASCA',
+        ),
+        (
+            19,
+            'Mg. Rosaura Milagros Peña Herrera (UGEL Palpa)',
+            'ugel.palpa@ugelica.gob.pe',
+            os.environ.get('SEED_UGEL_PASSWORD', 'Ugel2026!'),
+            'ugel',
+            'EBA',
+            None,
+            None,
+            'UGEL PALPA',
         ),
     ]
 

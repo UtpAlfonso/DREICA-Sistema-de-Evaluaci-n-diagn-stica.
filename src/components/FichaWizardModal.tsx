@@ -65,8 +65,8 @@ const PASOS = [
 
 const CODIGOS_POR_MODALIDAD: Record<ModalidadEducativa, string[]> = {
   EBA: ['0275941', '0581203', '0642198', '0715432', '0839104'],
-  EBR_PRIMARIA: ['0284512', '0591420', '0649811'],
-  EBR_SECUNDARIA: ['0276105', '0583911', '0719022'],
+  EBR_PRIMARIA: ['0284512', '0591420', '0649811', '0724108', '0841205'],
+  EBR_SECUNDARIA: ['0276105', '0583911', '0719022', '0651204', '0843510'],
 };
 
 export const FichaWizardModal: React.FC<FichaWizardModalProps> = ({
@@ -725,12 +725,16 @@ export const FichaWizardModal: React.FC<FichaWizardModalProps> = ({
                           ar === 'matematica'
                             ? `${preguntasPorDefecto('matematica', grado, modalidad)} ítems · ${
                                 modalidad === 'EBR_SECUNDARIA'
-                                  ? '4 competencias · ✔ · X -'
+                                  ? '4 competencias (manual) · ✔ · X -'
+                                  : modalidad === 'EBR_PRIMARIA'
+                                  ? '4 competencias oficiales · ✔ · X -'
                                   : '✔ · X -'
                               }`
                             : ar === 'lectura'
                             ? modalidad === 'EBR_SECUNDARIA'
-                              ? 'Por textos · 3 capacidades · ✔ · X -'
+                              ? 'Por textos · 3 capacidades (manual) · ✔ · X -'
+                              : modalidad === 'EBR_PRIMARIA'
+                              ? 'Por textos (10 ítems) · 3 capacidades oficiales · ✔ · X -'
                               : 'Por textos · ✔ · X -'
                             : modalidad === 'EBR_SECUNDARIA'
                             ? 'Criterios adaptables · 3 capacidades · ✔ · X -'

@@ -92,17 +92,98 @@ def nivel_institucion_por_modalidad(modalidad):
     return MODALIDAD_CONFIG[parse_modalidad(modalidad)]['nivel_institucion_label']
 
 
+UGELES_ICA = (
+    'UGEL ICA',
+    'UGEL CHINCHA',
+    'UGEL PISCO',
+    'UGEL NASCA',
+    'UGEL PALPA',
+)
+
+
+def normalizar_ugel(valor, permitir_todas=False):
+    s = str(valor or '').strip().upper()
+    if permitir_todas and s == 'TODAS':
+        return 'TODAS'
+    if s in UGELES_ICA:
+        return s
+    for u in UGELES_ICA:
+        if u.replace('UGEL ', '') in s:
+            return u
+    return 'TODAS' if permitir_todas else 'UGEL ICA'
+
+
+EBR_PRIMARIA_TEXTOS_LECTURA = {
+    'SEGUNDO': [
+        {'texto_num': 1, 'titulo': 'Manzana', 'num_preguntas': 1},
+        {'texto_num': 2, 'titulo': 'María y Teo se lavan las manos', 'num_preguntas': 1},
+        {'texto_num': 3, 'titulo': 'Sisi felicita a Omar', 'num_preguntas': 1},
+        {'texto_num': 4, 'titulo': 'Carta a Laura', 'num_preguntas': 2},
+        {'texto_num': 5, 'titulo': 'Una sorpresa en el recreo', 'num_preguntas': 2},
+        {'texto_num': 6, 'titulo': 'Fenómeno El Niño', 'num_preguntas': 3},
+    ],
+    'CUARTO': [
+        {'texto_num': 1, 'titulo': 'La liebre y la tortuga', 'num_preguntas': 4},
+        {'texto_num': 2, 'titulo': '¿Libro o celular?', 'num_preguntas': 2},
+        {'texto_num': 3, 'titulo': 'Rojo caliente azul frío', 'num_preguntas': 2},
+        {'texto_num': 4, 'titulo': 'Aprendamos a montar bicicleta', 'num_preguntas': 2},
+    ],
+    'SEXTO': [
+        {'texto_num': 1, 'titulo': 'Torta de chocolate clásico', 'num_preguntas': 2},
+        {'texto_num': 2, 'titulo': 'Sin criaderos no hay dengue', 'num_preguntas': 3},
+        {'texto_num': 3, 'titulo': '¿Por qué las aves migratorias vuelan tan lejos?', 'num_preguntas': 3},
+        {'texto_num': 4, 'titulo': 'El Papa LEON XIV se despide del Perú.', 'num_preguntas': 2},
+    ],
+}
+
+EBR_PRIMARIA_COMPETENCIAS_MAP = {
+    'SEGUNDO': {
+        'matematica': [7, 7, 7, 7, 8, 8, 9, 9, 10, 10],
+        'lectura': [1, 1, 1, 1, 2, 1, 2, 2, 2, 2],
+    },
+    'CUARTO': {
+        'matematica': [7, 7, 7, 8, 8, 8, 9, 9, 10, 10],
+        'lectura': [2, 1, 2, 1, 2, 2, 1, 2, 2, 3],
+    },
+    'SEXTO': {
+        'matematica': [7, 7, 7, 8, 8, 8, 9, 9, 10, 10],
+        'lectura': [2, 1, 1, 2, 1, 1, 1, 2, 2, 2],
+    },
+}
+
+
+def obtener_textos_primaria(grado):
+    g = str(grado or 'CUARTO').strip().upper()
+    lista = EBR_PRIMARIA_TEXTOS_LECTURA.get(g) or EBR_PRIMARIA_TEXTOS_LECTURA['CUARTO']
+    return [dict(item) for item in lista]
+
+
+def obtener_estructura_textos_defecto(area, grado='CUARTO', modalidad='EBA'):
+    if area != 'lectura':
+        return None
+    mod = parse_modalidad(modalidad)
+    if mod == 'EBR_PRIMARIA':
+        return obtener_textos_primaria(grado)
+    return [
+        {'texto_num': 1, 'titulo': 'TEXTO 01', 'num_preguntas': 5},
+        {'texto_num': 2, 'titulo': 'TEXTO 02', 'num_preguntas': 6},
+        {'texto_num': 3, 'titulo': 'TEXTO 03', 'num_preguntas': 5},
+    ]
+
+
 def preguntas_por_defecto(area, grado='CUARTO', modalidad='EBA'):
+    mod = parse_modalidad(modalidad)
+    if mod == 'EBR_PRIMARIA' and area in ('matematica', 'lectura'):
+        return 10
     if area == 'escritura':
         return 6
     if area == 'lectura':
         return 16
-    mod = parse_modalidad(modalidad)
     if mod == 'EBA':
         return 28
-    if mod == 'EBR_PRIMARIA':
-        return 20
-    return 25
+    if mod == 'EBR_SECUNDARIA' and str(grado or '').upper() in ('CUARTO', 'QUINTO'):
+        return 28
+    return 20
 
 
 def permite_parcial_area(_area, _usa_parcial=True):
@@ -124,13 +205,16 @@ def normalizar_valor_area(_area, valor):
 
 
 def filtrar_competencias_por_modalidad(competencias, area, modalidad='EBA'):
-    if parse_modalidad(modalidad) != 'EBR_SECUNDARIA':
+    mod = parse_modalidad(modalidad)
+    if mod not in ('EBR_SECUNDARIA', 'EBR_PRIMARIA'):
+        return []
+    if mod == 'EBR_PRIMARIA' and area == 'escritura':
         return []
     return sorted(
         [
             c
             for c in competencias
-            if c.area == area and (c.modalidad or 'EBR_SECUNDARIA') == 'EBR_SECUNDARIA'
+            if c.area == area and 1 <= int(c.id) <= 10
         ],
         key=lambda c: c.orden,
     )
@@ -154,10 +238,37 @@ def obtener_competencias_cacheadas():
     return rows
 
 
+_DEFAULT_RANGOS_ITEMS = {
+    'PREVIO AL INICIO': (0, 2),
+    'INICIO': (3, 5),
+    'PROCESO': (6, 8),
+    'SATISFACTORIO': (9, 10),
+}
+
+
+def normalizar_config_niveles_items(rows):
+    stale = any(int(r.porcentaje_max) > 10 for r in rows)
+    if not stale:
+        return rows
+    normalizados = []
+    for r in rows:
+        pmin, pmax = _DEFAULT_RANGOS_ITEMS.get(r.nivel, (0, 2))
+        normalizados.append(
+            SimpleNamespace(
+                id=r.id,
+                area=r.area,
+                nivel=r.nivel,
+                porcentaje_min=pmin,
+                porcentaje_max=pmax,
+            )
+        )
+    return normalizados
+
+
 def obtener_config_niveles_cacheados():
     rows = cache_get(
         'config_niveles',
-        lambda: [
+        lambda: normalizar_config_niveles_items([
             SimpleNamespace(
                 id=n.id,
                 area=n.area,
@@ -166,7 +277,7 @@ def obtener_config_niveles_cacheados():
                 porcentaje_max=n.porcentaje_max,
             )
             for n in ConfigNivel.query.order_by(ConfigNivel.id.asc()).all()
-        ],
+        ]),
     )
     return rows
 
@@ -210,8 +321,19 @@ def generar_codigos_preguntas(evaluacion, competencias=None):
         if mod == 'EBR_SECUNDARIA' and isinstance(evaluacion.mapa_preguntas, dict)
         else {}
     )
+    grado_norm = str(getattr(evaluacion, 'grado', '') or '').strip().upper()
+    spec_primaria = (
+        EBR_PRIMARIA_COMPETENCIAS_MAP.get(grado_norm, {}).get(evaluacion.area, [])
+        if mod == 'EBR_PRIMARIA'
+        else []
+    )
 
-    def buscar_competencia(codigo):
+    def buscar_competencia(codigo, indice_1_based):
+        if mod == 'EBR_PRIMARIA':
+            if 1 <= indice_1_based <= len(spec_primaria):
+                cid = spec_primaria[indice_1_based - 1]
+                return comp_por_id.get(cid)
+            return None
         if mod != 'EBR_SECUNDARIA':
             return None
         asig = mapa_manual.get(codigo)
@@ -228,7 +350,7 @@ def generar_codigos_preguntas(evaluacion, competencias=None):
         lista = []
         for i in range(1, total + 1):
             cod = f'CRITERIO {i:02d}'
-            comp = buscar_competencia(cod)
+            comp = buscar_competencia(cod, i)
             lista.append({
                 'codigo': cod,
                 'etiqueta': cod,
@@ -241,33 +363,41 @@ def generar_codigos_preguntas(evaluacion, competencias=None):
             })
         return lista
 
-    if evaluacion.area == 'lectura' and evaluacion.estructura_textos:
-        lista = []
-        for texto in evaluacion.estructura_textos:
-            t_num = int(texto.get('texto_num', 1))
-            cant = int(texto.get('num_preguntas', 5))
-            titulo = texto.get('titulo') or f'TEXTO {t_num:02d}'
-            for p in range(1, cant + 1):
-                cod = f'T{t_num}-P{p}'
-                comp = buscar_competencia(cod)
-                lista.append({
-                    'codigo': cod,
-                    'etiqueta': cod,
-                    'texto_num': t_num,
-                    'titulo': titulo,
-                    'competencia_id': comp.id if comp else None,
-                    'competencia_nombre': comp.nombre if comp else None,
-                    'capacidad_id': None,
-                    'capacidad_nombre': None,
-                })
-        return lista
+    if evaluacion.area == 'lectura':
+        textos = (
+            evaluacion.estructura_textos
+            if evaluacion.estructura_textos
+            else (obtener_textos_primaria(grado_norm) if mod == 'EBR_PRIMARIA' else [])
+        )
+        if textos:
+            lista = []
+            global_idx = 0
+            for texto in textos:
+                t_num = int(texto.get('texto_num', 1))
+                cant = int(texto.get('num_preguntas', 5))
+                titulo = texto.get('titulo') or f'TEXTO {t_num:02d}'
+                for p in range(1, cant + 1):
+                    global_idx += 1
+                    cod = f'T{t_num}-P{p}'
+                    comp = buscar_competencia(cod, global_idx)
+                    lista.append({
+                        'codigo': cod,
+                        'etiqueta': cod,
+                        'texto_num': t_num,
+                        'titulo': titulo,
+                        'competencia_id': comp.id if comp else None,
+                        'competencia_nombre': comp.nombre if comp else None,
+                        'capacidad_id': None,
+                        'capacidad_nombre': None,
+                    })
+            return lista
 
     default_n = preguntas_por_defecto(evaluacion.area, evaluacion.grado, mod)
     total = max(1, int(evaluacion.num_preguntas or default_n))
     lista = []
     for i in range(1, total + 1):
         cod = f'P{i}'
-        comp = buscar_competencia(cod)
+        comp = buscar_competencia(cod, i)
         lista.append({
             'codigo': cod,
             'etiqueta': cod,
@@ -281,22 +411,38 @@ def generar_codigos_preguntas(evaluacion, competencias=None):
     return lista
 
 
-def obtener_nivel_logro(pct, area, config_niveles):
+def obtener_nivel_logro(adecuadas, total_preg, area, config_niveles, modalidad='EBA'):
+    if total_preg <= 0:
+        return 'PREVIO AL INICIO'
+
+    equiv10 = adecuadas if total_preg == 10 else (adecuadas * 10) // total_preg
+
+    if parse_modalidad(modalidad) == 'EBR_SECUNDARIA':
+        if equiv10 >= 9:
+            return 'SATISFACTORIO'
+        if equiv10 >= 6:
+            return 'PROCESO'
+        if equiv10 >= 3:
+            return 'INICIO'
+        return 'PREVIO AL INICIO'
+
     rangos = sorted(
         [c for c in config_niveles if c.area == area],
         key=lambda x: x.porcentaje_min,
     )
-    redondeado = round(pct)
-    for r in rangos:
-        if r.porcentaje_min <= redondeado <= r.porcentaje_max:
-            return r.nivel
-    if redondeado <= 25:
-        return 'PREVIO AL INICIO'
-    if redondeado <= 50:
-        return 'INICIO'
-    if redondeado <= 75:
+    usa_escala_items = bool(rangos) and all(int(r.porcentaje_max) <= 10 for r in rangos)
+    if usa_escala_items:
+        for r in rangos:
+            if r.porcentaje_min <= equiv10 <= r.porcentaje_max:
+                return r.nivel
+
+    if equiv10 >= 9:
+        return 'SATISFACTORIO'
+    if equiv10 >= 6:
         return 'PROCESO'
-    return 'SATISFACTORIO'
+    if equiv10 >= 3:
+        return 'INICIO'
+    return 'PREVIO AL INICIO'
 
 
 def calcular_resumen_evaluacion(
@@ -344,9 +490,8 @@ def calcular_resumen_evaluacion(
             )
             if val == 'A':
                 a += 1
-            elif val == 'P':
-                p += 1
-            elif val == 'I':
+            elif val in ('I', 'P'):
+                # En cuadros estadísticos y reportes, Parcial ('P' / ·) se computa como Inadecuada ('I' / X)
                 i += 1
             else:
                 o += 1
@@ -358,7 +503,7 @@ def calcular_resumen_evaluacion(
         suma_adecuadas += a
 
         pct = (a / total_preg * 100.0) if total_preg > 0 else 0.0
-        nivel = obtener_nivel_logro(pct, evaluacion.area, config_niveles)
+        nivel = obtener_nivel_logro(a, total_preg, evaluacion.area, config_niveles, mod)
         if nivel in niveles:
             niveles[nivel] += 1
 
@@ -385,9 +530,8 @@ def calcular_resumen_evaluacion(
             )
             if val == 'A':
                 a += 1
-            elif val == 'P':
-                p += 1
-            elif val == 'I':
+            elif val in ('I', 'P'):
+                # En cuadros estadísticos y reportes, Parcial ('P' / ·) se computa como Inadecuada ('I' / X)
                 i += 1
             else:
                 o += 1
@@ -469,6 +613,7 @@ def calcular_resumen_evaluacion(
     faciles = sorted(por_pregunta, key=lambda x: -x['porcentaje_logro'])[:3]
 
     return {
+        'cache_version': 3,
         'evaluacion_id': evaluacion.id,
         'total_estudiantes_registrados': n_est,
         'total_preguntas': total_preg,
@@ -527,6 +672,7 @@ def obtener_o_calcular_resumen(
 ):
     if (
         isinstance(evaluacion.resumen_cache, dict)
+        and evaluacion.resumen_cache.get('cache_version') == 3
         and 'totales_globales' in evaluacion.resumen_cache
         and 'niveles' in evaluacion.resumen_cache
     ):

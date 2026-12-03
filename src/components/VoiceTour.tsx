@@ -24,25 +24,25 @@ const PASOS_TOUR: TourPaso[] = [
     titulo: 'Bienvenido a la DRE Ica · ECRE 2026',
     subtitulo: 'Tres Modalidades: EBA · EBR Primaria · EBR Secundaria',
     textoVoz:
-      'Bienvenido al sistema ECRE Diagnóstica dos mil veintiséis de la Dirección Regional de Educación de Ica. Antes de iniciar sesión, seleccione su modalidad educativa: EBA en cuarto grado, EBR Primaria en segundo, cuarto y sexto grado, o EBR Secundaria de primero a quinto grado.',
+      'Bienvenido al sistema ECRE Diagnóstica dos mil veintiséis de la Dirección Regional de Educación de Ica. Antes de iniciar sesión, seleccione su modalidad educativa: EBA en cuarto grado, EBR Primaria en segundo, cuarto y sexto grado con diez ítems oficiales, o EBR Secundaria de primero a quinto grado.',
     detalle:
-      'Cada modalidad habilita exclusivamente sus grados y áreas oficiales, guardando fichas, estudiantes y modelos PDF en el servidor.',
+      'Cada modalidad habilita exclusivamente sus grados, secciones hasta la U y áreas oficiales, guardando fichas, estudiantes y modelos PDF en el servidor.',
   },
   {
-    titulo: 'Paso 1: Áreas, Competencias y Asignación Manual',
-    subtitulo: 'Competencias y capacidades exclusivas de EBR Secundaria',
+    titulo: 'Paso 1: Áreas, Competencias y Capacidades',
+    subtitulo: 'Tablas oficiales en Primaria · Asignación manual en Secundaria',
     textoVoz:
-      'En las tres modalidades, las áreas de Lectura, Escritura y Matemática cuentan con las cuatro opciones de respuesta: adecuadas, parciales, inadecuadas y omitidas. El apartado de competencias y capacidades aplica únicamente a EBR Secundaria: cuatro de Matemática, tres de Lectura y tres de Escritura, que el docente asigna manualmente en cada pregunta.',
+      'Las áreas de Lectura, Escritura y Matemática permiten registrar adecuadas, parciales, inadecuadas y omitidas; en los gráficos estadísticos y reportes, las parciales se computan como inadecuadas. En EBR Primaria las competencias y capacidades se asignan automáticamente según las tablas oficiales de diez ítems, mientras que en EBR Secundaria el docente las asigna manualmente.',
     detalle:
-      'Ninguna competencia o capacidad se asigna automáticamente: solo el docente de EBR Secundaria las selecciona al editar o asignar preguntas.',
+      'En EBR Secundaria rigen parámetros definitivos predeterminados: Antes del proceso, Inicio, Proceso y Satisfactorio.',
   },
   {
-    titulo: 'Paso 2: Acceso por roles y visibilidad institucional',
-    subtitulo: 'Docente, Directivo de I.E., Coordinador UGEL y Administrador',
+    titulo: 'Paso 2: Acceso por roles y UGEL por provincia',
+    subtitulo: 'Docente, Directivo de I.E., Representantes UGEL (Ica, Chincha, Pisco, Nasca, Palpa) y Admin',
     textoVoz:
-      'El docente visualiza exclusivamente sus propias fichas creadas. El director accede mediante su código modular únicamente al consolidado de su institución educativa. Cada coordinador UGEL visualiza todos los resultados de todas las instituciones educativas de su modalidad.',
+      'El docente visualiza exclusivamente sus propias fichas creadas. El director accede mediante su código modular únicamente al consolidado de su institución educativa. Los representantes UGEL visualizan únicamente las instituciones de su provincia asignada o de toda la región según su cuenta.',
     detalle:
-      'Credenciales UGEL: especialista.eba@ugelica.gob.pe (EBA), especialista.primaria@ugelica.gob.pe (Primaria) y especialista.secundaria@ugelica.gob.pe (Secundaria), clave Ugel2026!.',
+      'Puede registrar múltiples cuentas UGEL por provincia (Ica, Chincha, Pisco, Nasca y Palpa) o probar las credenciales de demostración.',
   },
   {
     titulo: 'Paso 3: Autocompletado de I.E. y registro de nuevas I.E.',
@@ -54,19 +54,19 @@ const PASOS_TOUR: TourPaso[] = [
   },
   {
     titulo: 'Paso 4: Matriz de evaluación y gráficos D1–D10',
-    subtitulo: 'Símbolos ✔, ·, X y - en todas las modalidades y áreas',
+    subtitulo: 'Símbolos ✔, ·, X y - en la matriz · Estadísticas precisas',
     textoVoz:
-      'Registre las respuestas con atajos de teclado del uno al cuatro para adecuadas, parciales, inadecuadas y omitidas, revise los niveles de logro al instante y visualice los gráficos por pregunta, por texto y, en EBR Secundaria, por competencia o capacidad asignada manualmente.',
+      'Registre las respuestas con atajos de teclado del uno al cuatro para adecuadas, inadecuadas, omitidas y parciales, revise los niveles de logro al instante y visualice los gráficos por pregunta, por texto y por competencia o capacidad en EBR Primaria y Secundaria.',
     detalle:
       'Exporte matrices, consolidados y gráficos en Excel y PDF institucional, y adjunte el cuadernillo en Modelo PDF.',
   },
   {
     titulo: 'Paso 5: Consolidado de Directivo y Supervisión UGEL',
-    subtitulo: 'Bloques A, B y C (C solo en EBR Secundaria) · Seguimiento BD-IIEE',
+    subtitulo: 'Bloques A, B y C (Primaria y Secundaria) · Seguimiento BD-IIEE',
     textoVoz:
-      'El directivo consolida automáticamente las secciones y grados de su propia institución por código modular y valida el envío a la UGEL. El coordinador UGEL revisa todas las instituciones de su modalidad por distrito, gestión y grado en modo solo lectura.',
+      'El directivo consolida automáticamente las secciones y grados de su propia institución por código modular y valida el envío a la UGEL. El representante UGEL revisa las instituciones de su jurisdicción por distrito, gestión y grado en modo solo lectura.',
     detalle:
-      'Incluye gráficos comparativos regionales U1 a U7 y exportación multihoja con detalle de competencias y capacidades en EBR Secundaria.',
+      'Incluye gráficos comparativos regionales U1 a U7 y exportación multihoja con detalle de competencias y capacidades.',
   },
 ];
 

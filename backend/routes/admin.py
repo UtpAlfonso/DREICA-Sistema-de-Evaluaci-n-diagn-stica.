@@ -15,6 +15,8 @@ from utils_resumen import (
     cache_get,
     cache_invalidate,
     nivel_institucion_por_modalidad,
+    normalizar_config_niveles_items,
+    normalizar_ugel,
     parse_modalidad,
 )
 
@@ -131,7 +133,18 @@ def actualizar_plantilla_preguntas():
 def obtener_config_niveles():
     niveles = cache_get(
         'config_niveles:dict',
-        lambda: [n.to_dict() for n in ConfigNivel.query.order_by(ConfigNivel.id.asc()).all()],
+        lambda: [
+            {
+                'id': n.id,
+                'area': n.area,
+                'nivel': n.nivel,
+                'porcentaje_min': n.porcentaje_min,
+                'porcentaje_max': n.porcentaje_max,
+            }
+            for n in normalizar_config_niveles_items(
+                ConfigNivel.query.order_by(ConfigNivel.id.asc()).all()
+            )
+        ],
     )
     return jsonify(niveles), 200
 
@@ -149,8 +162,8 @@ def actualizar_config_niveles():
         if reg:
             pmin = int(item.get('porcentaje_min', reg.porcentaje_min))
             pmax = int(item.get('porcentaje_max', reg.porcentaje_max))
-            if pmin > pmax or pmin < 0 or pmax > 100:
-                return jsonify({'error': 'Rango porcentual inválido (0-100).'}), 400
+            if pmin > pmax or pmin < 0 or pmax > 10:
+                return jsonify({'error': 'Rango de respuestas inválido (0-10).'}), 400
             reg.porcentaje_min = pmin
             reg.porcentaje_max = pmax
 
@@ -224,7 +237,7 @@ def crear_usuario_ugel():
     password = data.get('password') or ''
     rol = data.get('rol') or 'ugel'
     modalidad_usr = parse_modalidad(data.get('modalidad'), 'EBA')
-    ugel_asignada = (data.get('ugel_asignada') or 'TODAS').strip().upper()
+    ugel_asignada = normalizar_ugel(data.get('ugel_asignada') or 'TODAS', permitir_todas=True)
 
     if rol not in ('ugel', 'admin', 'docente', 'directivo'):
         return jsonify({'error': 'Rol inválido.'}), 400

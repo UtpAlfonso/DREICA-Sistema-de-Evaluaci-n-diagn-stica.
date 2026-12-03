@@ -63,7 +63,7 @@ export const MODALIDADES_CONFIG: Record<ModalidadEducativa, ModalidadConfig> = {
     nombreCorto: 'EBR Primaria',
     subtitulo: 'Educación Básica Regular · Nivel Primaria',
     descripcion:
-      'Evaluación diagnóstica en 2.º, 4.º y 6.º grado para Matemática y Comprensión Lectora (Adecuadas, Parciales, Inadecuadas y Omitidas).',
+      'Evaluación diagnóstica de 10 ítems en 2.º, 4.º y 6.º grado con competencias (Matemática) y capacidades (Lectura) oficiales preestablecidas.',
     grados: ['SEGUNDO', 'CUARTO', 'SEXTO'],
     gradoDefecto: 'CUARTO',
     areas: ['matematica', 'lectura'],
@@ -78,7 +78,7 @@ export const MODALIDADES_CONFIG: Record<ModalidadEducativa, ModalidadConfig> = {
     nombreCorto: 'EBR Secundaria',
     subtitulo: 'Educación Básica Regular · Nivel Secundaria',
     descripcion:
-      'Grados 1.º a 5.º: Matemática (4 competencias), Lectura (3 capacidades) y Escritura (3 capacidades) asignadas por el docente.',
+      'Grados 1.º a 5.º: Matemática, Lectura y Escritura con asignación manual de competencias/capacidades y parámetros definitivos de logro.',
     grados: ['PRIMERO', 'SEGUNDO', 'TERCERO', 'CUARTO', 'QUINTO'],
     gradoDefecto: 'PRIMERO',
     areas: ['matematica', 'lectura', 'escritura'],
@@ -122,6 +122,27 @@ export const SECCIONES_DISPONIBLES = [
   'F',
   'G',
   'H',
+  'I',
+  'J',
+  'K',
+  'L',
+  'M',
+  'N',
+  'O',
+  'P',
+  'Q',
+  'R',
+  'S',
+  'T',
+  'U',
+] as const;
+
+export const UGELES_REGION_ICA = [
+  'UGEL ICA',
+  'UGEL CHINCHA',
+  'UGEL PISCO',
+  'UGEL NASCA',
+  'UGEL PALPA',
 ] as const;
 
 export interface Usuario {
@@ -183,7 +204,7 @@ export interface PlantillaPregunta {
 export interface EstructuraTexto {
   texto_num: number;
   titulo: string;
-  num_preguntas: number; // 5 or 6
+  num_preguntas: number; // 1 a 6 según modalidad y tabla oficial
 }
 
 export interface ConfigNivel {
@@ -461,3 +482,52 @@ export const COLORES_NIVEL: Record<
     hex: '#16A34A',
   },
 };
+
+export interface ParametroNivelSecundaria {
+  nivel: NivelLogroNombre;
+  etiqueta: string;
+  itemsEtiqueta: string;
+  respuestas_min: number;
+  respuestas_max: number;
+}
+
+export const PARAMETROS_NIVEL_SECUNDARIA: ParametroNivelSecundaria[] = [
+  {
+    nivel: 'PREVIO AL INICIO',
+    etiqueta: 'Antes del proceso (Previo al inicio)',
+    itemsEtiqueta: '1 – 2 respuestas correctas (0 – 2)',
+    respuestas_min: 0,
+    respuestas_max: 2,
+  },
+  {
+    nivel: 'INICIO',
+    etiqueta: 'Inicio',
+    itemsEtiqueta: '3 – 5 respuestas correctas',
+    respuestas_min: 3,
+    respuestas_max: 5,
+  },
+  {
+    nivel: 'PROCESO',
+    etiqueta: 'Proceso',
+    itemsEtiqueta: '6 – 8 respuestas correctas',
+    respuestas_min: 6,
+    respuestas_max: 8,
+  },
+  {
+    nivel: 'SATISFACTORIO',
+    etiqueta: 'Satisfactorio',
+    itemsEtiqueta: '9 – 10 respuestas correctas',
+    respuestas_min: 9,
+    respuestas_max: 10,
+  },
+];
+
+export function etiquetaNivelLogro(
+  nivel: NivelLogroNombre,
+  modalidad?: ModalidadEducativa | null
+): string {
+  if (modalidad === 'EBR_SECUNDARIA' && nivel === 'PREVIO AL INICIO') {
+    return 'ANTES DEL PROCESO';
+  }
+  return nivel;
+}

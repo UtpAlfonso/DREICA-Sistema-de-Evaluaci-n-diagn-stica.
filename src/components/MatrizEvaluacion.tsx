@@ -24,7 +24,9 @@ import {
   PlantillaPregunta,
   ResumenEvaluacion,
   SIMBOLO_RESPUESTA,
+  etiquetaNivelLogro,
 } from '../types/ecre';
+
 import {
   filtrarCompetenciasPorModalidad,
   generarDefinicionPreguntas,
@@ -117,9 +119,26 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
 
   const modEv = evaluacion.modalidad || 'EBA';
   const esEbrSecundaria = modEv === 'EBR_SECUNDARIA';
+  const esEbrPrimaria = modEv === 'EBR_PRIMARIA';
+  const mostrarCompetencias = esEbrSecundaria || esEbrPrimaria;
   const compArea = useMemo(
     () => filtrarCompetenciasPorModalidad(competencias, evaluacion.area, modEv),
     [competencias, evaluacion.area, modEv]
+  );
+
+  const parcialesPorPregunta = useMemo(() => {
+    if (!conParcial) return preguntas.map(() => 0);
+    return preguntas.map((preg) =>
+      estudiantes.reduce(
+        (acc, est) => acc + (est.respuestas[preg.codigo] === 'P' ? 1 : 0),
+        0
+      )
+    );
+  }, [conParcial, preguntas, estudiantes]);
+
+  const totalParcialesBruto = useMemo(
+    () => parcialesPorPregunta.reduce((a, b) => a + b, 0),
+    [parcialesPorPregunta]
   );
   const etiquetaCurricular =
     evaluacion.area === 'matematica' ? 'competencias' : 'capacidades';
@@ -270,7 +289,9 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
     const validado = Math.max(1, Math.min(10, numTextos || 3));
     const estructura = generarEstructuraTextosDefault(
       validado,
-      evaluacion.estructura_textos
+      evaluacion.estructura_textos,
+      modEv,
+      evaluacion.grado
     );
     const total = estructura.reduce((s, t) => s + t.num_preguntas, 0);
     await onGuardarEvaluacionConfig({
@@ -284,7 +305,8 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
     cant: number
   ) => {
     const base =
-      evaluacion.estructura_textos || generarEstructuraTextosDefault(3);
+      evaluacion.estructura_textos ||
+      generarEstructuraTextosDefault(3, undefined, modEv, evaluacion.grado);
     const actualizada = base.map((t) =>
       t.texto_num === textoNum ? { ...t, num_preguntas: cant } : t
     );
@@ -405,6 +427,12 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
                   : evaluacion.area === 'lectura'
                   ? 'Asignación manual (EBR Secundaria): el docente asigna cada pregunta a una de las 3 capacidades de Lectura.'
                   : 'Asignación manual (EBR Secundaria): el docente asigna cada criterio a una de las 3 capacidades de Escritura.'}
+              </p>
+            )}
+            {esEbrPrimaria && (
+              <p className="pt-1 text-[11px] font-medium text-emerald-800">
+                Tabla oficial EBR Primaria ({evaluacion.grado}): 10 ítems con{' '}
+                {evaluacion.area === 'matematica' ? 'competencias' : 'capacidades'} preestablecidas automáticamente.
               </p>
             )}
           </div>
@@ -594,8 +622,11 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
                         }
                         className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-xs font-mono disabled:bg-slate-100"
                       >
-                        <option value={5}>5 preg.</option>
-                        <option value={6}>6 preg.</option>
+                        {[1, 2, 3, 4, 5, 6].map((n) => (
+                          <option key={n} value={n}>
+                            {n} preg.
+                          </option>
+                        ))}
                       </select>
                     </div>
                   ))}
@@ -670,6 +701,9 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
                   ·
                 </span>
                 Parcial
+                <span className="text-[11px] text-slate-500">
+                  (en estadísticas: Inadecuada)
+                </span>
               </span>
             )}
             <span className="inline-flex items-center gap-1.5">
@@ -833,7 +867,7 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
                     className="min-w-[48px] border-b border-r border-slate-200 px-1 py-2 text-center font-mono text-[11px] font-semibold"
                   >
                     <div>{preg.etiqueta}</div>
-                    {esEbrSecundaria && preg.competencia_id && (
+                    {mostrarCompetencias && preg.competencia_id && (
                       <div className="font-sans text-[9px] font-medium text-emerald-700 leading-tight">
                         {etiquetaCortaComp(preg.competencia_id)}
                       </div>
@@ -897,6 +931,13 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
                   const resEst = resumen.por_estudiante[idx];
                   const nivel = resEst?.nivel_logro || 'PREVIO AL INICIO';
                   const colorNivel = COLORES_NIVEL[nivel];
+                  const parcBrutoEst = conParcial
+                    ? preguntas.reduce(
+                        (acc, preg) =>
+                          acc + (est.respuestas[preg.codigo] === 'P' ? 1 : 0),
+                        0
+                      )
+                    : 0;
                   const nombreMostrado = modoPrivacidad
                     ? mascararNombreEstudiante(est.apellidos_nombres, est.orden || idx + 1)
                     : est.apellidos_nombres;
@@ -944,7 +985,7 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
                       </td>
                       {conParcial && (
                         <td className="border-r border-slate-200 bg-amber-50/40 px-2 py-2 text-center font-mono font-semibold tabular-nums text-amber-900">
-                          {resEst?.parciales ?? 0}
+                          {parcBrutoEst}
                         </td>
                       )}
                       <td className="border-r border-slate-200 bg-red-50/40 px-2 py-2 text-center font-mono font-semibold tabular-nums text-red-900">
@@ -961,7 +1002,7 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
                       <td
                         className={`border-r border-slate-200 px-2.5 py-2 text-center text-[11px] font-bold ${colorNivel.bg} ${colorNivel.text}`}
                       >
-                        {nivel}
+                        {etiquetaNivelLogro(nivel, modEv)}
                       </td>
 
                       {!soloLectura && (
@@ -1015,7 +1056,7 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
                   </td>
                   {conParcial && (
                     <td className="border-r border-slate-200 px-2 py-1.5 text-center font-bold text-amber-900">
-                      {resumen.totales_globales.parciales}
+                      {totalParcialesBruto}
                     </td>
                   )}
                   <td className="border-r border-slate-200 px-2 py-1.5 text-center font-bold text-red-900">
@@ -1043,12 +1084,12 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
                     <td className="sticky left-[40px] z-10 border-r border-slate-300 bg-slate-50 px-3 py-1.5 font-sans font-medium text-slate-700 shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]">
                       PARCIALES (·)
                     </td>
-                    {resumen.por_pregunta.map((p) => (
+                    {resumen.por_pregunta.map((p, pIdx) => (
                       <td
                         key={p.codigo}
                         className="border-r border-slate-200 px-1 py-1 text-center text-amber-800"
                       >
-                        {p.parciales}
+                        {parcialesPorPregunta[pIdx] ?? 0}
                       </td>
                     ))}
                     <td colSpan={summaryColsCount + (soloLectura ? 0 : 1)} />

@@ -252,13 +252,13 @@ export const ModalidadSelectorView: React.FC<ModalidadSelectorViewProps> = ({
                             <div className="flex items-center gap-2 rounded-lg border border-emerald-100 bg-emerald-50/50 px-2.5 py-1.5">
                               <Calculator className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
                               <span>
-                                <strong>Matemática</strong> (2.º, 4.º y 6.º grado · ✔ · X -)
+                                <strong>Matemática</strong> (10 ítems · 4 competencias oficiales · ✔ · X -)
                               </span>
                             </div>
                             <div className="flex items-center gap-2 rounded-lg border border-emerald-100 bg-emerald-50/50 px-2.5 py-1.5">
                               <BookOpen className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
                               <span>
-                                <strong>Comprensión Lectora</strong> (por textos · ✔ · X -)
+                                <strong>Comprensión Lectora</strong> (por textos · 10 ítems · 3 capacidades · ✔ · X -)
                               </span>
                             </div>
                           </>
@@ -313,7 +313,7 @@ export const ModalidadSelectorView: React.FC<ModalidadSelectorViewProps> = ({
           >
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-                Marco Curricular CNEB · Exclusivo para EBR Secundaria (1.º a 5.º Grado)
+                Marco Curricular CNEB · EBR Primaria (automático 10 ítems) y EBR Secundaria (manual)
               </p>
               <h2 className="font-display text-base font-bold text-slate-900">
                 Ver competencias de Matemática (4) y capacidades de Lectura (3) y Escritura (3)
@@ -332,9 +332,10 @@ export const ModalidadSelectorView: React.FC<ModalidadSelectorViewProps> = ({
           {mostrarCurriculoSec && (
             <div className="mt-5 space-y-6 border-t border-emerald-100 pt-5">
               <p className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-xs text-emerald-950">
-                El apartado de competencias y capacidades aplica únicamente a{' '}
-                <strong>EBR Secundaria</strong> y no se asigna de forma automática: el docente las
-                selecciona manualmente al editar o asignar cada pregunta o criterio.
+                En <strong>EBR Primaria (2.º, 4.º y 6.º)</strong> las competencias de Matemática y
+                capacidades de Lectura se asignan automáticamente según las tablas oficiales de 10 ítems.
+                En <strong>EBR Secundaria (1.º a 5.º)</strong> el docente las selecciona manualmente en cada ficha,
+                con parámetros definitivos de logro (Antes del proceso, Inicio, Proceso y Satisfactorio).
               </p>
 
               <div>

@@ -1,4 +1,8 @@
-import { CAPACIDADES_MATEMATICA_SECUNDARIA } from '../data/cnebCurriculo';
+import {
+  CAPACIDADES_MATEMATICA_SECUNDARIA,
+  obtenerEspecificacionPrimaria,
+  obtenerTextosPrimaria,
+} from '../data/cnebCurriculo';
 import {
   AREAS_POR_MODALIDAD,
   AreaEvaluacion,
@@ -33,6 +37,9 @@ export function preguntasPorDefecto(
   grado: GradoEscolar,
   modalidad: ModalidadEducativa = 'EBA'
 ): number {
+  if (modalidad === 'EBR_PRIMARIA') {
+    if (area === 'matematica' || area === 'lectura') return 10;
+  }
   if (area === 'escritura') return 6;
   if (area === 'lectura') return 16;
   if (modalidad === 'EBA') return 28;
@@ -47,25 +54,23 @@ export function filtrarCompetenciasPorModalidad(
   area: AreaEvaluacion,
   modalidad: ModalidadEducativa = 'EBA'
 ): Competencia[] {
-  // El apartado de competencias/capacidades aplica exclusivamente para EBR Secundaria
-  if (modalidad !== 'EBR_SECUNDARIA') {
+  // Competencias/capacidades aplican para EBR Secundaria (manual) y EBR Primaria (tablas oficiales)
+  if (modalidad !== 'EBR_SECUNDARIA' && modalidad !== 'EBR_PRIMARIA') {
+    return [];
+  }
+  if (modalidad === 'EBR_PRIMARIA' && area === 'escritura') {
     return [];
   }
 
   return competencias
-    .filter(
-      (c) =>
-        c.area === area &&
-        c.id >= 1 &&
-        c.id <= 10 &&
-        (!c.modalidad || c.modalidad === 'EBR_SECUNDARIA' || c.modalidad === 'TODAS')
-    )
+    .filter((c) => c.area === area && c.id >= 1 && c.id <= 10)
     .sort((a, b) => a.orden - b.orden);
 }
 
 /**
  * Genera el listado ordenado de columnas de preguntas/criterios según modalidad, área y grado.
- * Solo en EBR Secundaria existen competencias/capacidades, y únicamente las que asigna el docente manualmente.
+ * - En EBR Primaria: asigna automáticamente competencias (Matemática) y capacidades (Lectura) oficiales.
+ * - En EBR Secundaria: usa únicamente las que asigna el docente manualmente en mapa_preguntas.
  */
 export function generarDefinicionPreguntas(
   evaluacion: Pick<
@@ -87,13 +92,27 @@ export function generarDefinicionPreguntas(
     evaluacion.area,
     modalidad
   );
+  const specPrimaria =
+    modalidad === 'EBR_PRIMARIA'
+      ? obtenerEspecificacionPrimaria(evaluacion.grado, evaluacion.area)
+      : [];
 
   const resolverMeta = (
-    codigo: string
+    codigo: string,
+    indiceGlobal1Based: number
   ): {
     compId?: number;
     compNombre?: string;
   } => {
+    if (modalidad === 'EBR_PRIMARIA') {
+      const itemOficial = specPrimaria[indiceGlobal1Based - 1];
+      if (!itemOficial) return {};
+      const comp = compArea.find((c) => c.id === itemOficial.competencia_id);
+      return {
+        compId: comp?.id ?? itemOficial.competencia_id,
+        compNombre: comp?.nombre,
+      };
+    }
     if (modalidad !== 'EBR_SECUNDARIA') {
       return {};
     }
@@ -113,7 +132,7 @@ export function generarDefinicionPreguntas(
     const lista: PreguntaDefinicion[] = [];
     for (let i = 1; i <= total; i += 1) {
       const codigo = `CRITERIO ${String(i).padStart(2, '0')}`;
-      const meta = resolverMeta(codigo);
+      const meta = resolverMeta(codigo, i);
       lista.push({
         codigo,
         etiqueta: `C${String(i).padStart(2, '0')}`,
@@ -124,24 +143,34 @@ export function generarDefinicionPreguntas(
     return lista;
   }
 
-  if (evaluacion.area === 'lectura' && evaluacion.estructura_textos?.length) {
-    const lista: PreguntaDefinicion[] = [];
-    for (const texto of evaluacion.estructura_textos) {
-      for (let p = 1; p <= texto.num_preguntas; p += 1) {
-        const codigo = `T${texto.texto_num}-P${p}`;
-        const meta = resolverMeta(codigo);
-        lista.push({
-          codigo,
-          etiqueta: codigo,
-          texto_num: texto.texto_num,
-          texto_titulo:
-            texto.titulo || `TEXTO ${String(texto.texto_num).padStart(2, '0')}`,
-          competencia_id: meta.compId,
-          competencia_nombre: meta.compNombre,
-        });
+  if (evaluacion.area === 'lectura') {
+    const textos =
+      evaluacion.estructura_textos && evaluacion.estructura_textos.length > 0
+        ? evaluacion.estructura_textos
+        : modalidad === 'EBR_PRIMARIA'
+        ? obtenerTextosPrimaria(evaluacion.grado)
+        : [];
+    if (textos.length > 0) {
+      const lista: PreguntaDefinicion[] = [];
+      let globalIdx = 0;
+      for (const texto of textos) {
+        for (let p = 1; p <= texto.num_preguntas; p += 1) {
+          globalIdx += 1;
+          const codigo = `T${texto.texto_num}-P${p}`;
+          const meta = resolverMeta(codigo, globalIdx);
+          lista.push({
+            codigo,
+            etiqueta: codigo,
+            texto_num: texto.texto_num,
+            texto_titulo:
+              texto.titulo || `TEXTO ${String(texto.texto_num).padStart(2, '0')}`,
+            competencia_id: meta.compId,
+            competencia_nombre: meta.compNombre,
+          });
+        }
       }
+      return lista;
     }
-    return lista;
   }
 
   const total = Math.max(
@@ -152,7 +181,7 @@ export function generarDefinicionPreguntas(
   const lista: PreguntaDefinicion[] = [];
   for (let i = 1; i <= total; i += 1) {
     const codigo = `P${i}`;
-    const meta = resolverMeta(codigo);
+    const meta = resolverMeta(codigo, i);
     lista.push({
       codigo,
       etiqueta: codigo,
@@ -198,8 +227,26 @@ export function construirMapaPreguntasDefecto(
 
 export function generarEstructuraTextosDefault(
   numTextos: number,
-  existentes?: EstructuraTexto[] | null
+  existentes?: EstructuraTexto[] | null,
+  modalidad: ModalidadEducativa = 'EBA',
+  grado: GradoEscolar = 'CUARTO'
 ): EstructuraTexto[] {
+  if (modalidad === 'EBR_PRIMARIA') {
+    const oficiales = obtenerTextosPrimaria(grado);
+    if (!existentes || existentes.length === 0) {
+      return oficiales;
+    }
+    return oficiales.map((of) => {
+      const prev = existentes.find((t) => t.texto_num === of.texto_num);
+      return prev
+        ? {
+            texto_num: of.texto_num,
+            titulo: prev.titulo || of.titulo,
+            num_preguntas: prev.num_preguntas || of.num_preguntas,
+          }
+        : of;
+    });
+  }
   const resultado: EstructuraTexto[] = [];
   for (let i = 1; i <= numTextos; i += 1) {
     const prev = existentes?.find((t) => t.texto_num === i);
@@ -213,26 +260,50 @@ export function generarEstructuraTextosDefault(
 }
 
 export function calcularNivelLogro(
-  porcentajeAdecuadas: number,
+  adecuadas: number,
+  totalPreguntas: number,
   area: AreaEvaluacion,
-  configNiveles: ConfigNivel[]
+  configNiveles: ConfigNivel[],
+  modalidad?: ModalidadEducativa | null
 ): NivelLogroNombre {
+  if (totalPreguntas <= 0) return 'PREVIO AL INICIO';
+
+  // Escala oficial por cantidad de respuestas correctas (base 10 ítems):
+  // 0-2 (1-2 ítems) -> PREVIO AL INICIO (en Secundaria: Antes del proceso)
+  // 3-5 -> INICIO
+  // 6-8 -> PROCESO
+  // 9-10 -> SATISFACTORIO
+  const equiv10 =
+    totalPreguntas === 10
+      ? adecuadas
+      : Math.floor((adecuadas * 10) / totalPreguntas);
+
+  if (modalidad === 'EBR_SECUNDARIA') {
+    if (equiv10 >= 9) return 'SATISFACTORIO';
+    if (equiv10 >= 6) return 'PROCESO';
+    if (equiv10 >= 3) return 'INICIO';
+    return 'PREVIO AL INICIO';
+  }
+
   const rangos = configNiveles
     .filter((c) => c.area === area)
     .sort((a, b) => a.porcentaje_min - b.porcentaje_min);
 
-  const redondeado = Math.round(porcentajeAdecuadas);
+  const usaEscalaItems =
+    rangos.length > 0 && rangos.every((r) => r.porcentaje_max <= 10);
 
-  for (const r of rangos) {
-    if (redondeado >= r.porcentaje_min && redondeado <= r.porcentaje_max) {
-      return r.nivel;
+  if (usaEscalaItems) {
+    for (const r of rangos) {
+      if (equiv10 >= r.porcentaje_min && equiv10 <= r.porcentaje_max) {
+        return r.nivel;
+      }
     }
   }
 
-  if (redondeado <= 25) return 'PREVIO AL INICIO';
-  if (redondeado <= 50) return 'INICIO';
-  if (redondeado <= 75) return 'PROCESO';
-  return 'SATISFACTORIO';
+  if (equiv10 >= 9) return 'SATISFACTORIO';
+  if (equiv10 >= 6) return 'PROCESO';
+  if (equiv10 >= 3) return 'INICIO';
+  return 'PREVIO AL INICIO';
 }
 
 export function rotarValorRespuesta(
@@ -299,8 +370,8 @@ export function calcularResumenEvaluacion(
       const val = est.respuestas[preg.codigo] || 'O';
 
       if (val === 'A') adecuadas += 1;
-      else if (val === 'P') parciales += 1;
-      else if (val === 'I') inadecuadas += 1;
+      // En estadísticas y reportes, Parcial ('P' / ·) se computa como Inadecuada ('I' / X)
+      else if (val === 'I' || val === 'P') inadecuadas += 1;
       else omitidas += 1;
     }
 
@@ -311,7 +382,13 @@ export function calcularResumenEvaluacion(
     sumaAdecuadas += adecuadas;
 
     const pct = totalPreguntas > 0 ? (adecuadas / totalPreguntas) * 100 : 0;
-    const nivel = calcularNivelLogro(pct, evaluacion.area, configNiveles);
+    const nivel = calcularNivelLogro(
+      adecuadas,
+      totalPreguntas,
+      evaluacion.area,
+      configNiveles,
+      modalidad
+    );
     niveles[nivel] += 1;
 
     return {
@@ -339,8 +416,8 @@ export function calcularResumenEvaluacion(
       const val = est.respuestas[preg.codigo] || 'O';
 
       if (val === 'A') adecuadas += 1;
-      else if (val === 'P') parciales += 1;
-      else if (val === 'I') inadecuadas += 1;
+      // En estadísticas y reportes, Parcial ('P' / ·) se computa como Inadecuada ('I' / X)
+      else if (val === 'I' || val === 'P') inadecuadas += 1;
       else omitidas += 1;
     }
 

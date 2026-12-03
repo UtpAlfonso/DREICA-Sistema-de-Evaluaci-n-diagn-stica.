@@ -19,17 +19,29 @@ def listar_instituciones():
         ).all()
         return jsonify([i.to_dict() for i in lista]), 200
 
-    if rol == 'ugel' and claims.get('modalidad'):
+    if rol == 'ugel':
         mod = claims.get('modalidad')
-        lista = cache_get(
-            f'instituciones:{mod}',
-            lambda: [
-                i.to_dict()
-                for i in Institucion.query.filter_by(modalidad=mod)
-                .order_by(Institucion.nombre.asc())
-                .all()
-            ],
-        )
+        ugel_asig = (claims.get('ugel_asignada') or 'TODAS').strip().upper()
+        if mod:
+            lista = cache_get(
+                f'instituciones:{mod}',
+                lambda: [
+                    i.to_dict()
+                    for i in Institucion.query.filter_by(modalidad=mod)
+                    .order_by(Institucion.nombre.asc())
+                    .all()
+                ],
+            )
+        else:
+            lista = cache_get(
+                'instituciones:ALL',
+                lambda: [
+                    i.to_dict()
+                    for i in Institucion.query.order_by(Institucion.nombre.asc()).all()
+                ],
+            )
+        if ugel_asig and ugel_asig != 'TODAS':
+            lista = [i for i in lista if (i.get('ugel') or '').strip().upper() == ugel_asig]
         return jsonify(lista), 200
 
     mod_param = (request.args.get('modalidad') or '').strip()

@@ -68,7 +68,11 @@ export const BloquesGraficos: React.FC<BloquesGraficosProps> = ({
   const [areaBloqueC, setAreaBloqueC] = useState<AreaEvaluacion>(areasDisponibles[0]);
   const [modoValor, setModoValor] = useState<'pct' | 'cant'>('pct');
   const [modoBloqueB, setModoBloqueB] = useState<'agrupada' | 'apilada100'>('agrupada');
-  const mostrarBloqueC = modalidad === 'EBR_SECUNDARIA';
+  const mostrarBloqueC = modalidad === 'EBR_SECUNDARIA' || modalidad === 'EBR_PRIMARIA';
+  const labelPrevio =
+    modalidad === 'EBR_SECUNDARIA' ? 'Antes del proceso' : 'Previo al inicio';
+  const labelPrevioCorto =
+    modalidad === 'EBR_SECUNDARIA' ? 'Antes proc.' : 'Previo';
 
   useEffect(() => {
     if (!areasDisponibles.includes(areaBloqueA)) {
@@ -209,7 +213,7 @@ export const BloquesGraficos: React.FC<BloquesGraficosProps> = ({
               ))}
             </div>
             <span className="text-xs text-slate-500">
-              {etiquetaAreaMayus(areaA, modalidad)}: Adecuadas, Parciales, Inadecuadas y Omitidas
+              {etiquetaAreaMayus(areaA, modalidad)}: Adecuadas, Inadecuadas (incl. Parciales) y Omitidas
             </span>
           </div>
 
@@ -224,7 +228,7 @@ export const BloquesGraficos: React.FC<BloquesGraficosProps> = ({
                   : `A-E${gIdx + 1}`;
               const chartTitle = `${code} · ${etiquetaAreaMayus(areaA, modalidad)} – ${grado} GRADO (${tituloAlcance})`;
               const pregs = ag?.por_pregunta || [];
-              const conParcial = true;
+              const conParcial = false;
               const conOmitida = true;
 
               const totA = pregs.reduce((s, p) => s + p.adecuadas, 0);
@@ -503,7 +507,7 @@ export const BloquesGraficos: React.FC<BloquesGraficosProps> = ({
                   <div className="h-52">
                     <Bar
                       data={{
-                        labels: ['Previo al inicio', 'Inicio', 'Proceso', 'Satisfactorio'],
+                        labels: [labelPrevio, 'Inicio', 'Proceso', 'Satisfactorio'],
                         datasets: [
                           {
                             label: modoValor === 'cant' ? 'Estudiantes' : '% Estudiantes',
@@ -535,7 +539,7 @@ export const BloquesGraficos: React.FC<BloquesGraficosProps> = ({
                   <table className="w-full border-collapse text-xs font-mono tabular-nums border border-slate-200">
                     <thead className="bg-slate-50 font-sans text-slate-600">
                       <tr>
-                        <th className="px-2 py-1 text-left">Previo</th>
+                        <th className="px-2 py-1 text-left">{labelPrevioCorto}</th>
                         <th className="px-2 py-1 text-left">Inicio</th>
                         <th className="px-2 py-1 text-left">Proceso</th>
                         <th className="px-2 py-1 text-left">Satisfactorio</th>
@@ -593,7 +597,7 @@ export const BloquesGraficos: React.FC<BloquesGraficosProps> = ({
                         labels: gradosArea.map((a) => a.grado),
                         datasets: [
                           {
-                            label: 'Previo al inicio',
+                            label: labelPrevio,
                             data: gradosArea.map((a) =>
                               usarPct ? a.niveles_pct['PREVIO AL INICIO'] : a.niveles['PREVIO AL INICIO']
                             ),
@@ -644,7 +648,7 @@ export const BloquesGraficos: React.FC<BloquesGraficosProps> = ({
                     <thead className="bg-slate-50 font-sans text-slate-600">
                       <tr>
                         <th className="px-2 py-1 text-left">Grado</th>
-                        <th className="px-2 py-1 text-right">Previo</th>
+                        <th className="px-2 py-1 text-right">{labelPrevioCorto}</th>
                         <th className="px-2 py-1 text-right">Inicio</th>
                         <th className="px-2 py-1 text-right">Proceso</th>
                         <th className="px-2 py-1 text-right">Satisf.</th>
@@ -713,7 +717,9 @@ export const BloquesGraficos: React.FC<BloquesGraficosProps> = ({
               ))}
             </div>
             <span className="text-xs text-slate-500">
-              Consolidado según asignación manual de cada docente en EBR Secundaria
+              {modalidad === 'EBR_PRIMARIA'
+                ? 'Consolidado según tablas oficiales de EBR Primaria (10 ítems)'
+                : 'Consolidado según asignación manual de cada docente en EBR Secundaria'}
             </span>
           </div>
 
@@ -728,7 +734,7 @@ export const BloquesGraficos: React.FC<BloquesGraficosProps> = ({
                   : `C-M${gIdx + 1}`;
               const title = `${code} · LOGRO POR ${areaC === 'matematica' ? 'COMPETENCIA' : 'CAPACIDAD'} – ${etiquetaAreaMayus(areaC, modalidad)} ${grado} (${tituloAlcance})`;
               const comps = ag?.por_competencia || [];
-              const conParcial = true;
+              const conParcial = false;
               const conOmitida = true;
 
               return (

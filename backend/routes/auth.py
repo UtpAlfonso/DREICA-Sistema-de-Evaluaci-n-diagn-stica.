@@ -9,6 +9,7 @@ from utils_resumen import (
     areas_registro_por_modalidad,
     cache_invalidate,
     nivel_institucion_por_modalidad,
+    normalizar_ugel,
     parse_modalidad,
 )
 
@@ -34,11 +35,17 @@ def registro():
     nombre = (data.get('nombre') or '').strip()
     correo = (data.get('correo') or '').strip().lower()
     password = data.get('password') or ''
-    rol = 'directivo' if data.get('rol') == 'directivo' else 'docente'
+    rol_raw = (data.get('rol') or 'docente').strip().lower()
+    rol = rol_raw if rol_raw in ('docente', 'directivo', 'ugel') else 'docente'
     modalidad = parse_modalidad(data.get('modalidad'), 'EBA')
     areas_permitidas = areas_registro_por_modalidad(modalidad)
-    codigo_modular = (data.get('codigo_modular') or '').strip()
+    codigo_modular = (data.get('codigo_modular') or '').strip() if rol != 'ugel' else None
     area = (data.get('area') or areas_permitidas[0]) if rol == 'docente' else None
+    ugel_asignada = (
+        normalizar_ugel(data.get('ugel_asignada'), permitir_todas=False)
+        if rol == 'ugel'
+        else None
+    )
 
     if len(nombre) < 3:
         return jsonify({'error': 'Ingrese sus apellidos y nombres completos.'}), 400
@@ -46,40 +53,42 @@ def registro():
         return jsonify({'error': 'Ingrese un correo electrónico válido.'}), 400
     if len(password) < 6:
         return jsonify({'error': 'La contraseña debe tener al menos 6 caracteres.'}), 400
-    if len(codigo_modular) != 7 or not codigo_modular.isdigit():
-        return jsonify({'error': 'Ingrese un código modular válido de 7 dígitos.'}), 400
 
-    if not db.session.get(Institucion, codigo_modular):
-        nueva_ie = data.get('institucion_nueva') or {}
-        nombre_ie = (nueva_ie.get('nombre') or '').strip().upper()
-        dep_ie = (nueva_ie.get('departamento') or '').strip().upper()
-        prov_ie = (nueva_ie.get('provincia') or '').strip().upper()
-        dist_ie = (nueva_ie.get('distrito') or '').strip().upper()
-        if len(nombre_ie) < 3 or not dep_ie or not prov_ie or not dist_ie:
-            return jsonify({
-                'error': 'Código modular nuevo: complete Nombre de I.E., Departamento, Provincia y Distrito.'
-            }), 400
-        gestion_ie = (nueva_ie.get('gestion') or 'Pública - Sector Educación').strip()
-        tipo_ie = 'PRIVADA' if 'PRIVAD' in gestion_ie.upper() else 'PÚBLICA'
-        db.session.add(
-            Institucion(
-                codigo_modular=codigo_modular,
-                nombre=nombre_ie,
-                modalidad=modalidad,
-                nivel_modalidad=nivel_institucion_por_modalidad(modalidad),
-                gestion=gestion_ie,
-                tipo_ie=tipo_ie,
-                direccion=(nueva_ie.get('direccion') or '').strip(),
-                departamento=dep_ie,
-                provincia=prov_ie,
-                distrito=dist_ie,
-                ugel=(nueva_ie.get('ugel') or f'UGEL {prov_ie}').strip().upper(),
-                centro_poblado=dist_ie,
-                codigo_local='',
+    if rol != 'ugel':
+        if not codigo_modular or len(codigo_modular) != 7 or not codigo_modular.isdigit():
+            return jsonify({'error': 'Ingrese un código modular válido de 7 dígitos.'}), 400
+
+        if not db.session.get(Institucion, codigo_modular):
+            nueva_ie = data.get('institucion_nueva') or {}
+            nombre_ie = (nueva_ie.get('nombre') or '').strip().upper()
+            dep_ie = (nueva_ie.get('departamento') or '').strip().upper()
+            prov_ie = (nueva_ie.get('provincia') or '').strip().upper()
+            dist_ie = (nueva_ie.get('distrito') or '').strip().upper()
+            if len(nombre_ie) < 3 or not dep_ie or not prov_ie or not dist_ie:
+                return jsonify({
+                    'error': 'Código modular nuevo: complete Nombre de I.E., Departamento, Provincia y Distrito.'
+                }), 400
+            gestion_ie = (nueva_ie.get('gestion') or 'Pública - Sector Educación').strip()
+            tipo_ie = 'PRIVADA' if 'PRIVAD' in gestion_ie.upper() else 'PÚBLICA'
+            db.session.add(
+                Institucion(
+                    codigo_modular=codigo_modular,
+                    nombre=nombre_ie,
+                    modalidad=modalidad,
+                    nivel_modalidad=nivel_institucion_por_modalidad(modalidad),
+                    gestion=gestion_ie,
+                    tipo_ie=tipo_ie,
+                    direccion=(nueva_ie.get('direccion') or '').strip(),
+                    departamento=dep_ie,
+                    provincia=prov_ie,
+                    distrito=dist_ie,
+                    ugel=(nueva_ie.get('ugel') or f'UGEL {prov_ie}').strip().upper(),
+                    centro_poblado=dist_ie,
+                    codigo_local='',
+                )
             )
-        )
-        db.session.flush()
-        cache_invalidate('instituciones*')
+            db.session.flush()
+            cache_invalidate('instituciones*')
 
     if rol == 'docente' and area not in areas_permitidas:
         return jsonify({
@@ -97,6 +106,7 @@ def registro():
         modalidad=modalidad,
         codigo_modular=codigo_modular,
         area=area,
+        ugel_asignada=ugel_asignada,
     )
     db.session.add(nuevo)
     db.session.commit()

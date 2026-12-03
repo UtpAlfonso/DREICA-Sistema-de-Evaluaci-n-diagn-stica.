@@ -168,18 +168,18 @@ INSERT INTO sistema_config (clave, valor) VALUES ('habilitar_escritura', 'true')
 ON DUPLICATE KEY UPDATE valor = VALUES(valor);
 
 INSERT INTO config_niveles (area, nivel, porcentaje_min, porcentaje_max) VALUES
-  ('matematica', 'PREVIO AL INICIO', 0, 25),
-  ('matematica', 'INICIO', 26, 50),
-  ('matematica', 'PROCESO', 51, 75),
-  ('matematica', 'SATISFACTORIO', 76, 100),
-  ('lectura', 'PREVIO AL INICIO', 0, 25),
-  ('lectura', 'INICIO', 26, 50),
-  ('lectura', 'PROCESO', 51, 75),
-  ('lectura', 'SATISFACTORIO', 76, 100),
-  ('escritura', 'PREVIO AL INICIO', 0, 25),
-  ('escritura', 'INICIO', 26, 50),
-  ('escritura', 'PROCESO', 51, 75),
-  ('escritura', 'SATISFACTORIO', 76, 100)
+  ('matematica', 'PREVIO AL INICIO', 0, 2),
+  ('matematica', 'INICIO', 3, 5),
+  ('matematica', 'PROCESO', 6, 8),
+  ('matematica', 'SATISFACTORIO', 9, 10),
+  ('lectura', 'PREVIO AL INICIO', 0, 2),
+  ('lectura', 'INICIO', 3, 5),
+  ('lectura', 'PROCESO', 6, 8),
+  ('lectura', 'SATISFACTORIO', 9, 10),
+  ('escritura', 'PREVIO AL INICIO', 0, 2),
+  ('escritura', 'INICIO', 3, 5),
+  ('escritura', 'PROCESO', 6, 8),
+  ('escritura', 'SATISFACTORIO', 9, 10)
 ON DUPLICATE KEY UPDATE
   porcentaje_min = VALUES(porcentaje_min),
   porcentaje_max = VALUES(porcentaje_max);
@@ -216,8 +216,8 @@ WITH conteos_estudiante AS (
     e.area,
     e.num_preguntas,
     SUM(CASE WHEN r.valor = 'A' THEN 1 ELSE 0 END) AS est_adecuadas,
-    SUM(CASE WHEN r.valor = 'P' THEN 1 ELSE 0 END) AS est_parciales,
-    SUM(CASE WHEN r.valor = 'I' THEN 1 ELSE 0 END) AS est_inadecuadas,
+    0 AS est_parciales,
+    SUM(CASE WHEN r.valor IN ('I', 'P') THEN 1 ELSE 0 END) AS est_inadecuadas,
     SUM(CASE WHEN r.valor = 'O' THEN 1 ELSE 0 END) AS est_omitidas,
     ROUND(
       CASE
@@ -234,13 +234,12 @@ WITH conteos_estudiante AS (
 niveles_estudiante AS (
   SELECT
     ce.*,
-    (
-      SELECT cn.nivel
-      FROM config_niveles cn
-      WHERE cn.area = ce.area
-        AND ce.est_pct_adecuadas BETWEEN cn.porcentaje_min AND cn.porcentaje_max
-      LIMIT 1
-    ) AS nivel_logro
+    CASE
+      WHEN ce.num_preguntas > 0 AND (ce.est_adecuadas * 10) >= (9 * ce.num_preguntas) THEN 'SATISFACTORIO'
+      WHEN ce.num_preguntas > 0 AND (ce.est_adecuadas * 10) >= (6 * ce.num_preguntas) THEN 'PROCESO'
+      WHEN ce.num_preguntas > 0 AND (ce.est_adecuadas * 10) >= (3 * ce.num_preguntas) THEN 'INICIO'
+      ELSE 'PREVIO AL INICIO'
+    END AS nivel_logro
   FROM conteos_estudiante ce
 )
 SELECT
@@ -284,8 +283,8 @@ SELECT
   r.pregunta_codigo,
   COUNT(r.id) AS total_respuestas,
   SUM(CASE WHEN r.valor = 'A' THEN 1 ELSE 0 END) AS adecuadas,
-  SUM(CASE WHEN r.valor = 'P' THEN 1 ELSE 0 END) AS parciales,
-  SUM(CASE WHEN r.valor = 'I' THEN 1 ELSE 0 END) AS inadecuadas,
+  0 AS parciales,
+  SUM(CASE WHEN r.valor IN ('I', 'P') THEN 1 ELSE 0 END) AS inadecuadas,
   SUM(CASE WHEN r.valor = 'O' THEN 1 ELSE 0 END) AS omitidas,
   ROUND(
     CASE
@@ -315,8 +314,8 @@ SELECT
   c.nombre AS competencia_nombre,
   COUNT(r.id) AS total_respuestas,
   SUM(CASE WHEN r.valor = 'A' THEN 1 ELSE 0 END) AS adecuadas,
-  SUM(CASE WHEN r.valor = 'P' THEN 1 ELSE 0 END) AS parciales,
-  SUM(CASE WHEN r.valor = 'I' THEN 1 ELSE 0 END) AS inadecuadas,
+  0 AS parciales,
+  SUM(CASE WHEN r.valor IN ('I', 'P') THEN 1 ELSE 0 END) AS inadecuadas,
   SUM(CASE WHEN r.valor = 'O' THEN 1 ELSE 0 END) AS omitidas,
   ROUND(
     CASE

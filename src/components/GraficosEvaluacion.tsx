@@ -18,7 +18,7 @@ import {
   PALETA_RESPUESTAS,
   ResumenEvaluacion,
 } from '../types/ecre';
-import { permiteOmitidaArea, permiteParcialArea } from '../utils/calculations';
+import { permiteOmitidaArea } from '../utils/calculations';
 import { etiquetaArea, exportarGraficosAPDF } from '../utils/exports';
 
 ChartJS.register(
@@ -54,8 +54,11 @@ export const GraficosEvaluacion: React.FC<GraficosEvaluacionProps> = ({
   const [modoCantidad, setModoCantidad] = useState<'pct' | 'cant'>('pct');
 
   const modEv = evaluacion.modalidad || 'EBA';
-  const conParcial = permiteParcialArea(evaluacion);
+  const conParcial = false; // En gráficos estadísticos, Parcial (·) se computa como Inadecuada (X)
   const conOmitida = permiteOmitidaArea(evaluacion);
+  const labelPrevio =
+    modEv === 'EBR_SECUNDARIA' ? 'Antes del proceso' : 'Previo al inicio';
+  const mostrarD7 = modEv === 'EBR_SECUNDARIA' || modEv === 'EBR_PRIMARIA';
 
   if (resumen.total_estudiantes_registrados === 0) {
     return (
@@ -135,7 +138,7 @@ export const GraficosEvaluacion: React.FC<GraficosEvaluacionProps> = ({
             Tablero Estadístico del Docente (D1 – D10)
           </h2>
           <p className="text-xs text-slate-500">
-            Paleta institucional oficial · Toggle Cantidad / % y exportación a PNG o PDF
+            Paleta institucional oficial · Toggle Cantidad / % y exportación a PNG o PDF · Parcial (·) se computa en Inadecuadas (X)
           </p>
         </div>
 
@@ -223,7 +226,7 @@ export const GraficosEvaluacion: React.FC<GraficosEvaluacionProps> = ({
                 D1 · Estudiantes por Nivel de Logro (Cantidad)
               </h3>
               <p className="text-xs text-slate-500">
-                Previo al inicio, Inicio, Proceso y Satisfactorio
+                {labelPrevio}, Inicio, Proceso y Satisfactorio
               </p>
             </div>
             <button
@@ -238,7 +241,7 @@ export const GraficosEvaluacion: React.FC<GraficosEvaluacionProps> = ({
           <div className="h-56">
             <Bar
               data={{
-                labels: ['Previo al inicio', 'Inicio', 'Proceso', 'Satisfactorio'],
+                labels: [labelPrevio, 'Inicio', 'Proceso', 'Satisfactorio'],
                 datasets: [
                   {
                     label: 'Estudiantes',
@@ -289,7 +292,7 @@ export const GraficosEvaluacion: React.FC<GraficosEvaluacionProps> = ({
           <div className="mx-auto h-56 max-w-[260px]">
             <Doughnut
               data={{
-                labels: ['Previo al inicio', 'Inicio', 'Proceso', 'Satisfactorio'],
+                labels: [labelPrevio, 'Inicio', 'Proceso', 'Satisfactorio'],
                 datasets: [
                   {
                     data: nivelesPct,
@@ -587,7 +590,7 @@ export const GraficosEvaluacion: React.FC<GraficosEvaluacionProps> = ({
                 D6 · Rendimiento por Texto Evaluado (Comprensión Lectora)
               </h3>
               <p className="text-xs text-slate-500">
-                Comparativo por cada texto (Adecuadas, Parciales, Inadecuadas, Omitidas)
+                Comparativo por cada texto (Adecuadas, Inadecuadas/Parciales, Omitidas)
               </p>
             </div>
             <button
@@ -612,18 +615,6 @@ export const GraficosEvaluacion: React.FC<GraficosEvaluacionProps> = ({
                         : t.porcentaje_logro
                     ),
                     backgroundColor: PALETA_RESPUESTAS.adecuadas,
-                  },
-                  {
-                    label: 'Parciales',
-                    data: resumen.por_texto.map((t) => {
-                      const tot = t.adecuadas + t.parciales + t.inadecuadas + t.omitidas;
-                      return modoCantidad === 'cant'
-                        ? t.parciales
-                        : tot
-                        ? Number(((t.parciales / tot) * 100).toFixed(1))
-                        : 0;
-                    }),
-                    backgroundColor: PALETA_RESPUESTAS.parciales,
                   },
                   {
                     label: 'Inadecuadas',
@@ -667,8 +658,8 @@ export const GraficosEvaluacion: React.FC<GraficosEvaluacionProps> = ({
         </div>
       )}
 
-      {/* D7: Logro por Competencia / Capacidad (exclusivo EBR Secundaria) */}
-      {modEv === 'EBR_SECUNDARIA' && resumen.por_competencia.length > 0 && (
+      {/* D7: Logro por Competencia / Capacidad (EBR Primaria oficial y EBR Secundaria manual) */}
+      {mostrarD7 && resumen.por_competencia.length > 0 && (
         <div
           id="chart-d7"
           data-chart-title={`D7 · Logro por ${evaluacion.area === 'matematica' ? 'Competencia' : 'Capacidad'} (apilado 100%)`}
@@ -677,10 +668,12 @@ export const GraficosEvaluacion: React.FC<GraficosEvaluacionProps> = ({
           <div className="flex items-start justify-between gap-2">
             <div>
               <h3 className="font-display text-sm font-bold text-slate-900">
-                D7 · Desempeño por {evaluacion.area === 'matematica' ? 'Competencia' : 'Capacidad'} del Área (EBR Secundaria)
+                D7 · Desempeño por {evaluacion.area === 'matematica' ? 'Competencia' : 'Capacidad'} del Área ({MODALIDADES_CONFIG[modEv].nombreCorto})
               </h3>
               <p className="text-xs text-slate-500">
-                Proporción consolidada de respuestas según asignación manual del docente
+                {modEv === 'EBR_PRIMARIA'
+                  ? `Proporción consolidada según tabla de especificaciones oficial (${evaluacion.grado} · 10 ítems)`
+                  : 'Proporción consolidada de respuestas según asignación manual del docente'}
               </p>
             </div>
             <button

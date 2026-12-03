@@ -453,7 +453,7 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            {modalidadActiva === 'EBR_SECUNDARIA'
+            {modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA'
               ? 'Preguntas y Competencias'
               : 'Resultados por Pregunta'}
           </button>
@@ -466,7 +466,7 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Gráficos I.E. ({modalidadActiva === 'EBR_SECUNDARIA' ? 'Bloques A, B, C' : 'Bloques A y B'})
+            Gráficos I.E. ({modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA' ? 'Bloques A, B, C' : 'Bloques A y B'})
           </button>
         </div>
       </div>
@@ -660,10 +660,11 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
                     <th className="px-3 py-3 text-right">Matric.</th>
                     <th className="px-3 py-3 text-right">Eval.</th>
                     <th className="px-3 py-3 text-right text-emerald-200">Adecuadas</th>
-                    <th className="px-3 py-3 text-right text-amber-200">Parciales</th>
                     <th className="px-3 py-3 text-right text-red-200">Inadecuadas</th>
                     <th className="px-3 py-3 text-right text-slate-300">Omitidas</th>
-                    <th className="px-2 py-3 text-center">Previo</th>
+                    <th className="px-2 py-3 text-center">
+                      {modalidadActiva === 'EBR_SECUNDARIA' ? 'Antes proc.' : 'Previo'}
+                    </th>
                     <th className="px-2 py-3 text-center">Inicio</th>
                     <th className="px-2 py-3 text-center">Proceso</th>
                     <th className="px-2 py-3 text-center">Satisf.</th>
@@ -674,7 +675,7 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
                 <tbody className="divide-y divide-slate-200">
                   {itemsAreaTab.length === 0 ? (
                     <tr>
-                      <td colSpan={15} className="px-6 py-8 text-center text-slate-500">
+                      <td colSpan={14} className="px-6 py-8 text-center text-slate-500">
                         No existen fichas registradas en {etiquetaAreaMayus(areaActiva, modalidadActiva)} para esta I.E.
                       </td>
                     </tr>
@@ -706,9 +707,6 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
                           </td>
                           <td className="px-3 py-2.5 text-right font-mono tabular-nums text-emerald-800 font-semibold">
                             {g.adecuadas} ({g.adecuadas_pct}%)
-                          </td>
-                          <td className="px-3 py-2.5 text-right font-mono tabular-nums text-amber-800">
-                            {g.parciales} ({g.parciales_pct}%)
                           </td>
                           <td className="px-3 py-2.5 text-right font-mono tabular-nums text-red-800">
                             {g.inadecuadas} ({g.inadecuadas_pct}%)
@@ -752,6 +750,9 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
                   )}
                 </tbody>
               </table>
+            </div>
+            <div className="border-t border-slate-100 bg-slate-50 px-4 py-2 text-[11px] text-slate-500">
+              Nota: En los reportes estadísticos, las respuestas Parcial (·) se computan dentro de Inadecuadas (X).
             </div>
           </div>
         </div>
@@ -797,7 +798,9 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div
               className={`rounded-xl border border-slate-200 bg-white p-5 space-y-3 ${
-                modalidadActiva === 'EBR_SECUNDARIA' ? '' : 'lg:col-span-2'
+                modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA'
+                  ? ''
+                  : 'lg:col-span-2'
               }`}
             >
               <h3 className="font-display text-sm font-bold text-slate-900">
@@ -809,7 +812,6 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
                     <tr>
                       <th className="px-2.5 py-2 text-left">Ítem</th>
                       <th className="px-2.5 py-2 text-right">Adec.</th>
-                      <th className="px-2.5 py-2 text-right">Parc.</th>
                       <th className="px-2.5 py-2 text-right">Inad.</th>
                       <th className="px-2.5 py-2 text-right">Omit.</th>
                       <th className="px-2.5 py-2 text-right">% Logro</th>
@@ -820,7 +822,6 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
                       <tr key={p.codigo}>
                         <td className="px-2.5 py-1.5 font-semibold">{p.codigo}</td>
                         <td className="px-2.5 py-1.5 text-right text-emerald-800">{p.adecuadas}</td>
-                        <td className="px-2.5 py-1.5 text-right text-amber-800">{p.parciales}</td>
                         <td className="px-2.5 py-1.5 text-right text-red-800">{p.inadecuadas}</td>
                         <td className="px-2.5 py-1.5 text-right text-slate-600">{p.omitidas}</td>
                         <td className="px-2.5 py-1.5 text-right font-bold text-emerald-800">
@@ -831,9 +832,12 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
                   </tbody>
                 </table>
               </div>
+              <p className="text-[11px] text-slate-500">
+                Nota: Parcial (·) se computa dentro de Inadecuadas (X).
+              </p>
             </div>
 
-            {modalidadActiva === 'EBR_SECUNDARIA' && (
+            {(modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA') && (
               <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
                 <h3 className="font-display text-sm font-bold text-slate-900">
                   DATOS DE {areaActiva === 'matematica' ? 'COMPETENCIAS' : 'CAPACIDADES'} · {etiquetaAreaMayus(areaActiva, modalidadActiva)} ({gradoActivo})
@@ -846,7 +850,6 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
                           {areaActiva === 'matematica' ? 'Competencia' : 'Capacidad'}
                         </th>
                         <th className="px-2.5 py-2 text-right">% Adec.</th>
-                        <th className="px-2.5 py-2 text-right">% Parc.</th>
                         <th className="px-2.5 py-2 text-right">% Inad.</th>
                         <th className="px-2.5 py-2 text-right">% Omit.</th>
                       </tr>
@@ -857,9 +860,6 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
                           <td className="px-3 py-2 font-sans text-slate-800">{c.nombre}</td>
                           <td className="px-2.5 py-2 text-right font-semibold text-emerald-800">
                             {c.adecuadas_pct}%
-                          </td>
-                          <td className="px-2.5 py-2 text-right text-amber-800">
-                            {c.parciales_pct}%
                           </td>
                           <td className="px-2.5 py-2 text-right text-red-800">
                             {c.inadecuadas_pct}%

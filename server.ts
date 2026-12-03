@@ -19,6 +19,7 @@ import {
   calcularResumenEvaluacion,
   consolidarBloques,
   filtrarCompetenciasPorModalidad,
+  generarEstructuraTextosDefault,
   preguntasPorDefecto,
 } from './src/utils/calculations';
 import {
@@ -26,6 +27,7 @@ import {
   GRADOS_POR_MODALIDAD,
   MODALIDADES_CONFIG,
   MODALIDADES_LISTA,
+  UGELES_REGION_ICA,
 } from './src/types/ecre';
 import type {
   AreaEvaluacion,
@@ -158,6 +160,36 @@ function loadDb(): DatabaseState {
     const competenciasActuales = MOCK_COMPETENCIAS.map((c) => ({ ...c }));
     parsed.competencias = competenciasActuales;
     parsed.capacidades = [];
+    if (!parsed.configNiveles || parsed.configNiveles.some((c) => c.porcentaje_max > 10)) {
+      parsed.configNiveles = MOCK_CONFIG_NIVELES.map((c) => ({ ...c }));
+    }
+    parsed.instituciones = parsed.instituciones || [];
+    for (const instMock of MOCK_INSTITUCIONES) {
+      if (!parsed.instituciones.some((i) => i.codigo_modular === instMock.codigo_modular)) {
+        parsed.instituciones.push({ ...instMock });
+      }
+    }
+    parsed.usuarios = parsed.usuarios || [];
+    for (const uMock of MOCK_USUARIOS) {
+      if (
+        !parsed.usuarios.some(
+          (u) => u.id === uMock.id || u.correo.toLowerCase() === uMock.correo.toLowerCase()
+        )
+      ) {
+        parsed.usuarios.push({
+          id: uMock.id,
+          nombre: uMock.nombre,
+          correo: uMock.correo,
+          rol: uMock.rol,
+          modalidad: uMock.modalidad ?? null,
+          codigo_modular: uMock.codigo_modular,
+          area: uMock.area,
+          ugel_asignada: uMock.ugel_asignada,
+          creado_en: uMock.creado_en,
+          password_hash: hashPassword(uMock.password_demo),
+        });
+      }
+    }
     parsed.evaluaciones = (parsed.evaluaciones || []).map((ev) => {
       const mod = ev.modalidad || 'EBA';
       if (mod !== 'EBR_SECUNDARIA') {
@@ -431,16 +463,25 @@ async function startServer() {
     const nombre = String(req.body?.nombre || '').trim();
     const correo = String(req.body?.correo || '').trim().toLowerCase();
     const password = String(req.body?.password || '');
-    const rol: RolUsuario = req.body?.rol === 'directivo' ? 'directivo' : 'docente';
+    const rolRaw = String(req.body?.rol || 'docente').trim().toLowerCase();
+    const rol: RolUsuario =
+      rolRaw === 'directivo' ? 'directivo' : rolRaw === 'ugel' ? 'ugel' : 'docente';
     const modalidad = parseModalidad(req.body?.modalidad, 'EBA');
     const areasPermitidas = AREAS_POR_MODALIDAD[modalidad];
     const areasRegistroPermitidas: AreaUsuario[] =
       modalidad === 'EBR_SECUNDARIA'
         ? ['matematica', 'comunicacion']
         : areasPermitidas;
-    const codigoModular = String(req.body?.codigo_modular || '').trim();
+    const codigoModular = rol === 'ugel' ? null : String(req.body?.codigo_modular || '').trim();
     const areaRaw = req.body?.area || areasRegistroPermitidas[0];
     const area = rol === 'docente' ? areaRaw : null;
+    const ugelRaw = String(req.body?.ugel_asignada || 'UGEL ICA').trim().toUpperCase();
+    const ugelAsignada =
+      rol === 'ugel'
+        ? UGELES_REGION_ICA.includes(ugelRaw as (typeof UGELES_REGION_ICA)[number])
+          ? ugelRaw
+          : 'UGEL ICA'
+        : null;
 
     if (nombre.length < 3) {
       res.status(400).json({ error: 'Ingrese sus apellidos y nombres completos.' });
@@ -454,42 +495,44 @@ async function startServer() {
       res.status(400).json({ error: 'La contraseña debe tener al menos 6 caracteres.' });
       return;
     }
-    if (!/^\d{7}$/.test(codigoModular)) {
-      res.status(400).json({ error: 'Ingrese un código modular válido (7 dígitos).' });
-      return;
-    }
-    if (!db.instituciones.some((i) => i.codigo_modular === codigoModular)) {
-      const nuevaIe = req.body?.institucion_nueva;
-      const nombreIe = String(nuevaIe?.nombre || '').trim().toUpperCase();
-      const depIe = String(nuevaIe?.departamento || '').trim().toUpperCase();
-      const provIe = String(nuevaIe?.provincia || '').trim().toUpperCase();
-      const distIe = String(nuevaIe?.distrito || '').trim().toUpperCase();
-      if (nombreIe.length < 3 || !depIe || !provIe || !distIe) {
-        res.status(400).json({
-          error:
-            'Código modular nuevo: complete Nombre de I.E., Departamento, Provincia y Distrito para registrarla.',
-        });
+    if (rol !== 'ugel') {
+      if (!codigoModular || !/^\d{7}$/.test(codigoModular)) {
+        res.status(400).json({ error: 'Ingrese un código modular válido (7 dígitos).' });
         return;
       }
-      const gestionIe = String(nuevaIe?.gestion || 'Pública - Sector Educación').trim();
-      const tipoIe: 'PÚBLICA' | 'PRIVADA' = gestionIe.toUpperCase().includes('PRIVAD')
-        ? 'PRIVADA'
-        : 'PÚBLICA';
-      db.instituciones.push({
-        codigo_modular: codigoModular,
-        nombre: nombreIe,
-        modalidad,
-        nivel_modalidad: MODALIDADES_CONFIG[modalidad].nivelInstitucionLabel,
-        gestion: gestionIe,
-        tipo_ie: tipoIe,
-        direccion: String(nuevaIe?.direccion || '').trim(),
-        departamento: depIe,
-        provincia: provIe,
-        distrito: distIe,
-        ugel: String(nuevaIe?.ugel || `UGEL ${provIe}`).trim().toUpperCase(),
-        centro_poblado: distIe,
-        codigo_local: '',
-      });
+      if (!db.instituciones.some((i) => i.codigo_modular === codigoModular)) {
+        const nuevaIe = req.body?.institucion_nueva;
+        const nombreIe = String(nuevaIe?.nombre || '').trim().toUpperCase();
+        const depIe = String(nuevaIe?.departamento || '').trim().toUpperCase();
+        const provIe = String(nuevaIe?.provincia || '').trim().toUpperCase();
+        const distIe = String(nuevaIe?.distrito || '').trim().toUpperCase();
+        if (nombreIe.length < 3 || !depIe || !provIe || !distIe) {
+          res.status(400).json({
+            error:
+              'Código modular nuevo: complete Nombre de I.E., Departamento, Provincia y Distrito para registrarla.',
+          });
+          return;
+        }
+        const gestionIe = String(nuevaIe?.gestion || 'Pública - Sector Educación').trim();
+        const tipoIe: 'PÚBLICA' | 'PRIVADA' = gestionIe.toUpperCase().includes('PRIVAD')
+          ? 'PRIVADA'
+          : 'PÚBLICA';
+        db.instituciones.push({
+          codigo_modular: codigoModular,
+          nombre: nombreIe,
+          modalidad,
+          nivel_modalidad: MODALIDADES_CONFIG[modalidad].nivelInstitucionLabel,
+          gestion: gestionIe,
+          tipo_ie: tipoIe,
+          direccion: String(nuevaIe?.direccion || '').trim(),
+          departamento: depIe,
+          provincia: provIe,
+          distrito: distIe,
+          ugel: String(nuevaIe?.ugel || `UGEL ${provIe}`).trim().toUpperCase(),
+          centro_poblado: distIe,
+          codigo_local: '',
+        });
+      }
     }
     if (rol === 'docente' && !areasRegistroPermitidas.includes(area as AreaUsuario)) {
       res.status(400).json({ error: `Área no permitida para la modalidad ${MODALIDADES_CONFIG[modalidad].nombre}.` });
@@ -508,7 +551,7 @@ async function startServer() {
       modalidad,
       codigo_modular: codigoModular,
       area: area as AreaUsuario | null,
-      ugel_asignada: null,
+      ugel_asignada: ugelAsignada,
       creado_en: new Date().toISOString(),
       password_hash: hashPassword(password),
     };
@@ -527,9 +570,18 @@ async function startServer() {
       );
       return;
     }
-    if (req.user?.rol === 'ugel' && req.user.modalidad) {
+    if (req.user?.rol === 'ugel') {
+      const ugelAsig = String(req.user.ugel_asignada || 'TODAS').trim().toUpperCase();
       res.json(
-        db.instituciones.filter((i) => (i.modalidad || 'EBA') === req.user!.modalidad)
+        db.instituciones.filter((i) => {
+          if (req.user!.modalidad && (i.modalidad || 'EBA') !== req.user!.modalidad) {
+            return false;
+          }
+          if (ugelAsig && ugelAsig !== 'TODAS' && i.ugel.toUpperCase() !== ugelAsig) {
+            return false;
+          }
+          return true;
+        })
       );
       return;
     }
@@ -631,8 +683,8 @@ async function startServer() {
       if (target) {
         const pmin = Number(item.porcentaje_min);
         const pmax = Number(item.porcentaje_max);
-        if (pmin < 0 || pmax > 100 || pmin > pmax) {
-          res.status(400).json({ error: 'Rango porcentual inválido (0-100).' });
+        if (pmin < 0 || pmax > 10 || pmin > pmax) {
+          res.status(400).json({ error: 'Rango de respuestas inválido (0-10).' });
           return;
         }
         target.porcentaje_min = pmin;
@@ -655,8 +707,18 @@ async function startServer() {
           e.codigo_modular === req.user?.codigo_modular &&
           (!req.user?.modalidad || (e.modalidad || 'EBA') === req.user.modalidad)
       );
-    } else if (req.user?.rol === 'ugel' && req.user.modalidad) {
-      lista = lista.filter((e) => (e.modalidad || 'EBA') === req.user!.modalidad);
+    } else if (req.user?.rol === 'ugel') {
+      const ugelAsig = String(req.user.ugel_asignada || 'TODAS').trim().toUpperCase();
+      lista = lista.filter((e) => {
+        if (req.user!.modalidad && (e.modalidad || 'EBA') !== req.user!.modalidad) {
+          return false;
+        }
+        if (ugelAsig && ugelAsig !== 'TODAS') {
+          const inst = db.instituciones.find((i) => i.codigo_modular === e.codigo_modular);
+          if (inst && inst.ugel.toUpperCase() !== ugelAsig) return false;
+        }
+        return true;
+      });
     }
     if (
       req.user?.rol !== 'ugel' &&
@@ -693,13 +755,19 @@ async function startServer() {
       res.status(403).json({ error: 'Solo puede consultar fichas de su I.E.' });
       return;
     }
-    if (
-      req.user?.rol === 'ugel' &&
-      req.user.modalidad &&
-      (ev.modalidad || 'EBA') !== req.user.modalidad
-    ) {
-      res.status(403).json({ error: 'Esta ficha pertenece a otra modalidad educativa.' });
-      return;
+    if (req.user?.rol === 'ugel') {
+      if (req.user.modalidad && (ev.modalidad || 'EBA') !== req.user.modalidad) {
+        res.status(403).json({ error: 'Esta ficha pertenece a otra modalidad educativa.' });
+        return;
+      }
+      const ugelAsig = String(req.user.ugel_asignada || 'TODAS').trim().toUpperCase();
+      if (ugelAsig && ugelAsig !== 'TODAS') {
+        const inst = db.instituciones.find((i) => i.codigo_modular === ev.codigo_modular);
+        if (inst && inst.ugel.toUpperCase() !== ugelAsig) {
+          res.status(403).json({ error: `Esta ficha pertenece a otra jurisdicción (${inst.ugel}).` });
+          return;
+        }
+      }
     }
     res.json(enrichEvaluacion(ev));
   });
@@ -827,11 +895,8 @@ async function startServer() {
     const ahora = new Date().toISOString();
     const estructuraTextos =
       area === 'lectura'
-        ? body.estructura_textos || [
-            { texto_num: 1, titulo: 'TEXTO 01', num_preguntas: 5 },
-            { texto_num: 2, titulo: 'TEXTO 02', num_preguntas: 6 },
-            { texto_num: 3, titulo: 'TEXTO 03', num_preguntas: 5 },
-          ]
+        ? body.estructura_textos ||
+          generarEstructuraTextosDefault(3, null, modalidad, grado)
         : null;
     const numPreguntas =
       area === 'lectura' && estructuraTextos
@@ -921,14 +986,12 @@ async function startServer() {
       ev.area = body.area as AreaEvaluacion;
       ev.estructura_textos =
         ev.area === 'lectura'
-          ? [
-              { texto_num: 1, titulo: 'TEXTO 01', num_preguntas: 5 },
-              { texto_num: 2, titulo: 'TEXTO 02', num_preguntas: 6 },
-              { texto_num: 3, titulo: 'TEXTO 03', num_preguntas: 5 },
-            ]
+          ? generarEstructuraTextosDefault(3, null, modEv, ev.grado)
           : null;
       ev.num_preguntas =
-        ev.area === 'lectura' ? 16 : preguntasPorDefecto(ev.area, ev.grado, modEv);
+        ev.area === 'lectura' && ev.estructura_textos
+          ? ev.estructura_textos.reduce((s, t) => s + Number(t.num_preguntas || 1), 0)
+          : preguntasPorDefecto(ev.area, ev.grado, modEv);
       ev.usa_parcial = true;
       ev.mapa_preguntas = null;
     }
@@ -938,7 +1001,21 @@ async function startServer() {
         res.status(400).json({ error: `Grado no válido para ${MODALIDADES_CONFIG[modEv].nombre}.` });
         return;
       }
+      const gradoCambio = body.grado !== ev.grado;
       ev.grado = body.grado;
+      if (
+        gradoCambio &&
+        actuales === 0 &&
+        modEv === 'EBR_PRIMARIA' &&
+        ev.area === 'lectura' &&
+        !body.estructura_textos
+      ) {
+        ev.estructura_textos = generarEstructuraTextosDefault(3, null, modEv, ev.grado);
+        ev.num_preguntas = ev.estructura_textos.reduce(
+          (s, t) => s + Number(t.num_preguntas || 1),
+          0
+        );
+      }
     }
     if (body.seccion) ev.seccion = String(body.seccion).trim().toUpperCase();
     if (body.docente_aplicador) ev.docente_aplicador = String(body.docente_aplicador).trim();
@@ -1287,13 +1364,22 @@ async function startServer() {
       res.status(403).json({ error: 'El perfil UGEL es de solo lectura.' });
       return null;
     }
-    if (rol === 'ugel' && req.user?.modalidad) {
+    if (rol === 'ugel') {
       const inst = db.instituciones.find((i) => i.codigo_modular === codigo);
-      if (inst && (inst.modalidad || 'EBA') !== req.user.modalidad) {
-        res.status(403).json({
-          error: `Esta I.E. corresponde a otra modalidad (${MODALIDADES_CONFIG[inst.modalidad || 'EBA'].nombreCorto}).`,
-        });
-        return null;
+      if (inst) {
+        if (req.user?.modalidad && (inst.modalidad || 'EBA') !== req.user.modalidad) {
+          res.status(403).json({
+            error: `Esta I.E. corresponde a otra modalidad (${MODALIDADES_CONFIG[inst.modalidad || 'EBA'].nombreCorto}).`,
+          });
+          return null;
+        }
+        const ugelAsig = String(req.user?.ugel_asignada || 'TODAS').trim().toUpperCase();
+        if (ugelAsig && ugelAsig !== 'TODAS' && inst.ugel.toUpperCase() !== ugelAsig) {
+          res.status(403).json({
+            error: `Esta I.E. pertenece a otra jurisdicción (${inst.ugel}).`,
+          });
+          return null;
+        }
       }
     }
     return codigo;
@@ -1400,11 +1486,15 @@ async function startServer() {
   // ── MÓDULO UGEL ────────────────────────────────────────────────────────────
   function filtrarEvalsUgel(
     query: Request['query'],
-    modalidad: ModalidadEducativa
+    modalidad: ModalidadEducativa,
+    ugelFija?: string | null
   ): Evaluacion[] {
     const area = String(query.area || '').trim();
     const grado = String(query.grado || '').trim();
-    const ugel = String(query.ugel || '').trim().toUpperCase();
+    const ugel =
+      ugelFija && ugelFija !== 'TODAS'
+        ? ugelFija
+        : String(query.ugel || '').trim().toUpperCase();
     const provincia = String(query.provincia || '').trim().toUpperCase();
     const distrito = String(query.distrito || '').trim().toUpperCase();
     const tipo = String(query.tipo || '').trim().toUpperCase();
@@ -1446,21 +1536,35 @@ async function startServer() {
       req.user.rol === 'ugel'
         ? req.user.modalidad || 'EBA'
         : parseModalidad(req.query?.modalidad, 'EBA');
-    const evals = filtrarEvalsUgel(req.query, modalidad);
+    const ugelFija =
+      req.user.rol === 'ugel'
+        ? String(req.user.ugel_asignada || 'TODAS').trim().toUpperCase()
+        : 'TODAS';
+    const evals = filtrarEvalsUgel(req.query, modalidad, ugelFija);
     const items = buildConsolidadoItems(evals);
     const bloques = consolidarBloques(items, db.competencias, modalidad, db.capacidades);
 
-    const catalogoModalidad = db.instituciones.filter(
-      (i) => (i.modalidad || 'EBA') === modalidad
-    );
+    const catalogoModalidad = db.instituciones.filter((i) => {
+      if ((i.modalidad || 'EBA') !== modalidad) return false;
+      if (ugelFija !== 'TODAS' && i.ugel.toUpperCase() !== ugelFija) return false;
+      return true;
+    });
     const codigosRegistrados = new Set(
       db.evaluaciones
-        .filter((e) => (e.modalidad || 'EBA') === modalidad)
+        .filter((e) => {
+          if ((e.modalidad || 'EBA') !== modalidad) return false;
+          if (ugelFija !== 'TODAS') {
+            const inst = db.instituciones.find((i) => i.codigo_modular === e.codigo_modular);
+            if (!inst || inst.ugel.toUpperCase() !== ugelFija) return false;
+          }
+          return true;
+        })
         .map((e) => e.codigo_modular)
     );
 
     res.json({
       modalidad,
+      ugel_asignada: ugelFija,
       items,
       bloques,
       catalogo_total: catalogoModalidad.length,
@@ -1480,7 +1584,11 @@ async function startServer() {
       req.user.rol === 'ugel'
         ? req.user.modalidad || 'EBA'
         : parseModalidad(req.query?.modalidad, 'EBA');
-    const evals = filtrarEvalsUgel(req.query, modalidad);
+    const ugelFija =
+      req.user.rol === 'ugel'
+        ? String(req.user.ugel_asignada || 'TODAS').trim().toUpperCase()
+        : 'TODAS';
+    const evals = filtrarEvalsUgel(req.query, modalidad, ugelFija);
     const items = buildConsolidadoItems(evals);
     const bloques = consolidarBloques(items, db.competencias, modalidad, db.capacidades);
     res.json({ modalidad, bloques, total_fichas: items.length });

@@ -1,9 +1,14 @@
 import os
 import re
+import sys
 from dotenv import load_dotenv
 from flask import Flask, jsonify
 from flask_cors import CORS
 from sqlalchemy import text
+
+_BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
+if _BACKEND_DIR not in sys.path:
+    sys.path.insert(0, _BACKEND_DIR)
 
 load_dotenv()
 
@@ -73,7 +78,7 @@ def create_app():
             _asegurar_columna_resumen_cache()
             from models import Competencia, Institucion, Usuario
 
-            if Institucion.query.count() == 0:
+            if Institucion.query.count() < 15:
                 from seed_instituciones import importar_csv
 
                 csv_path = os.path.join(
@@ -84,7 +89,7 @@ def create_app():
                 if os.path.exists(csv_path):
                     importar_csv(csv_path)
 
-            if Competencia.query.count() == 0 or Usuario.query.count() == 0:
+            if Competencia.query.count() == 0 or Usuario.query.count() < 18:
                 from seed_competencias import seed_todo
 
                 seed_todo()
