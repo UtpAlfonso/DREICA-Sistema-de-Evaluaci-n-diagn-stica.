@@ -208,6 +208,8 @@ def exportar_consolidado():
             return 'Matemática'
         if a == 'escritura':
             return 'Escritura'
+        if modalidad == 'EBA':
+            return 'Comunicación'
         return 'Lectura'
 
     def armar_filas(subset):
@@ -275,7 +277,7 @@ def exportar_consolidado():
         for fila in armar_filas([it for it in items if it['evaluacion']['area'] == area_cod]):
             ws_a.append(fila)
 
-    tiene_competencias = modalidad in ('EBR_SECUNDARIA', 'EBR_PRIMARIA')
+    tiene_competencias = modalidad in ('EBR_SECUNDARIA', 'EBR_PRIMARIA', 'EBA')
 
     ws_preg = wb.create_sheet('RESULTADOS POR PREGUNTA')
     preg_headers = [

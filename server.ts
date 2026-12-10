@@ -192,6 +192,18 @@ function loadDb(): DatabaseState {
     }
     parsed.evaluaciones = (parsed.evaluaciones || []).map((ev) => {
       const mod = ev.modalidad || 'EBA';
+      if (mod === 'EBA') {
+        const esLectura = ev.area === 'lectura';
+        return {
+          ...ev,
+          usa_parcial: true,
+          num_preguntas: 10,
+          estructura_textos: esLectura
+            ? generarEstructuraTextosDefault(3, null, 'EBA', ev.grado)
+            : null,
+          mapa_preguntas: null,
+        };
+      }
       if (mod !== 'EBR_SECUNDARIA') {
         return { ...ev, usa_parcial: true, mapa_preguntas: null };
       }
@@ -895,16 +907,20 @@ async function startServer() {
     const ahora = new Date().toISOString();
     const estructuraTextos =
       area === 'lectura'
-        ? body.estructura_textos ||
-          generarEstructuraTextosDefault(3, null, modalidad, grado)
+        ? modalidad === 'EBA'
+          ? generarEstructuraTextosDefault(3, null, 'EBA', grado)
+          : body.estructura_textos ||
+            generarEstructuraTextosDefault(3, null, modalidad, grado)
         : null;
     const numPreguntas =
-      area === 'lectura' && estructuraTextos
-        ? estructuraTextos.reduce(
-            (s: number, t: { num_preguntas: number }) => s + Number(t.num_preguntas || 5),
-            0
-          )
-        : Number(body.num_preguntas || preguntasPorDefecto(area, grado, modalidad));
+      modalidad === 'EBA'
+        ? 10
+        : area === 'lectura' && estructuraTextos
+          ? estructuraTextos.reduce(
+              (s: number, t: { num_preguntas: number }) => s + Number(t.num_preguntas || 5),
+              0
+            )
+          : Number(body.num_preguntas || preguntasPorDefecto(area, grado, modalidad));
 
     const usaParcial = true;
     const mapaPreguntasFinal =
@@ -1005,16 +1021,17 @@ async function startServer() {
       ev.grado = body.grado;
       if (
         gradoCambio &&
-        actuales === 0 &&
-        modEv === 'EBR_PRIMARIA' &&
         ev.area === 'lectura' &&
-        !body.estructura_textos
+        (modEv === 'EBA' || (actuales === 0 && modEv === 'EBR_PRIMARIA' && !body.estructura_textos))
       ) {
         ev.estructura_textos = generarEstructuraTextosDefault(3, null, modEv, ev.grado);
-        ev.num_preguntas = ev.estructura_textos.reduce(
-          (s, t) => s + Number(t.num_preguntas || 1),
-          0
-        );
+        ev.num_preguntas =
+          modEv === 'EBA'
+            ? 10
+            : ev.estructura_textos.reduce(
+                (s, t) => s + Number(t.num_preguntas || 1),
+                0
+              );
       }
     }
     if (body.seccion) ev.seccion = String(body.seccion).trim().toUpperCase();
@@ -1037,7 +1054,13 @@ async function startServer() {
       ev.evaluados = eva;
     }
 
-    if (body.estructura_textos && ev.area === 'lectura') {
+    if (modEv === 'EBA') {
+      ev.estructura_textos =
+        ev.area === 'lectura'
+          ? generarEstructuraTextosDefault(3, null, 'EBA', ev.grado)
+          : null;
+      ev.num_preguntas = 10;
+    } else if (body.estructura_textos && ev.area === 'lectura') {
       ev.estructura_textos = body.estructura_textos;
       ev.num_preguntas = ev.estructura_textos!.reduce(
         (s, t) => s + Number(t.num_preguntas || 5),

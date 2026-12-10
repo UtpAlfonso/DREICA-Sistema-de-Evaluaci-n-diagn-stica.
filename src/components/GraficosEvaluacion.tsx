@@ -58,7 +58,8 @@ export const GraficosEvaluacion: React.FC<GraficosEvaluacionProps> = ({
   const conOmitida = permiteOmitidaArea(evaluacion);
   const labelPrevio =
     modEv === 'EBR_SECUNDARIA' ? 'Antes del proceso' : 'Previo al inicio';
-  const mostrarD7 = modEv === 'EBR_SECUNDARIA' || modEv === 'EBR_PRIMARIA';
+  const mostrarD7 =
+    modEv === 'EBR_SECUNDARIA' || modEv === 'EBR_PRIMARIA' || modEv === 'EBA';
 
   if (resumen.total_estudiantes_registrados === 0) {
     return (
@@ -658,21 +659,23 @@ export const GraficosEvaluacion: React.FC<GraficosEvaluacionProps> = ({
         </div>
       )}
 
-      {/* D7: Logro por Competencia / Capacidad (EBR Primaria oficial y EBR Secundaria manual) */}
+      {/* D7: Logro por Competencia / Capacidad (EBA, EBR Primaria oficial y EBR Secundaria manual) */}
       {mostrarD7 && resumen.por_competencia.length > 0 && (
         <div
           id="chart-d7"
-          data-chart-title={`D7 · Logro por ${evaluacion.area === 'matematica' ? 'Competencia' : 'Capacidad'} (apilado 100%)`}
+          data-chart-title={`D7 · Logro por ${evaluacion.area === 'matematica' || modEv === 'EBA' ? 'Competencia' : 'Capacidad'} (apilado 100%)`}
           className="rounded-xl border border-slate-200 bg-white p-5 space-y-4"
         >
           <div className="flex items-start justify-between gap-2">
             <div>
               <h3 className="font-display text-sm font-bold text-slate-900">
-                D7 · Desempeño por {evaluacion.area === 'matematica' ? 'Competencia' : 'Capacidad'} del Área ({MODALIDADES_CONFIG[modEv].nombreCorto})
+                D7 · Desempeño por {evaluacion.area === 'matematica' || modEv === 'EBA' ? 'Competencia' : 'Capacidad'} del Área ({MODALIDADES_CONFIG[modEv].nombreCorto})
               </h3>
               <p className="text-xs text-slate-500">
                 {modEv === 'EBR_PRIMARIA'
                   ? `Proporción consolidada según tabla de especificaciones oficial (${evaluacion.grado} · 10 ítems)`
+                  : modEv === 'EBA'
+                  ? `Proporción consolidada según matriz oficial EBA (${evaluacion.grado} · 10 ítems fijos)`
                   : 'Proporción consolidada de respuestas según asignación manual del docente'}
               </p>
             </div>

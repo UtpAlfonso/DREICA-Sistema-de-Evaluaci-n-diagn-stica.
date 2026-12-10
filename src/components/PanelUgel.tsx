@@ -680,7 +680,9 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            {modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA'
+            {modalidadActiva === 'EBR_SECUNDARIA' ||
+            modalidadActiva === 'EBR_PRIMARIA' ||
+            modalidadActiva === 'EBA'
               ? 'Preguntas y Competencias (DATOS)'
               : 'Resultados por Pregunta (DATOS)'}
           </button>
@@ -693,7 +695,13 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Gráficos UGEL ({modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA' ? 'Bloques A, B, C' : 'Bloques A y B'} + U1–U7)
+            Gráficos UGEL (
+            {modalidadActiva === 'EBR_SECUNDARIA' ||
+            modalidadActiva === 'EBR_PRIMARIA' ||
+            modalidadActiva === 'EBA'
+              ? 'Bloques A, B, C'
+              : 'Bloques A y B'}{' '}
+            + U1–U7)
           </button>
         </div>
       </div>
@@ -1181,7 +1189,9 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div
               className={`rounded-xl border border-slate-200 bg-white p-5 space-y-3 ${
-                modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA'
+                modalidadActiva === 'EBR_SECUNDARIA' ||
+                modalidadActiva === 'EBR_PRIMARIA' ||
+                modalidadActiva === 'EBA'
                   ? ''
                   : 'lg:col-span-2'
               }`}
@@ -1226,17 +1236,21 @@ export const PanelUgel: React.FC<PanelUgelProps> = ({
               </p>
             </div>
 
-            {(modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA') && (
+            {(modalidadActiva === 'EBR_SECUNDARIA' ||
+              modalidadActiva === 'EBR_PRIMARIA' ||
+              modalidadActiva === 'EBA') && (
               <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
                 <h3 className="font-display text-sm font-bold text-slate-900">
-                  DATOS DE {areaActivaPreg === 'matematica' ? 'COMPETENCIAS' : 'CAPACIDADES'} UGEL · {etiquetaAreaMayus(areaActivaPreg, modalidadActiva)} ({gradoActivoPreg})
+                  DATOS DE {areaActivaPreg === 'matematica' || modalidadActiva === 'EBA' ? 'COMPETENCIAS' : 'CAPACIDADES'} UGEL · {etiquetaAreaMayus(areaActivaPreg, modalidadActiva)} ({gradoActivoPreg})
                 </h3>
                 <div className="overflow-x-auto rounded-lg border border-slate-200">
                   <table className="w-full border-collapse text-xs font-mono tabular-nums">
                     <thead className="bg-slate-100 font-sans text-slate-700">
                       <tr>
                         <th className="px-3 py-2 text-left">
-                          {areaActivaPreg === 'matematica' ? 'Competencia' : 'Capacidad'}
+                          {areaActivaPreg === 'matematica' || modalidadActiva === 'EBA'
+                            ? 'Competencia'
+                            : 'Capacidad'}
                         </th>
                         <th className="px-2.5 py-2 text-right">Adec.</th>
                         <th className="px-2.5 py-2 text-right">Inad.</th>

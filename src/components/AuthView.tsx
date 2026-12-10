@@ -71,25 +71,25 @@ const CREDENCIALES_POR_MODALIDAD: Record<ModalidadEducativa, CredencialDemoItem[
       rolLabel: 'Directivo de I.E. (EBA)',
       correo: 'director.polo@ceba.edu.pe',
       pass: 'Director2026!',
-      detalle: 'CEBA José Toribio Polo · Consolidado 4.º grado',
+      detalle: 'CEBA José Toribio Polo · Consolidado 1.º a 4.º grado',
       destacado: false,
       icon: FileCheck2,
     },
     {
       id: 1,
-      rolLabel: 'Docente Matemática (4.º)',
+      rolLabel: 'Docente Matemática (EBA)',
       correo: 'cmendoza@ceba.edu.pe',
       pass: 'Docente2026!',
-      detalle: 'CEBA José Toribio Polo · 4.º Grado Matemática',
+      detalle: 'CEBA José Toribio Polo · 1.º a 4.º · 10 ítems fijos',
       destacado: false,
       icon: Calculator,
     },
     {
       id: 2,
-      rolLabel: 'Docente Comp. Lectora (4.º)',
+      rolLabel: 'Docente Comunicación (EBA)',
       correo: 'rhuaman@ceba.edu.pe',
       pass: 'Docente2026!',
-      detalle: 'CEBA José Toribio Polo · 4.º Grado Lectura',
+      detalle: 'CEBA José Toribio Polo · Lectura + Escritura (10 ítems)',
       destacado: false,
       icon: BookOpen,
     },
@@ -244,12 +244,6 @@ const CREDENCIALES_POR_MODALIDAD: Record<ModalidadEducativa, CredencialDemoItem[
   ],
 };
 
-const CODIGO_DEFAULT_POR_MODALIDAD: Record<ModalidadEducativa, string> = {
-  EBA: '0275941',
-  EBR_PRIMARIA: '0284512',
-  EBR_SECUNDARIA: '0276105',
-};
-
 export const AuthView: React.FC<AuthViewProps> = ({
   modalidad,
   onCambiarModalidad,
@@ -270,11 +264,10 @@ export const AuthView: React.FC<AuthViewProps> = ({
   const [nombre, setNombre] = useState('');
   const [correo, setCorreo] = useState('');
   const [password, setPassword] = useState('');
-  const [codigoModular, setCodigoModular] = useState(
-    CODIGO_DEFAULT_POR_MODALIDAD[modalidad]
-  );
+  const [codigoModular, setCodigoModular] = useState('');
   const [instEncontrada, setInstEncontrada] = useState<Institucion | null>(null);
   const [esNuevaIe, setEsNuevaIe] = useState(false);
+  const [buscandoCodigo, setBuscandoCodigo] = useState(false);
   const [nuevaIe, setNuevaIe] = useState<NuevaIeForm>(crearNuevaIeInicial);
   const [mostrarPassword, setMostrarPassword] = useState(false);
   const [area, setArea] = useState<AreaUsuario>(areasRegistro[0]);
@@ -283,7 +276,6 @@ export const AuthView: React.FC<AuthViewProps> = ({
   const [copiadoId, setCopiadoId] = useState<number | null>(null);
 
   useEffect(() => {
-    setCodigoModular(CODIGO_DEFAULT_POR_MODALIDAD[modalidad]);
     setArea(
       modalidad === 'EBR_SECUNDARIA'
         ? 'matematica'
@@ -291,33 +283,25 @@ export const AuthView: React.FC<AuthViewProps> = ({
     );
   }, [modalidad]);
 
-  useEffect(() => {
-    if (modo !== 'registro') return;
+  const verificarCodigoModularManual = async () => {
+    setError(null);
     const limpio = codigoModular.replace(/\D/g, '');
     if (limpio.length !== 7) {
-      setInstEncontrada(null);
-      setEsNuevaIe(false);
+      setError('Ingrese un código modular de 7 dígitos para verificar.');
       return;
     }
-    let cancelado = false;
-    api
-      .buscarInstitucion(limpio)
-      .then((inst) => {
-        if (!cancelado) {
-          setInstEncontrada(inst);
-          setEsNuevaIe(false);
-        }
-      })
-      .catch(() => {
-        if (!cancelado) {
-          setInstEncontrada(null);
-          setEsNuevaIe(true);
-        }
-      });
-    return () => {
-      cancelado = true;
-    };
-  }, [codigoModular, modo]);
+    setBuscandoCodigo(true);
+    try {
+      const inst = await api.buscarInstitucion(limpio);
+      setInstEncontrada(inst);
+      setEsNuevaIe(false);
+    } catch {
+      setInstEncontrada(null);
+      setEsNuevaIe(true);
+    } finally {
+      setBuscandoCodigo(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -328,17 +312,38 @@ export const AuthView: React.FC<AuthViewProps> = ({
       return;
     }
 
+    let instResuelta = instEncontrada;
+    let requiereNuevaIe = esNuevaIe;
+
     if (modo === 'registro') {
       if (nombre.trim().length < 3) {
         setError('Ingrese sus apellidos y nombres completos.');
         return;
       }
       if (rolRegistro !== 'ugel') {
-        if (!/^\d{7}$/.test(codigoModular.trim())) {
+        const codLimpio = codigoModular.trim();
+        if (!/^\d{7}$/.test(codLimpio)) {
           setError('Ingrese un código modular válido de 7 dígitos.');
           return;
         }
-        if (!instEncontrada && esNuevaIe) {
+        if (!instResuelta && !requiereNuevaIe) {
+          setCargando(true);
+          try {
+            instResuelta = await api.buscarInstitucion(codLimpio);
+            setInstEncontrada(instResuelta);
+            setEsNuevaIe(false);
+          } catch {
+            setInstEncontrada(null);
+            setEsNuevaIe(true);
+            requiereNuevaIe = true;
+            setCargando(false);
+            setError(
+              'Código modular no registrado en el catálogo. Complete los datos de la nueva I.E. debajo y presione Registrar.'
+            );
+            return;
+          }
+        }
+        if (!instResuelta && requiereNuevaIe) {
           if (
             nuevaIe.nombre.trim().length < 3 ||
             !nuevaIe.departamento ||
@@ -373,7 +378,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               area: rolRegistro === 'docente' ? area : null,
               ugel_asignada: rolRegistro === 'ugel' ? ugelAsignada : undefined,
               institucion_nueva:
-                rolRegistro !== 'ugel' && !instEncontrada && esNuevaIe
+                rolRegistro !== 'ugel' && !instResuelta && requiereNuevaIe
                   ? nuevaIe
                   : undefined,
             });
@@ -537,7 +542,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                       modalidad === 'EBR_SECUNDARIA'
                         ? '4 competencias CNEB (asignación manual). Símbolos ✔ · X -.'
                         : modalidad === 'EBA'
-                        ? '4.º grado (P1–P28). Símbolos ✔ · X -.'
+                        ? '1.º a 4.º grado · 10 ítems fijos · 4 competencias CNEB. Símbolos ✔ · X -.'
                         : '10 ítems · 4 competencias oficiales. Símbolos ✔ · X -.';
                   } else if (ar === 'lectura') {
                     detalleArea =
@@ -545,7 +550,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                         ? '3 capacidades de lectura (asignación manual). Símbolos ✔ · X -.'
                         : modalidad === 'EBR_PRIMARIA'
                         ? 'Por textos (10 ítems) · 3 capacidades oficiales. Símbolos ✔ · X -.'
-                        : 'Agrupada por Textos 01..n. Símbolos ✔ · X -.';
+                        : '1.º a 4.º · 10 ítems fijos (P1–P9 Lee, P10 Escribe). Símbolos ✔ · X -.';
                   } else if (ar === 'escritura') {
                     detalleArea =
                       modalidad === 'EBR_SECUNDARIA'
@@ -723,7 +728,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   ? 'Ingrese su correo y contraseña o seleccione un acceso rápido.'
                   : rolRegistro === 'ugel'
                   ? 'Registre su cuenta de representante UGEL seleccionando la provincia correspondiente (solo lectura regional).'
-                  : 'Si el código modular existe se autocompleta; si es una I.E. nueva puede registrarla con su Departamento, Provincia y Distrito.'}
+                  : 'Ingrese manualmente el código modular de 7 dígitos de su I.E. Presione "Verificar" para validar en catálogo o registrar una I.E. nueva.'}
               </p>
 
               {error && (
@@ -830,21 +835,35 @@ export const AuthView: React.FC<AuthViewProps> = ({
                           >
                             Código modular de la I.E. (7 dígitos)
                           </label>
-                          <input
-                            id="auth-codmod"
-                            type="text"
-                            inputMode="numeric"
-                            maxLength={7}
-                            required
-                            value={codigoModular}
-                            onChange={(e) =>
-                              setCodigoModular(
-                                e.target.value.replace(/\D/g, '').slice(0, 7)
-                              )
-                            }
-                            placeholder="Ej. 0275941 o un código nuevo"
-                            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-mono text-sm tracking-wider text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-                          />
+                          <div className="mt-1 flex gap-2">
+                            <input
+                              id="auth-codmod"
+                              type="text"
+                              inputMode="numeric"
+                              maxLength={7}
+                              required
+                              value={codigoModular}
+                              onChange={(e) => {
+                                const limpio = e.target.value
+                                  .replace(/\D/g, '')
+                                  .slice(0, 7);
+                                setCodigoModular(limpio);
+                                if (instEncontrada?.codigo_modular !== limpio) {
+                                  setInstEncontrada(null);
+                                }
+                              }}
+                              placeholder="Ingrese 7 dígitos (ej. 0275941)"
+                              className="flex-1 rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-mono text-sm tracking-wider text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                            />
+                            <button
+                              type="button"
+                              disabled={buscandoCodigo || codigoModular.length !== 7}
+                              onClick={verificarCodigoModularManual}
+                              className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-900 hover:bg-emerald-100 disabled:opacity-50 whitespace-nowrap"
+                            >
+                              {buscandoCodigo ? 'Buscando...' : 'Verificar'}
+                            </button>
+                          </div>
                           {instEncontrada && (
                             <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-emerald-800">
                               <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
@@ -853,6 +872,17 @@ export const AuthView: React.FC<AuthViewProps> = ({
                                 {instEncontrada.provincia} / {instEncontrada.distrito}
                               </span>
                             </p>
+                          )}
+                          {!instEncontrada && (
+                            <button
+                              type="button"
+                              onClick={() => setEsNuevaIe((v) => !v)}
+                              className="mt-1.5 text-[11px] font-semibold text-emerald-700 hover:underline"
+                            >
+                              {esNuevaIe
+                                ? 'Ocultar formulario de nueva I.E.'
+                                : '¿I.E. nueva no registrada? Completar datos manualmente'}
+                            </button>
                           )}
                         </div>
 

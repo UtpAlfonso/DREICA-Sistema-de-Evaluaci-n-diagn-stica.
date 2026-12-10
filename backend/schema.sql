@@ -184,7 +184,7 @@ ON DUPLICATE KEY UPDATE
   porcentaje_min = VALUES(porcentaje_min),
   porcentaje_max = VALUES(porcentaje_max);
 
--- 10 competencias/capacidades oficiales exclusivas de EBR Secundaria
+-- 12 competencias/capacidades oficiales (EBR Secundaria + EBA Comunicación)
 INSERT INTO competencias (id, modalidad, area, orden, nombre, descripcion) VALUES
   (1, 'EBR_SECUNDARIA', 'lectura', 1, 'Obtiene información del texto escrito', 'Localiza datos explícitos relevantes en distintas partes del texto.'),
   (2, 'EBR_SECUNDARIA', 'lectura', 2, 'Infiere e interpreta información del texto', 'Deduce ideas implícitas, relaciones causa-efecto, propósito del autor, significado de expresiones y tema central.'),
@@ -195,7 +195,9 @@ INSERT INTO competencias (id, modalidad, area, orden, nombre, descripcion) VALUE
   (7, 'EBR_SECUNDARIA', 'matematica', 1, 'Resuelve problemas de cantidad', 'Evalúa la comprensión del número, las operaciones aritméticas y las relaciones entre cantidades.'),
   (8, 'EBR_SECUNDARIA', 'matematica', 2, 'Resuelve problemas de regularidad, equivalencia y cambio', 'Evalúa la capacidad de identificar patrones, establecer equivalencias y analizar relaciones de cambio o proporcionalidad.'),
   (9, 'EBR_SECUNDARIA', 'matematica', 3, 'Resuelve problemas de forma, movimiento y localización', 'Evalúa la comprensión de figuras geométricas, medidas espaciales, ubicaciones y transformaciones.'),
-  (10, 'EBR_SECUNDARIA', 'matematica', 4, 'Resuelve problemas de gestión de datos e incertidumbre', 'Evalúa la capacidad de recoger, organizar, interpretar datos estadísticos y analizar probabilidad.')
+  (10, 'EBR_SECUNDARIA', 'matematica', 4, 'Resuelve problemas de gestión de datos e incertidumbre', 'Evalúa la capacidad de recoger, organizar, interpretar datos estadísticos y analizar probabilidad.'),
+  (11, 'EBA', 'lectura', 1, 'Lee diversos tipos de textos escritos en su lengua materna', 'Evalúa la comprensión lectora de diversos tipos de textos (preguntas 1 a 9 en EBA Ciclo Avanzado).'),
+  (12, 'EBA', 'lectura', 2, 'Escribe diversos tipos de textos en su lengua materna', 'Evalúa la producción escrita: carta formal (pregunta 10 en EBA Ciclo Avanzado). La competencia "Se comunica oralmente en su lengua materna" no se evalúa en este instrumento.')
 ON DUPLICATE KEY UPDATE
   modalidad = VALUES(modalidad),
   area = VALUES(area),

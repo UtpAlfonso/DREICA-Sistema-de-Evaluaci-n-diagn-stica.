@@ -97,6 +97,27 @@ COMPETENCIAS_SECUNDARIA_SEED = [
 ]
 
 
+# Competencias exclusivas de Comunicación EBA Ciclo Avanzado (IDs 11..12)
+COMPETENCIAS_EBA_COM_SEED = [
+    (
+        11,
+        'EBA',
+        'lectura',
+        1,
+        'Lee diversos tipos de textos escritos en su lengua materna',
+        'Evalúa la comprensión lectora de diversos tipos de textos (preguntas 1 a 9 en EBA Ciclo Avanzado).',
+    ),
+    (
+        12,
+        'EBA',
+        'lectura',
+        2,
+        'Escribe diversos tipos de textos en su lengua materna',
+        'Evalúa la producción escrita: carta formal (pregunta 10 en EBA Ciclo Avanzado). La competencia "Se comunica oralmente en su lengua materna" no se evalúa en este instrumento.',
+    ),
+]
+
+
 def seed_todo():
     # 1. Sistema config
     if not db.session.get(SistemaConfig, 'habilitar_escritura'):
@@ -125,13 +146,18 @@ def seed_todo():
                 reg_nivel.porcentaje_min = pmin
                 reg_nivel.porcentaje_max = pmax
 
-    # 3. Competencias y capacidades exclusivas de EBR Secundaria
-    for cid, area, orden, nombre, descripcion in COMPETENCIAS_SECUNDARIA_SEED:
+    # 3. Competencias y capacidades oficiales (EBR Secundaria + EBA Comunicación)
+    todas_comps = [
+        (cid, 'EBR_SECUNDARIA', area, orden, nombre, descripcion)
+        for cid, area, orden, nombre, descripcion in COMPETENCIAS_SECUNDARIA_SEED
+    ] + COMPETENCIAS_EBA_COM_SEED
+
+    for cid, mod_c, area, orden, nombre, descripcion in todas_comps:
         comp = db.session.get(Competencia, cid)
         if not comp:
             comp = Competencia(
                 id=cid,
-                modalidad='EBR_SECUNDARIA',
+                modalidad=mod_c,
                 area=area,
                 orden=orden,
                 nombre=nombre,
@@ -139,7 +165,7 @@ def seed_todo():
             )
             db.session.add(comp)
         else:
-            comp.modalidad = 'EBR_SECUNDARIA'
+            comp.modalidad = mod_c
             comp.area = area
             comp.orden = orden
             comp.nombre = nombre

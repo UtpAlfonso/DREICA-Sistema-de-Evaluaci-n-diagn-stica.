@@ -105,11 +105,31 @@ export const COMPETENCIAS_COMUNICACION_SECUNDARIA: CompetenciaCnebInfo[] = [
   ...CAPACIDADES_ESCRITURA_SECUNDARIA,
 ];
 
+export const COMPETENCIAS_COMUNICACION_EBA: CompetenciaCnebInfo[] = [
+  {
+    id: 11,
+    area: 'lectura',
+    orden: 1,
+    nombre: 'Lee diversos tipos de textos escritos en su lengua materna',
+    descripcion:
+      'Evalúa la comprensión lectora de diversos tipos de textos (preguntas 1 a 9 en EBA Ciclo Avanzado).',
+  },
+  {
+    id: 12,
+    area: 'lectura',
+    orden: 2,
+    nombre: 'Escribe diversos tipos de textos en su lengua materna',
+    descripcion:
+      'Evalúa la producción escrita: carta formal (pregunta 10 en EBA Ciclo Avanzado). La competencia "Se comunica oralmente en su lengua materna" no se evalúa en este instrumento.',
+  },
+];
+
 export interface ItemPrimariaOficial {
   nro: number; // 1..10
-  competencia_id: number; // 7..10 (Matemática) o 1..3 (Lectura)
+  competencia_id: number; // 7..10 (Matemática), 1..3 (Lectura EBR), 11..12 (Comunicación EBA)
   texto_num?: number;
   texto_titulo?: string;
+  situacion_titulo?: string;
 }
 
 export interface TextoPrimariaOficial {
@@ -392,4 +412,169 @@ export function obtenerTextosPrimaria(grado: string): TextoPrimariaOficial[] {
   }
   return EBR_PRIMARIA_TEXTOS_LECTURA.CUARTO.map((t) => ({ ...t }));
 }
+
+export type GradoEba = 'PRIMERO' | 'SEGUNDO' | 'TERCERO' | 'CUARTO';
+
+export const EBA_TEXTOS_COMUNICACION: Record<GradoEba, TextoPrimariaOficial[]> = {
+  PRIMERO: [
+    { texto_num: 1, titulo: 'El esfuerzo que abre caminos', num_preguntas: 3 },
+    { texto_num: 2, titulo: 'Las Líneas de Nasca, un legado en el desierto', num_preguntas: 2 },
+    { texto_num: 3, titulo: 'Mi Perú', num_preguntas: 4 },
+    { texto_num: 4, titulo: 'Producción escrita: carta formal al alcalde', num_preguntas: 1 },
+  ],
+  SEGUNDO: [
+    { texto_num: 1, titulo: 'Inclusión financiera', num_preguntas: 4 },
+    { texto_num: 2, titulo: 'Comprensión lectora (Ítems 5–9)', num_preguntas: 5 },
+    { texto_num: 3, titulo: 'Producción escrita: carta formal', num_preguntas: 1 },
+  ],
+  TERCERO: [
+    { texto_num: 1, titulo: 'Feria local e identidad', num_preguntas: 3 },
+    { texto_num: 2, titulo: 'Cambio climático y agua en Ica', num_preguntas: 4 },
+    { texto_num: 3, titulo: 'El Perú y su diversidad', num_preguntas: 2 },
+    { texto_num: 4, titulo: 'Producción escrita: carta formal al alcalde', num_preguntas: 1 },
+  ],
+  CUARTO: [
+    { texto_num: 1, titulo: 'Fenómeno El Niño y prevención', num_preguntas: 3 },
+    { texto_num: 2, titulo: 'Comprensión lectora (Ítems 4–9)', num_preguntas: 6 },
+    { texto_num: 3, titulo: 'Producción escrita: carta formal al alcalde', num_preguntas: 1 },
+  ],
+};
+
+// IDs de competencias CNEB EBA Ciclo Avanzado (10 ítems fijos):
+// Matemática: 7=Cantidad, 8=Regularidad/equivalencia/cambio, 9=Forma/movimiento/localización, 10=Gestión de datos/incertidumbre
+// Comunicación (área 'lectura'): 11=Lee diversos tipos de textos escritos en su lengua materna (P1-P9),
+//                                12=Escribe diversos tipos de textos en su lengua materna (P10)
+export const EBA_ESPECIFICACIONES: Record<
+  GradoEba,
+  {
+    matematica: ItemPrimariaOficial[];
+    lectura: ItemPrimariaOficial[];
+  }
+> = {
+  PRIMERO: {
+    matematica: [
+      { nro: 1, competencia_id: 7, situacion_titulo: 'Venta de arroz' },
+      { nro: 2, competencia_id: 7, situacion_titulo: 'Compra con descuento' },
+      { nro: 3, competencia_id: 7, situacion_titulo: 'Envasado de quinua' },
+      { nro: 4, competencia_id: 8, situacion_titulo: 'Plan de ahorro' },
+      { nro: 5, competencia_id: 8, situacion_titulo: 'Servicio técnico' },
+      { nro: 6, competencia_id: 7, situacion_titulo: 'Compra de uvas' },
+      { nro: 7, competencia_id: 9, situacion_titulo: 'Mejora del patio' },
+      { nro: 8, competencia_id: 9, situacion_titulo: 'Diseñando letras' },
+      { nro: 9, competencia_id: 10, situacion_titulo: 'Ventas de un comedor' },
+      { nro: 10, competencia_id: 10, situacion_titulo: 'Sorteo en el CEBA' },
+    ],
+    lectura: [
+      { nro: 1, competencia_id: 11, texto_num: 1, texto_titulo: 'El esfuerzo que abre caminos' },
+      { nro: 2, competencia_id: 11, texto_num: 1, texto_titulo: 'El esfuerzo que abre caminos' },
+      { nro: 3, competencia_id: 11, texto_num: 1, texto_titulo: 'El esfuerzo que abre caminos' },
+      { nro: 4, competencia_id: 11, texto_num: 2, texto_titulo: 'Las Líneas de Nasca, un legado en el desierto' },
+      { nro: 5, competencia_id: 11, texto_num: 2, texto_titulo: 'Las Líneas de Nasca, un legado en el desierto' },
+      { nro: 6, competencia_id: 11, texto_num: 3, texto_titulo: 'Mi Perú' },
+      { nro: 7, competencia_id: 11, texto_num: 3, texto_titulo: 'Mi Perú' },
+      { nro: 8, competencia_id: 11, texto_num: 3, texto_titulo: 'Mi Perú' },
+      { nro: 9, competencia_id: 11, texto_num: 3, texto_titulo: 'Mi Perú' },
+      { nro: 10, competencia_id: 12, texto_num: 4, texto_titulo: 'Producción escrita: carta formal al alcalde' },
+    ],
+  },
+  SEGUNDO: {
+    matematica: [
+      { nro: 1, competencia_id: 7, situacion_titulo: 'Venta de entradas' },
+      { nro: 2, competencia_id: 7, situacion_titulo: 'Vamos de compras' },
+      { nro: 3, competencia_id: 7, situacion_titulo: 'Ofertas por temporada' },
+      { nro: 4, competencia_id: 7, situacion_titulo: 'Vaciamos el tanque' },
+      { nro: 5, competencia_id: 8, situacion_titulo: 'Ahorro para una herramienta' },
+      { nro: 6, competencia_id: 8, situacion_titulo: 'Servicio de transporte' },
+      { nro: 7, competencia_id: 9, situacion_titulo: 'Calculando áreas' },
+      { nro: 8, competencia_id: 9, situacion_titulo: 'Construyendo un emprendimiento' },
+      { nro: 9, competencia_id: 10, situacion_titulo: 'Negocio familiar' },
+      { nro: 10, competencia_id: 10, situacion_titulo: 'Encuesta deportiva' },
+    ],
+    lectura: [
+      { nro: 1, competencia_id: 11, texto_num: 1, texto_titulo: 'Inclusión financiera', situacion_titulo: 'Inclusión financiera: propósito' },
+      { nro: 2, competencia_id: 11, texto_num: 1, texto_titulo: 'Inclusión financiera', situacion_titulo: 'Oportunidades para emprendedores' },
+      { nro: 3, competencia_id: 11, texto_num: 1, texto_titulo: 'Inclusión financiera', situacion_titulo: 'Uso financiero sin responsabilidad' },
+      { nro: 4, competencia_id: 11, texto_num: 1, texto_titulo: 'Inclusión financiera', situacion_titulo: 'Valoración de la inclusión financiera' },
+      { nro: 5, competencia_id: 11, texto_num: 2, texto_titulo: 'Comprensión lectora (Ítems 5–9)' },
+      { nro: 6, competencia_id: 11, texto_num: 2, texto_titulo: 'Comprensión lectora (Ítems 5–9)' },
+      { nro: 7, competencia_id: 11, texto_num: 2, texto_titulo: 'Comprensión lectora (Ítems 5–9)' },
+      { nro: 8, competencia_id: 11, texto_num: 2, texto_titulo: 'Comprensión lectora (Ítems 5–9)' },
+      { nro: 9, competencia_id: 11, texto_num: 2, texto_titulo: 'Comprensión lectora (Ítems 5–9)' },
+      { nro: 10, competencia_id: 12, texto_num: 3, texto_titulo: 'Producción escrita: carta formal' },
+    ],
+  },
+  TERCERO: {
+    matematica: [
+      { nro: 1, competencia_id: 7, situacion_titulo: 'Compra de una máquina de coser' },
+      { nro: 2, competencia_id: 7, situacion_titulo: 'Uso responsable del agua' },
+      { nro: 3, competencia_id: 7, situacion_titulo: 'Ahorro para un negocio' },
+      { nro: 4, competencia_id: 8, situacion_titulo: 'Venta de entradas para una feria' },
+      { nro: 5, competencia_id: 8, situacion_titulo: 'Hermosas joyas' },
+      { nro: 6, competencia_id: 8, situacion_titulo: 'Alquiler de un puesto de venta' },
+      { nro: 7, competencia_id: 9, situacion_titulo: 'Pintado del local comunal' },
+      { nro: 8, competencia_id: 9, situacion_titulo: 'Almacenamiento de agua' },
+      { nro: 9, competencia_id: 10, situacion_titulo: 'Análisis de las ventas' },
+      { nro: 10, competencia_id: 10, situacion_titulo: 'Sorteo de materiales' },
+    ],
+    lectura: [
+      { nro: 1, competencia_id: 11, texto_num: 1, texto_titulo: 'Feria local e identidad', situacion_titulo: 'Ubicación y fecha de la feria' },
+      { nro: 2, competencia_id: 11, texto_num: 1, texto_titulo: 'Feria local e identidad', situacion_titulo: 'Participación familiar en la feria' },
+      { nro: 3, competencia_id: 11, texto_num: 1, texto_titulo: 'Feria local e identidad', situacion_titulo: 'Talento local e identidad' },
+      { nro: 4, competencia_id: 11, texto_num: 2, texto_titulo: 'Cambio climático y agua en Ica', situacion_titulo: 'Actividades que aceleran el calentamiento global' },
+      { nro: 5, competencia_id: 11, texto_num: 2, texto_titulo: 'Cambio climático y agua en Ica', situacion_titulo: 'Gestión responsable del agua en Ica' },
+      { nro: 6, competencia_id: 11, texto_num: 2, texto_titulo: 'Cambio climático y agua en Ica', situacion_titulo: 'Cambio climático como desafío económico, social y humano' },
+      { nro: 7, competencia_id: 11, texto_num: 2, texto_titulo: 'Cambio climático y agua en Ica', situacion_titulo: 'Responsabilidad frente al cambio climático' },
+      { nro: 8, competencia_id: 11, texto_num: 3, texto_titulo: 'El Perú y su diversidad', situacion_titulo: 'El Perú como un sueño por construir' },
+      { nro: 9, competencia_id: 11, texto_num: 3, texto_titulo: 'El Perú y su diversidad', situacion_titulo: 'Diversidad geográfica y perseverancia' },
+      { nro: 10, competencia_id: 12, texto_num: 4, texto_titulo: 'Producción escrita: carta formal al alcalde' },
+    ],
+  },
+  CUARTO: {
+    matematica: [
+      { nro: 1, competencia_id: 7, situacion_titulo: 'Una compra para emprender' },
+      { nro: 2, competencia_id: 7, situacion_titulo: 'Organización de pedidos' },
+      { nro: 3, competencia_id: 7, situacion_titulo: 'Comparación de préstamos' },
+      { nro: 4, competencia_id: 8, situacion_titulo: 'Compras en el mercado' },
+      { nro: 5, competencia_id: 8, situacion_titulo: 'Alquiler del tractor' },
+      { nro: 6, competencia_id: 9, situacion_titulo: 'Movimiento de la pelota' },
+      { nro: 7, competencia_id: 9, situacion_titulo: 'Almacenamiento de agua' },
+      { nro: 8, competencia_id: 9, situacion_titulo: 'Radios planetarios' },
+      { nro: 9, competencia_id: 10, situacion_titulo: 'Ingresos de comerciantes' },
+      { nro: 10, competencia_id: 10, situacion_titulo: 'Sorteo de premios' },
+    ],
+    lectura: [
+      { nro: 1, competencia_id: 11, texto_num: 1, texto_titulo: 'Fenómeno El Niño y prevención', situacion_titulo: 'Definición del Fenómeno El Niño' },
+      { nro: 2, competencia_id: 11, texto_num: 1, texto_titulo: 'Fenómeno El Niño y prevención', situacion_titulo: 'Riesgos para la salud' },
+      { nro: 3, competencia_id: 11, texto_num: 1, texto_titulo: 'Fenómeno El Niño y prevención', situacion_titulo: 'Importancia de las fuentes oficiales' },
+      { nro: 4, competencia_id: 11, texto_num: 2, texto_titulo: 'Comprensión lectora (Ítems 4–9)' },
+      { nro: 5, competencia_id: 11, texto_num: 2, texto_titulo: 'Comprensión lectora (Ítems 4–9)' },
+      { nro: 6, competencia_id: 11, texto_num: 2, texto_titulo: 'Comprensión lectora (Ítems 4–9)' },
+      { nro: 7, competencia_id: 11, texto_num: 2, texto_titulo: 'Comprensión lectora (Ítems 4–9)' },
+      { nro: 8, competencia_id: 11, texto_num: 2, texto_titulo: 'Comprensión lectora (Ítems 4–9)' },
+      { nro: 9, competencia_id: 11, texto_num: 2, texto_titulo: 'Comprensión lectora (Ítems 4–9)' },
+      { nro: 10, competencia_id: 12, texto_num: 3, texto_titulo: 'Producción escrita: carta formal al alcalde' },
+    ],
+  },
+};
+
+export function obtenerEspecificacionEba(
+  grado: string,
+  area: 'matematica' | 'lectura' | 'escritura'
+): ItemPrimariaOficial[] {
+  if (area !== 'matematica' && area !== 'lectura') return [];
+  const g = (grado || '').toUpperCase();
+  if (g === 'PRIMERO' || g === 'SEGUNDO' || g === 'TERCERO' || g === 'CUARTO') {
+    return EBA_ESPECIFICACIONES[g][area];
+  }
+  return EBA_ESPECIFICACIONES.PRIMERO[area];
+}
+
+export function obtenerTextosEba(grado: string): TextoPrimariaOficial[] {
+  const g = (grado || '').toUpperCase();
+  if (g === 'PRIMERO' || g === 'SEGUNDO' || g === 'TERCERO' || g === 'CUARTO') {
+    return EBA_TEXTOS_COMUNICACION[g].map((t) => ({ ...t }));
+  }
+  return EBA_TEXTOS_COMUNICACION.PRIMERO.map((t) => ({ ...t }));
+}
+
 

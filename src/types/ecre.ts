@@ -44,17 +44,17 @@ export interface ModalidadConfig {
 export const MODALIDADES_CONFIG: Record<ModalidadEducativa, ModalidadConfig> = {
   EBA: {
     id: 'EBA',
-    nombre: 'EBA Avanzado (4.º Grado)',
-    nombreCorto: 'EBA · 4.º Grado',
+    nombre: 'EBA Avanzado (1.º a 4.º Grado)',
+    nombreCorto: 'EBA Avanzado',
     subtitulo: 'Educación Básica Alternativa',
     descripcion:
-      'Modalidad exclusiva de 4.º grado en Comprensión Lectora y Matemática (Adecuadas, Parciales, Inadecuadas y Omitidas).',
-    grados: ['CUARTO'],
-    gradoDefecto: 'CUARTO',
+      'Ciclo Avanzado (1.º a 4.º grado): instrumento oficial de 10 ítems fijos en Comunicación (Lectura y Escritura) y Matemática con competencias CNEB preestablecidas.',
+    grados: ['PRIMERO', 'SEGUNDO', 'TERCERO', 'CUARTO'],
+    gradoDefecto: 'PRIMERO',
     areas: ['lectura', 'matematica'],
     tieneEscritura: false,
     usaCapacidadesMatematica: false,
-    etiquetaComunicacion: false,
+    etiquetaComunicacion: true,
     nivelInstitucionLabel: 'Básica Alternativa - Avanzado',
   },
   EBR_PRIMARIA: {
@@ -101,7 +101,7 @@ export const AREAS_POR_MODALIDAD: Record<ModalidadEducativa, AreaEvaluacion[]> =
   EBR_SECUNDARIA: MODALIDADES_CONFIG.EBR_SECUNDARIA.areas,
 };
 
-export const GRADOS_EBA: GradoEscolar[] = ['CUARTO'];
+export const GRADOS_EBA: GradoEscolar[] = ['PRIMERO', 'SEGUNDO', 'TERCERO', 'CUARTO'];
 
 export const TODOS_LOS_GRADOS: GradoEscolar[] = [
   'PRIMERO',
@@ -509,6 +509,37 @@ export const PARAMETROS_NIVEL_SECUNDARIA: ParametroNivelSecundaria[] = [
   {
     nivel: 'PROCESO',
     etiqueta: 'Proceso',
+    itemsEtiqueta: '6 – 8 respuestas correctas',
+    respuestas_min: 6,
+    respuestas_max: 8,
+  },
+  {
+    nivel: 'SATISFACTORIO',
+    etiqueta: 'Satisfactorio',
+    itemsEtiqueta: '9 – 10 respuestas correctas',
+    respuestas_min: 9,
+    respuestas_max: 10,
+  },
+];
+
+export const PARAMETROS_NIVEL_EBA: ParametroNivelSecundaria[] = [
+  {
+    nivel: 'PREVIO AL INICIO',
+    etiqueta: 'Previo al inicio',
+    itemsEtiqueta: '0 – 2 respuestas correctas (1 – 2)',
+    respuestas_min: 0,
+    respuestas_max: 2,
+  },
+  {
+    nivel: 'INICIO',
+    etiqueta: 'En inicio (Inicio)',
+    itemsEtiqueta: '3 – 5 respuestas correctas',
+    respuestas_min: 3,
+    respuestas_max: 5,
+  },
+  {
+    nivel: 'PROCESO',
+    etiqueta: 'En proceso (Proceso)',
     itemsEtiqueta: '6 – 8 respuestas correctas',
     respuestas_min: 6,
     respuestas_max: 8,

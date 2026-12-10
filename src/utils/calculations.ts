@@ -1,6 +1,10 @@
 import {
   CAPACIDADES_MATEMATICA_SECUNDARIA,
+  COMPETENCIAS_COMUNICACION_EBA,
+  COMPETENCIAS_MATEMATICA_SECUNDARIA,
+  obtenerEspecificacionEba,
   obtenerEspecificacionPrimaria,
+  obtenerTextosEba,
   obtenerTextosPrimaria,
 } from '../data/cnebCurriculo';
 import {
@@ -37,12 +41,14 @@ export function preguntasPorDefecto(
   grado: GradoEscolar,
   modalidad: ModalidadEducativa = 'EBA'
 ): number {
+  if (modalidad === 'EBA' && (area === 'matematica' || area === 'lectura')) {
+    return 10;
+  }
   if (modalidad === 'EBR_PRIMARIA') {
     if (area === 'matematica' || area === 'lectura') return 10;
   }
   if (area === 'escritura') return 6;
   if (area === 'lectura') return 16;
-  if (modalidad === 'EBA') return 28;
   if (modalidad === 'EBR_SECUNDARIA' && (grado === 'CUARTO' || grado === 'QUINTO')) {
     return 28;
   }
@@ -54,6 +60,42 @@ export function filtrarCompetenciasPorModalidad(
   area: AreaEvaluacion,
   modalidad: ModalidadEducativa = 'EBA'
 ): Competencia[] {
+  if (modalidad === 'EBA') {
+    if (area === 'matematica') {
+      const mat = competencias.filter(
+        (c) => c.area === 'matematica' && c.id >= 7 && c.id <= 10
+      );
+      const fuente =
+        mat.length > 0
+          ? mat
+          : COMPETENCIAS_MATEMATICA_SECUNDARIA.map((c) => ({
+              id: c.id,
+              area: c.area,
+              orden: c.orden,
+              nombre: c.nombre,
+              descripcion: c.descripcion,
+              modalidad: 'EBA' as const,
+            }));
+      return [...fuente].sort((a, b) => a.orden - b.orden);
+    }
+    if (area === 'lectura') {
+      const com = competencias.filter((c) => c.id === 11 || c.id === 12);
+      const fuente =
+        com.length > 0
+          ? com
+          : COMPETENCIAS_COMUNICACION_EBA.map((c) => ({
+              id: c.id,
+              area: c.area,
+              orden: c.orden,
+              nombre: c.nombre,
+              descripcion: c.descripcion,
+              modalidad: 'EBA' as const,
+            }));
+      return [...fuente].sort((a, b) => a.orden - b.orden);
+    }
+    return [];
+  }
+
   // Competencias/capacidades aplican para EBR Secundaria (manual) y EBR Primaria (tablas oficiales)
   if (modalidad !== 'EBR_SECUNDARIA' && modalidad !== 'EBR_PRIMARIA') {
     return [];
@@ -96,6 +138,10 @@ export function generarDefinicionPreguntas(
     modalidad === 'EBR_PRIMARIA'
       ? obtenerEspecificacionPrimaria(evaluacion.grado, evaluacion.area)
       : [];
+  const specEba =
+    modalidad === 'EBA'
+      ? obtenerEspecificacionEba(evaluacion.grado, evaluacion.area)
+      : [];
 
   const resolverMeta = (
     codigo: string,
@@ -103,7 +149,18 @@ export function generarDefinicionPreguntas(
   ): {
     compId?: number;
     compNombre?: string;
+    situacionTitulo?: string;
   } => {
+    if (modalidad === 'EBA') {
+      const itemOficial = specEba[indiceGlobal1Based - 1];
+      if (!itemOficial) return {};
+      const comp = compArea.find((c) => c.id === itemOficial.competencia_id);
+      return {
+        compId: comp?.id ?? itemOficial.competencia_id,
+        compNombre: comp?.nombre,
+        situacionTitulo: itemOficial.situacion_titulo,
+      };
+    }
     if (modalidad === 'EBR_PRIMARIA') {
       const itemOficial = specPrimaria[indiceGlobal1Based - 1];
       if (!itemOficial) return {};
@@ -111,6 +168,7 @@ export function generarDefinicionPreguntas(
       return {
         compId: comp?.id ?? itemOficial.competencia_id,
         compNombre: comp?.nombre,
+        situacionTitulo: itemOficial.situacion_titulo,
       };
     }
     if (modalidad !== 'EBR_SECUNDARIA') {
@@ -145,7 +203,9 @@ export function generarDefinicionPreguntas(
 
   if (evaluacion.area === 'lectura') {
     const textos =
-      evaluacion.estructura_textos && evaluacion.estructura_textos.length > 0
+      modalidad === 'EBA'
+        ? obtenerTextosEba(evaluacion.grado)
+        : evaluacion.estructura_textos && evaluacion.estructura_textos.length > 0
         ? evaluacion.estructura_textos
         : modalidad === 'EBR_PRIMARIA'
         ? obtenerTextosPrimaria(evaluacion.grado)
@@ -158,12 +218,15 @@ export function generarDefinicionPreguntas(
           globalIdx += 1;
           const codigo = `T${texto.texto_num}-P${p}`;
           const meta = resolverMeta(codigo, globalIdx);
+          const tituloBase =
+            texto.titulo || `TEXTO ${String(texto.texto_num).padStart(2, '0')}`;
           lista.push({
             codigo,
             etiqueta: codigo,
             texto_num: texto.texto_num,
-            texto_titulo:
-              texto.titulo || `TEXTO ${String(texto.texto_num).padStart(2, '0')}`,
+            texto_titulo: meta.situacionTitulo
+              ? `${tituloBase} — ${meta.situacionTitulo}`
+              : tituloBase,
             competencia_id: meta.compId,
             competencia_nombre: meta.compNombre,
           });
@@ -173,11 +236,14 @@ export function generarDefinicionPreguntas(
     }
   }
 
-  const total = Math.max(
-    1,
-    evaluacion.num_preguntas ||
-      preguntasPorDefecto(evaluacion.area, evaluacion.grado, modalidad)
-  );
+  const total =
+    modalidad === 'EBA'
+      ? 10
+      : Math.max(
+          1,
+          evaluacion.num_preguntas ||
+            preguntasPorDefecto(evaluacion.area, evaluacion.grado, modalidad)
+        );
   const lista: PreguntaDefinicion[] = [];
   for (let i = 1; i <= total; i += 1) {
     const codigo = `P${i}`;
@@ -185,6 +251,7 @@ export function generarDefinicionPreguntas(
     lista.push({
       codigo,
       etiqueta: codigo,
+      texto_titulo: meta.situacionTitulo,
       competencia_id: meta.compId,
       competencia_nombre: meta.compNombre,
     });
@@ -229,8 +296,11 @@ export function generarEstructuraTextosDefault(
   numTextos: number,
   existentes?: EstructuraTexto[] | null,
   modalidad: ModalidadEducativa = 'EBA',
-  grado: GradoEscolar = 'CUARTO'
+  grado: GradoEscolar = 'PRIMERO'
 ): EstructuraTexto[] {
+  if (modalidad === 'EBA') {
+    return obtenerTextosEba(grado);
+  }
   if (modalidad === 'EBR_PRIMARIA') {
     const oficiales = obtenerTextosPrimaria(grado);
     if (!existentes || existentes.length === 0) {
@@ -278,7 +348,7 @@ export function calcularNivelLogro(
       ? adecuadas
       : Math.floor((adecuadas * 10) / totalPreguntas);
 
-  if (modalidad === 'EBR_SECUNDARIA') {
+  if (modalidad === 'EBA' || modalidad === 'EBR_SECUNDARIA') {
     if (equiv10 >= 9) return 'SATISFACTORIO';
     if (equiv10 >= 6) return 'PROCESO';
     if (equiv10 >= 3) return 'INICIO';

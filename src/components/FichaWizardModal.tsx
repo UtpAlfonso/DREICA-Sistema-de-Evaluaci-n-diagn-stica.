@@ -589,7 +589,7 @@ export const FichaWizardModal: React.FC<FichaWizardModalProps> = ({
                       </select>
                       <p className="mt-1 text-xs text-slate-500">
                         {modalidad === 'EBA'
-                          ? 'EBA Avanzado evalúa exclusivamente 4.º Grado.'
+                          ? 'EBA Ciclo Avanzado evalúa 1.º, 2.º, 3.º y 4.º Grado (10 ítems fijos).'
                           : `Grados habilitados: ${gradosDisponibles.join(', ')}.`}
                       </p>
                     </div>
@@ -726,8 +726,8 @@ export const FichaWizardModal: React.FC<FichaWizardModalProps> = ({
                             ? `${preguntasPorDefecto('matematica', grado, modalidad)} ítems · ${
                                 modalidad === 'EBR_SECUNDARIA'
                                   ? '4 competencias (manual) · ✔ · X -'
-                                  : modalidad === 'EBR_PRIMARIA'
-                                  ? '4 competencias oficiales · ✔ · X -'
+                                  : modalidad === 'EBR_PRIMARIA' || modalidad === 'EBA'
+                                  ? 'fijos · 4 competencias oficiales · ✔ · X -'
                                   : '✔ · X -'
                               }`
                             : ar === 'lectura'
@@ -735,7 +735,7 @@ export const FichaWizardModal: React.FC<FichaWizardModalProps> = ({
                               ? 'Por textos · 3 capacidades (manual) · ✔ · X -'
                               : modalidad === 'EBR_PRIMARIA'
                               ? 'Por textos (10 ítems) · 3 capacidades oficiales · ✔ · X -'
-                              : 'Por textos · ✔ · X -'
+                              : '10 ítems fijos (P1–P9 Lee, P10 Escribe) · por textos · ✔ · X -'
                             : modalidad === 'EBR_SECUNDARIA'
                             ? 'Criterios adaptables · 3 capacidades · ✔ · X -'
                             : 'Criterios adaptables · ✔ · X -';

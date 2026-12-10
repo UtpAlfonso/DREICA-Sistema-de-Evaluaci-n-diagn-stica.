@@ -89,7 +89,7 @@ def create_app():
                 if os.path.exists(csv_path):
                     importar_csv(csv_path)
 
-            if Competencia.query.count() == 0 or Usuario.query.count() < 18:
+            if Competencia.query.count() < 12 or Usuario.query.count() < 18:
                 from seed_competencias import seed_todo
 
                 seed_todo()

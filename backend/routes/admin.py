@@ -71,15 +71,19 @@ def actualizar_sistema_config():
 @admin_bp.get('/competencias')
 @jwt_required()
 def listar_competencias():
-    lista = cache_get(
-        'competencias:dict',
-        lambda: [
-            c.to_dict()
-            for c in Competencia.query.filter_by(modalidad='EBR_SECUNDARIA')
-            .order_by(Competencia.id.asc())
-            .all()
-        ],
-    )
+    from utils_resumen import obtener_competencias_cacheadas
+
+    lista = [
+        {
+            'id': c.id,
+            'modalidad': c.modalidad,
+            'area': c.area,
+            'orden': c.orden,
+            'nombre': c.nombre,
+            'descripcion': c.descripcion or '',
+        }
+        for c in obtener_competencias_cacheadas()
+    ]
     return jsonify(lista), 200
 
 

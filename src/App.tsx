@@ -1,6 +1,17 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
+  ArrowLeft,
+  BarChart3,
+  FileSpreadsheet,
+  FileText,
+  LogOut,
+  Pencil,
+  Plus,
+  Trash2,
+  Volume2,
+} from 'lucide-react';
+import {
   AreaEvaluacion,
   Competencia,
   ConfigNivel,
@@ -32,54 +43,6 @@ import { VoiceTour } from './components/VoiceTour';
 import { NuevaIeForm } from './components/UbigeoNuevaIeFields';
 import dreIcaLogo from './assets/images/dre_ica_emblem_1795815117873.jpg';
 
-type IconProps = React.SVGProps<SVGSVGElement>;
-
-const ArrowLeft = (props: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-    <path d="m12 19-7-7 7-7" /><path d="M19 12H5" />
-  </svg>
-);
-const BarChart3 = (props: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-    <path d="M3 3v18h18" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" />
-  </svg>
-);
-const FileSpreadsheet = (props: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13h8M8 17h8M12 13v4" />
-  </svg>
-);
-const FileText = (props: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13h8M8 17h8" />
-  </svg>
-);
-const LogOut = (props: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="M16 17l5-5-5-5M21 12H9" />
-  </svg>
-);
-const Pencil = (props: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-    <path d="M12 20h9" /><path d="m16.5 3.5 4 4L8 20l-5 1 1-5z" />
-  </svg>
-);
-const Plus = (props: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" {...props}>
-    <path d="M12 5v14M5 12h14" />
-  </svg>
-);
-const Trash2 = (props: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-    <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6" />
-  </svg>
-);
-const Volume2 = (props: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-    <path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
-  </svg>
-);
-
 type SeccionApp = 'fichas' | 'directivo' | 'ugel' | 'admin';
 type TabFicha = 'matriz' | 'graficos' | 'pdf';
 
@@ -88,8 +51,8 @@ const DEMO_ROLES_POR_MODALIDAD: Record<
   { id: number; label: string }[]
 > = {
   EBA: [
-    { id: 1, label: 'EBA · Docente Mat. (4.º)' },
-    { id: 2, label: 'EBA · Docente Lec. (4.º)' },
+    { id: 1, label: 'EBA · Docente Mat. (1.º–4.º)' },
+    { id: 2, label: 'EBA · Docente Com. (1.º–4.º)' },
     { id: 3, label: 'EBA · Directivo CEBA' },
     { id: 4, label: 'UGEL · EBA (Todas)' },
     { id: 19, label: 'UGEL Palpa · EBA' },

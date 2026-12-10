@@ -1,5 +1,6 @@
 import {
   CAPACIDADES_MATEMATICA_SECUNDARIA,
+  COMPETENCIAS_COMUNICACION_EBA,
   COMPETENCIAS_COMUNICACION_SECUNDARIA,
   COMPETENCIAS_MATEMATICA_SECUNDARIA,
 } from '../data/cnebCurriculo';
@@ -481,11 +482,20 @@ export const MOCK_COMPETENCIAS: Competencia[] = [
     nombre: c.nombre,
     descripcion: c.descripcion,
   })),
-  // EBR Secundaria - Matemática (4 competencias oficiales)
+  // EBR Secundaria - Matemática (4 competencias oficiales, compartidas con Primaria y EBA)
   ...COMPETENCIAS_MATEMATICA_SECUNDARIA.map((c) => ({
     id: c.id,
     area: c.area,
     modalidad: 'EBR_SECUNDARIA' as const,
+    orden: c.orden,
+    nombre: c.nombre,
+    descripcion: c.descripcion,
+  })),
+  // EBA Avanzado - Comunicación (Lee y Escribe diversos tipos de textos)
+  ...COMPETENCIAS_COMUNICACION_EBA.map((c) => ({
+    id: c.id,
+    area: c.area,
+    modalidad: 'EBA' as const,
     orden: c.orden,
     nombre: c.nombre,
     descripcion: c.descripcion,

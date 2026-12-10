@@ -38,7 +38,7 @@ const MODALIDAD_ICONOS: Record<ModalidadEducativa, typeof GraduationCap> = {
 };
 
 const MODALIDAD_ETIQUETA_GRADOS: Record<ModalidadEducativa, string> = {
-  EBA: 'Únicamente 4.º Grado',
+  EBA: '1.º, 2.º, 3.º y 4.º Grado',
   EBR_PRIMARIA: '2.º, 4.º y 6.º Grado',
   EBR_SECUNDARIA: '1.º, 2.º, 3.º, 4.º y 5.º Grado',
 };
@@ -235,13 +235,13 @@ export const ModalidadSelectorView: React.FC<ModalidadSelectorViewProps> = ({
                             <div className="flex items-center gap-2 rounded-lg border border-emerald-100 bg-emerald-50/50 px-2.5 py-1.5">
                               <BookOpen className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
                               <span>
-                                <strong>Comprensión Lectora</strong> (por textos · ✔ · X -)
+                                <strong>Comunicación</strong> (10 ítems fijos: P1–P9 Lee, P10 Escribe · ✔ · X -)
                               </span>
                             </div>
                             <div className="flex items-center gap-2 rounded-lg border border-emerald-100 bg-emerald-50/50 px-2.5 py-1.5">
                               <Calculator className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
                               <span>
-                                <strong>Matemática</strong> (4.º grado · ✔ · X -)
+                                <strong>Matemática</strong> (10 ítems fijos · 4 competencias CNEB · ✔ · X -)
                               </span>
                             </div>
                           </>
@@ -313,7 +313,7 @@ export const ModalidadSelectorView: React.FC<ModalidadSelectorViewProps> = ({
           >
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-                Marco Curricular CNEB · EBR Primaria (automático 10 ítems) y EBR Secundaria (manual)
+                Marco Curricular CNEB · EBA y EBR Primaria (automático 10 ítems) · EBR Secundaria (manual)
               </p>
               <h2 className="font-display text-base font-bold text-slate-900">
                 Ver competencias de Matemática (4) y capacidades de Lectura (3) y Escritura (3)
@@ -332,10 +332,7 @@ export const ModalidadSelectorView: React.FC<ModalidadSelectorViewProps> = ({
           {mostrarCurriculoSec && (
             <div className="mt-5 space-y-6 border-t border-emerald-100 pt-5">
               <p className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-xs text-emerald-950">
-                En <strong>EBR Primaria (2.º, 4.º y 6.º)</strong> las competencias de Matemática y
-                capacidades de Lectura se asignan automáticamente según las tablas oficiales de 10 ítems.
-                En <strong>EBR Secundaria (1.º a 5.º)</strong> el docente las selecciona manualmente en cada ficha,
-                con parámetros definitivos de logro (Antes del proceso, Inicio, Proceso y Satisfactorio).
+                En <strong>EBA Avanzado (1.º a 4.º)</strong> los instrumentos constan de 10 ítems fijos (no modificables): Comunicación evalúa <em>Lee diversos tipos de textos</em> (P1–P9) y <em>Escribe diversos tipos de textos</em> (P10), mientras Matemática asigna automáticamente las 4 competencias CNEB. En <strong>EBR Primaria (2.º, 4.º y 6.º)</strong> las competencias y capacidades también se asignan automáticamente sobre 10 ítems. En <strong>EBR Secundaria (1.º a 5.º)</strong> el docente las selecciona manualmente en cada ficha.
               </p>
 
               <div>
@@ -404,7 +401,7 @@ export const ModalidadSelectorView: React.FC<ModalidadSelectorViewProps> = ({
       </main>
 
       <footer className="border-t border-emerald-200/80 bg-white py-4 px-6 text-center text-xs text-slate-500">
-        DRE Ica · ECRE Diagnóstica 2026 · EBA Avanzado (4.º) · EBR Primaria (2.º, 4.º y 6.º) · EBR Secundaria (1.º a 5.º)
+        DRE Ica · ECRE Diagnóstica 2026 · EBA Avanzado (1.º a 4.º) · EBR Primaria (2.º, 4.º y 6.º) · EBR Secundaria (1.º a 5.º)
       </footer>
     </div>
   );

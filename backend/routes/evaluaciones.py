@@ -237,20 +237,28 @@ def crear_evaluacion():
     if evaluados <= 0 or matriculados <= 0 or evaluados > matriculados:
         return jsonify({'error': 'Evaluados debe ser mayor a 0 y menor o igual a matriculados.'}), 400
 
-    estructura_textos = data.get('estructura_textos')
-    if area == 'lectura':
-        if not estructura_textos:
-            estructura_textos = obtener_estructura_textos_defecto('lectura', grado, modalidad)
-        num_preguntas = sum(int(t.get('num_preguntas', 5)) for t in estructura_textos)
-    elif area == 'escritura':
-        estructura_textos = None
-        num_preguntas = max(1, min(30, int(data.get('num_preguntas') or 6)))
-    else:
-        estructura_textos = None
-        num_preguntas = max(
-            1,
-            min(60, int(data.get('num_preguntas') or preguntas_por_defecto('matematica', grado, modalidad))),
+    if modalidad == 'EBA':
+        estructura_textos = (
+            obtener_estructura_textos_defecto('lectura', grado, 'EBA')
+            if area == 'lectura'
+            else None
         )
+        num_preguntas = 10
+    else:
+        estructura_textos = data.get('estructura_textos')
+        if area == 'lectura':
+            if not estructura_textos:
+                estructura_textos = obtener_estructura_textos_defecto('lectura', grado, modalidad)
+            num_preguntas = sum(int(t.get('num_preguntas', 5)) for t in estructura_textos)
+        elif area == 'escritura':
+            estructura_textos = None
+            num_preguntas = max(1, min(30, int(data.get('num_preguntas') or 6)))
+        else:
+            estructura_textos = None
+            num_preguntas = max(
+                1,
+                min(60, int(data.get('num_preguntas') or preguntas_por_defecto('matematica', grado, modalidad))),
+            )
 
     mapa_final = (
         sanitizar_mapa_preguntas(data.get('mapa_preguntas'), modalidad, area)
@@ -338,9 +346,16 @@ def actualizar_evaluacion(eval_id):
             }), 400
         grado_cambio = grado_nuevo != ev.grado
         ev.grado = grado_nuevo
-        if grado_cambio and len(ev.estudiantes) == 0 and mod_ev == 'EBR_PRIMARIA' and ev.area == 'lectura' and 'estructura_textos' not in data:
+        if grado_cambio and ev.area == 'lectura' and (
+            mod_ev == 'EBA'
+            or (len(ev.estudiantes) == 0 and mod_ev == 'EBR_PRIMARIA' and 'estructura_textos' not in data)
+        ):
             ev.estructura_textos = obtener_estructura_textos_defecto('lectura', ev.grado, mod_ev)
-            ev.num_preguntas = sum(int(t.get('num_preguntas', 1)) for t in ev.estructura_textos)
+            ev.num_preguntas = (
+                10
+                if mod_ev == 'EBA'
+                else sum(int(t.get('num_preguntas', 1)) for t in ev.estructura_textos)
+            )
 
     if 'seccion' in data and data['seccion']:
         ev.seccion = str(data['seccion']).strip().upper()
@@ -360,7 +375,14 @@ def actualizar_evaluacion(eval_id):
         ev.matriculados = mat
         ev.evaluados = eva
 
-    if 'estructura_textos' in data and ev.area == 'lectura':
+    if mod_ev == 'EBA':
+        ev.estructura_textos = (
+            obtener_estructura_textos_defecto('lectura', ev.grado, 'EBA')
+            if ev.area == 'lectura'
+            else None
+        )
+        ev.num_preguntas = 10
+    elif 'estructura_textos' in data and ev.area == 'lectura':
         ev.estructura_textos = data['estructura_textos']
         ev.num_preguntas = sum(int(t.get('num_preguntas', 5)) for t in ev.estructura_textos)
     elif 'num_preguntas' in data and ev.area != 'lectura':

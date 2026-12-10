@@ -42,10 +42,10 @@ MODALIDADES_LISTA = ('EBA', 'EBR_PRIMARIA', 'EBR_SECUNDARIA')
 
 MODALIDAD_CONFIG = {
     'EBA': {
-        'nombre': 'EBA Avanzado (4.º Grado)',
-        'nombre_corto': 'EBA · 4.º Grado',
-        'grados': ('CUARTO',),
-        'grado_defecto': 'CUARTO',
+        'nombre': 'EBA Avanzado (1.º a 4.º Grado)',
+        'nombre_corto': 'EBA · 1.º–4.º',
+        'grados': ('PRIMERO', 'SEGUNDO', 'TERCERO', 'CUARTO'),
+        'grado_defecto': 'PRIMERO',
         'areas': ('lectura', 'matematica'),
         'nivel_institucion_label': 'Básica Alternativa - Avanzado',
     },
@@ -152,16 +152,88 @@ EBR_PRIMARIA_COMPETENCIAS_MAP = {
 }
 
 
+EBA_TEXTOS_COMUNICACION = {
+    'PRIMERO': [
+        {'texto_num': 1, 'titulo': 'El esfuerzo que abre caminos', 'num_preguntas': 3},
+        {'texto_num': 2, 'titulo': 'Las Líneas de Nasca, un legado en el desierto', 'num_preguntas': 2},
+        {'texto_num': 3, 'titulo': 'Mi Perú', 'num_preguntas': 4},
+        {'texto_num': 4, 'titulo': 'Producción escrita: carta formal al alcalde', 'num_preguntas': 1},
+    ],
+    'SEGUNDO': [
+        {'texto_num': 1, 'titulo': 'Inclusión financiera', 'num_preguntas': 4},
+        {'texto_num': 2, 'titulo': 'Comprensión lectora (Ítems 5–9)', 'num_preguntas': 5},
+        {'texto_num': 3, 'titulo': 'Producción escrita: carta formal', 'num_preguntas': 1},
+    ],
+    'TERCERO': [
+        {'texto_num': 1, 'titulo': 'Feria local e identidad', 'num_preguntas': 3},
+        {'texto_num': 2, 'titulo': 'Cambio climático y agua en Ica', 'num_preguntas': 4},
+        {'texto_num': 3, 'titulo': 'El Perú y su diversidad', 'num_preguntas': 2},
+        {'texto_num': 4, 'titulo': 'Producción escrita: carta formal al alcalde', 'num_preguntas': 1},
+    ],
+    'CUARTO': [
+        {'texto_num': 1, 'titulo': 'Fenómeno El Niño y prevención', 'num_preguntas': 3},
+        {'texto_num': 2, 'titulo': 'Comprensión lectora (Ítems 4–9)', 'num_preguntas': 6},
+        {'texto_num': 3, 'titulo': 'Producción escrita: carta formal al alcalde', 'num_preguntas': 1},
+    ],
+}
+
+EBA_COMPETENCIAS_MAP = {
+    'PRIMERO': {
+        'matematica': [7, 7, 7, 8, 8, 7, 9, 9, 10, 10],
+        'lectura': [11, 11, 11, 11, 11, 11, 11, 11, 11, 12],
+    },
+    'SEGUNDO': {
+        'matematica': [7, 7, 7, 7, 8, 8, 9, 9, 10, 10],
+        'lectura': [11, 11, 11, 11, 11, 11, 11, 11, 11, 12],
+    },
+    'TERCERO': {
+        'matematica': [7, 7, 7, 8, 8, 8, 9, 9, 10, 10],
+        'lectura': [11, 11, 11, 11, 11, 11, 11, 11, 11, 12],
+    },
+    'CUARTO': {
+        'matematica': [7, 7, 7, 8, 8, 9, 9, 9, 10, 10],
+        'lectura': [11, 11, 11, 11, 11, 11, 11, 11, 11, 12],
+    },
+}
+
+_FALLBACK_COMPETENCIAS_EBA_COM = (
+    SimpleNamespace(
+        id=11,
+        modalidad='EBA',
+        area='lectura',
+        orden=1,
+        nombre='Lee diversos tipos de textos escritos en su lengua materna',
+        descripcion='Evalúa la comprensión lectora de diversos tipos de textos (preguntas 1 a 9 en EBA Ciclo Avanzado).',
+    ),
+    SimpleNamespace(
+        id=12,
+        modalidad='EBA',
+        area='lectura',
+        orden=2,
+        nombre='Escribe diversos tipos de textos en su lengua materna',
+        descripcion='Evalúa la producción escrita: carta formal (pregunta 10 en EBA Ciclo Avanzado). La competencia "Se comunica oralmente en su lengua materna" no se evalúa en este instrumento.',
+    ),
+)
+
+
 def obtener_textos_primaria(grado):
     g = str(grado or 'CUARTO').strip().upper()
     lista = EBR_PRIMARIA_TEXTOS_LECTURA.get(g) or EBR_PRIMARIA_TEXTOS_LECTURA['CUARTO']
     return [dict(item) for item in lista]
 
 
-def obtener_estructura_textos_defecto(area, grado='CUARTO', modalidad='EBA'):
+def obtener_textos_eba(grado):
+    g = str(grado or 'PRIMERO').strip().upper()
+    lista = EBA_TEXTOS_COMUNICACION.get(g) or EBA_TEXTOS_COMUNICACION['PRIMERO']
+    return [dict(item) for item in lista]
+
+
+def obtener_estructura_textos_defecto(area, grado='PRIMERO', modalidad='EBA'):
     if area != 'lectura':
         return None
     mod = parse_modalidad(modalidad)
+    if mod == 'EBA':
+        return obtener_textos_eba(grado)
     if mod == 'EBR_PRIMARIA':
         return obtener_textos_primaria(grado)
     return [
@@ -173,14 +245,14 @@ def obtener_estructura_textos_defecto(area, grado='CUARTO', modalidad='EBA'):
 
 def preguntas_por_defecto(area, grado='CUARTO', modalidad='EBA'):
     mod = parse_modalidad(modalidad)
+    if mod == 'EBA' and area in ('matematica', 'lectura'):
+        return 10
     if mod == 'EBR_PRIMARIA' and area in ('matematica', 'lectura'):
         return 10
     if area == 'escritura':
         return 6
     if area == 'lectura':
         return 16
-    if mod == 'EBA':
-        return 28
     if mod == 'EBR_SECUNDARIA' and str(grado or '').upper() in ('CUARTO', 'QUINTO'):
         return 28
     return 20
@@ -206,6 +278,18 @@ def normalizar_valor_area(_area, valor):
 
 def filtrar_competencias_por_modalidad(competencias, area, modalidad='EBA'):
     mod = parse_modalidad(modalidad)
+    if mod == 'EBA':
+        if area == 'matematica':
+            return sorted(
+                [c for c in competencias if c.area == 'matematica' and 7 <= int(c.id) <= 10],
+                key=lambda c: c.orden,
+            )
+        if area == 'lectura':
+            return sorted(
+                [c for c in competencias if int(c.id) in (11, 12)],
+                key=lambda c: c.orden,
+            )
+        return []
     if mod not in ('EBR_SECUNDARIA', 'EBR_PRIMARIA'):
         return []
     if mod == 'EBR_PRIMARIA' and area == 'escritura':
@@ -220,21 +304,27 @@ def filtrar_competencias_por_modalidad(competencias, area, modalidad='EBA'):
     )
 
 
+def _cargar_competencias_con_fallback():
+    rows = [
+        SimpleNamespace(
+            id=c.id,
+            modalidad=c.modalidad,
+            area=c.area,
+            orden=c.orden,
+            nombre=c.nombre,
+            descripcion=c.descripcion or '',
+        )
+        for c in Competencia.query.order_by(Competencia.id.asc()).all()
+    ]
+    ids_existentes = {int(c.id) for c in rows}
+    for fb in _FALLBACK_COMPETENCIAS_EBA_COM:
+        if fb.id not in ids_existentes:
+            rows.append(fb)
+    return sorted(rows, key=lambda c: int(c.id))
+
+
 def obtener_competencias_cacheadas():
-    rows = cache_get(
-        'competencias',
-        lambda: [
-            SimpleNamespace(
-                id=c.id,
-                modalidad=c.modalidad,
-                area=c.area,
-                orden=c.orden,
-                nombre=c.nombre,
-                descripcion=c.descripcion or '',
-            )
-            for c in Competencia.query.order_by(Competencia.id.asc()).all()
-        ],
-    )
+    rows = cache_get('competencias:v4', _cargar_competencias_con_fallback)
     return rows
 
 
@@ -327,8 +417,18 @@ def generar_codigos_preguntas(evaluacion, competencias=None):
         if mod == 'EBR_PRIMARIA'
         else []
     )
+    spec_eba = (
+        EBA_COMPETENCIAS_MAP.get(grado_norm, EBA_COMPETENCIAS_MAP['PRIMERO']).get(evaluacion.area, [])
+        if mod == 'EBA'
+        else []
+    )
 
     def buscar_competencia(codigo, indice_1_based):
+        if mod == 'EBA':
+            if 1 <= indice_1_based <= len(spec_eba):
+                cid = spec_eba[indice_1_based - 1]
+                return comp_por_id.get(cid)
+            return None
         if mod == 'EBR_PRIMARIA':
             if 1 <= indice_1_based <= len(spec_primaria):
                 cid = spec_primaria[indice_1_based - 1]
@@ -365,9 +465,13 @@ def generar_codigos_preguntas(evaluacion, competencias=None):
 
     if evaluacion.area == 'lectura':
         textos = (
-            evaluacion.estructura_textos
-            if evaluacion.estructura_textos
-            else (obtener_textos_primaria(grado_norm) if mod == 'EBR_PRIMARIA' else [])
+            obtener_textos_eba(grado_norm)
+            if mod == 'EBA'
+            else (
+                evaluacion.estructura_textos
+                if evaluacion.estructura_textos
+                else (obtener_textos_primaria(grado_norm) if mod == 'EBR_PRIMARIA' else [])
+            )
         )
         if textos:
             lista = []
@@ -393,7 +497,7 @@ def generar_codigos_preguntas(evaluacion, competencias=None):
             return lista
 
     default_n = preguntas_por_defecto(evaluacion.area, evaluacion.grado, mod)
-    total = max(1, int(evaluacion.num_preguntas or default_n))
+    total = 10 if mod == 'EBA' else max(1, int(evaluacion.num_preguntas or default_n))
     lista = []
     for i in range(1, total + 1):
         cod = f'P{i}'
@@ -417,7 +521,7 @@ def obtener_nivel_logro(adecuadas, total_preg, area, config_niveles, modalidad='
 
     equiv10 = adecuadas if total_preg == 10 else (adecuadas * 10) // total_preg
 
-    if parse_modalidad(modalidad) == 'EBR_SECUNDARIA':
+    if parse_modalidad(modalidad) in ('EBA', 'EBR_SECUNDARIA'):
         if equiv10 >= 9:
             return 'SATISFACTORIO'
         if equiv10 >= 6:
@@ -554,8 +658,13 @@ def calcular_resumen_evaluacion(
         })
 
     por_texto = []
-    if evaluacion.area == 'lectura' and evaluacion.estructura_textos:
-        for t in evaluacion.estructura_textos:
+    textos_resumen = (
+        obtener_textos_eba(getattr(evaluacion, 'grado', 'PRIMERO'))
+        if (mod == 'EBA' and evaluacion.area == 'lectura')
+        else (evaluacion.estructura_textos or [])
+    )
+    if evaluacion.area == 'lectura' and textos_resumen:
+        for t in textos_resumen:
             t_num = int(t.get('texto_num', 1))
             cant = int(t.get('num_preguntas', 5))
             items_t = [pq for pq in por_pregunta if pq['texto_num'] == t_num]
@@ -613,7 +722,7 @@ def calcular_resumen_evaluacion(
     faciles = sorted(por_pregunta, key=lambda x: -x['porcentaje_logro'])[:3]
 
     return {
-        'cache_version': 3,
+        'cache_version': 5,
         'evaluacion_id': evaluacion.id,
         'total_estudiantes_registrados': n_est,
         'total_preguntas': total_preg,
@@ -672,7 +781,7 @@ def obtener_o_calcular_resumen(
 ):
     if (
         isinstance(evaluacion.resumen_cache, dict)
-        and evaluacion.resumen_cache.get('cache_version') == 3
+        and evaluacion.resumen_cache.get('cache_version') == 5
         and 'totales_globales' in evaluacion.resumen_cache
         and 'niveles' in evaluacion.resumen_cache
     ):

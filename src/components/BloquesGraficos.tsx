@@ -68,7 +68,10 @@ export const BloquesGraficos: React.FC<BloquesGraficosProps> = ({
   const [areaBloqueC, setAreaBloqueC] = useState<AreaEvaluacion>(areasDisponibles[0]);
   const [modoValor, setModoValor] = useState<'pct' | 'cant'>('pct');
   const [modoBloqueB, setModoBloqueB] = useState<'agrupada' | 'apilada100'>('agrupada');
-  const mostrarBloqueC = modalidad === 'EBR_SECUNDARIA' || modalidad === 'EBR_PRIMARIA';
+  const mostrarBloqueC =
+    modalidad === 'EBR_SECUNDARIA' ||
+    modalidad === 'EBR_PRIMARIA' ||
+    modalidad === 'EBA';
   const labelPrevio =
     modalidad === 'EBR_SECUNDARIA' ? 'Antes del proceso' : 'Previo al inicio';
   const labelPrevioCorto =
@@ -719,6 +722,8 @@ export const BloquesGraficos: React.FC<BloquesGraficosProps> = ({
             <span className="text-xs text-slate-500">
               {modalidad === 'EBR_PRIMARIA'
                 ? 'Consolidado según tablas oficiales de EBR Primaria (10 ítems)'
+                : modalidad === 'EBA'
+                ? 'Consolidado según matriz oficial EBA Ciclo Avanzado (10 ítems fijos)'
                 : 'Consolidado según asignación manual de cada docente en EBR Secundaria'}
             </span>
           </div>
@@ -732,7 +737,7 @@ export const BloquesGraficos: React.FC<BloquesGraficosProps> = ({
                   : areaC === 'escritura'
                   ? `C-E${gIdx + 1}`
                   : `C-M${gIdx + 1}`;
-              const title = `${code} · LOGRO POR ${areaC === 'matematica' ? 'COMPETENCIA' : 'CAPACIDAD'} – ${etiquetaAreaMayus(areaC, modalidad)} ${grado} (${tituloAlcance})`;
+              const title = `${code} · LOGRO POR ${areaC === 'matematica' || modalidad === 'EBA' ? 'COMPETENCIA' : 'CAPACIDAD'} – ${etiquetaAreaMayus(areaC, modalidad)} ${grado} (${tituloAlcance})`;
               const comps = ag?.por_competencia || [];
               const conParcial = false;
               const conOmitida = true;

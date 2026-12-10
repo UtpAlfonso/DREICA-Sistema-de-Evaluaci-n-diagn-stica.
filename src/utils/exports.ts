@@ -36,6 +36,7 @@ export function etiquetaArea(
       ? 'Comunicación – Escritura'
       : 'Escritura';
   }
+  if (modalidad === 'EBA') return 'Comunicación';
   return modalidad === 'EBR_SECUNDARIA'
     ? 'Comunicación – Lectura'
     : 'Comprensión lectora';
@@ -66,7 +67,9 @@ export function exportarMatrizExcel(
   const modTexto = MODALIDADES_CONFIG[modalidad].nombreCorto.toUpperCase();
   const conOmitida = permiteOmitidaArea(evaluacion);
   const tieneComp =
-    modalidad === 'EBR_SECUNDARIA' || modalidad === 'EBR_PRIMARIA';
+    modalidad === 'EBR_SECUNDARIA' ||
+    modalidad === 'EBR_PRIMARIA' ||
+    modalidad === 'EBA';
   const defaultVal = 'O';
 
   const cabeceraInstitucional = [
@@ -368,7 +371,9 @@ function construirHojasBloques(
 ) {
   const grados = GRADOS_POR_MODALIDAD[modalidad];
   const tieneComp =
-    modalidad === 'EBR_SECUNDARIA' || modalidad === 'EBR_PRIMARIA';
+    modalidad === 'EBR_SECUNDARIA' ||
+    modalidad === 'EBR_PRIMARIA' ||
+    modalidad === 'EBA';
   const labelPrevioMayus =
     modalidad === 'EBR_SECUNDARIA' ? 'ANTES DEL PROCESO' : 'PREVIO AL INICIO';
   const areas: AreaEvaluacion[] =

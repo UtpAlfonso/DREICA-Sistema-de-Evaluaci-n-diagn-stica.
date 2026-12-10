@@ -53,7 +53,7 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
 }) => {
   const [tab, setTab] = useState<TabDirectivo>('ficha_ie');
   const [areaTab, setAreaTab] = useState<AreaEvaluacion>('matematica');
-  const [gradoTabla, setGradoTabla] = useState<GradoEscolar>('CUARTO');
+  const [gradoTabla, setGradoTabla] = useState<GradoEscolar>('PRIMERO');
 
   const [institucion, setInstitucion] = useState<Institucion | null>(null);
   const [items, setItems] = useState<ConsolidadoItem[]>([]);
@@ -262,7 +262,9 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
                     i.evaluacion.area === 'matematica'
                       ? 'Mat.'
                       : i.evaluacion.area === 'lectura'
-                      ? 'Lec.'
+                      ? modalidadActiva === 'EBA'
+                        ? 'Com.'
+                        : 'Lec.'
                       : 'Esc.'
                   }`
               ),
@@ -453,7 +455,9 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            {modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA'
+            {modalidadActiva === 'EBR_SECUNDARIA' ||
+            modalidadActiva === 'EBR_PRIMARIA' ||
+            modalidadActiva === 'EBA'
               ? 'Preguntas y Competencias'
               : 'Resultados por Pregunta'}
           </button>
@@ -466,7 +470,13 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Gráficos I.E. ({modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA' ? 'Bloques A, B, C' : 'Bloques A y B'})
+            Gráficos I.E. (
+            {modalidadActiva === 'EBR_SECUNDARIA' ||
+            modalidadActiva === 'EBR_PRIMARIA' ||
+            modalidadActiva === 'EBA'
+              ? 'Bloques A, B, C'
+              : 'Bloques A y B'}
+            )
           </button>
         </div>
       </div>
@@ -798,7 +808,9 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div
               className={`rounded-xl border border-slate-200 bg-white p-5 space-y-3 ${
-                modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA'
+                modalidadActiva === 'EBR_SECUNDARIA' ||
+                modalidadActiva === 'EBR_PRIMARIA' ||
+                modalidadActiva === 'EBA'
                   ? ''
                   : 'lg:col-span-2'
               }`}
@@ -837,17 +849,21 @@ export const PanelDirectivo: React.FC<PanelDirectivoProps> = ({
               </p>
             </div>
 
-            {(modalidadActiva === 'EBR_SECUNDARIA' || modalidadActiva === 'EBR_PRIMARIA') && (
+            {(modalidadActiva === 'EBR_SECUNDARIA' ||
+              modalidadActiva === 'EBR_PRIMARIA' ||
+              modalidadActiva === 'EBA') && (
               <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
                 <h3 className="font-display text-sm font-bold text-slate-900">
-                  DATOS DE {areaActiva === 'matematica' ? 'COMPETENCIAS' : 'CAPACIDADES'} · {etiquetaAreaMayus(areaActiva, modalidadActiva)} ({gradoActivo})
+                  DATOS DE {areaActiva === 'matematica' || modalidadActiva === 'EBA' ? 'COMPETENCIAS' : 'CAPACIDADES'} · {etiquetaAreaMayus(areaActiva, modalidadActiva)} ({gradoActivo})
                 </h3>
                 <div className="overflow-x-auto rounded-lg border border-slate-200">
                   <table className="w-full border-collapse text-xs font-mono tabular-nums">
                     <thead className="bg-slate-100 font-sans text-slate-700">
                       <tr>
                         <th className="px-3 py-2 text-left">
-                          {areaActiva === 'matematica' ? 'Competencia' : 'Capacidad'}
+                          {areaActiva === 'matematica' || modalidadActiva === 'EBA'
+                            ? 'Competencia'
+                            : 'Capacidad'}
                         </th>
                         <th className="px-2.5 py-2 text-right">% Adec.</th>
                         <th className="px-2.5 py-2 text-right">% Inad.</th>
