@@ -30,11 +30,11 @@ const PASOS_TOUR: TourPaso[] = [
   },
   {
     titulo: 'Paso 1: Áreas, Competencias y Capacidades',
-    subtitulo: 'Tablas oficiales en EBA y Primaria · Asignación manual en Secundaria',
+    subtitulo: 'Matrices oficiales fijas en EBA, Primaria y Secundaria',
     textoVoz:
-      'Las áreas de Comunicación, Lectura, Escritura y Matemática permiten registrar adecuadas, parciales, inadecuadas y omitidas; en los gráficos estadísticos y reportes, las parciales se computan como inadecuadas. En EBA Avanzado y EBR Primaria las competencias y capacidades se asignan automáticamente sobre diez ítems fijos, mientras que en EBR Secundaria el docente las asigna manualmente.',
+      'Las áreas de Comunicación, Lectura, Escritura y Matemática permiten registrar adecuadas, parciales, inadecuadas y omitidas; en los gráficos estadísticos y reportes, las parciales se computan como inadecuadas. EBA Avanzado y EBR Primaria usan diez ítems fijos, mientras que EBR Secundaria integra automáticamente las dieciocho preguntas de Lectura y cuarenta y dos o cuarenta y tres preguntas de Matemática con sus capacidades, competencias y rangos fijos de logro.',
     detalle:
-      'En EBR Secundaria rigen parámetros definitivos predeterminados: Antes del proceso, Inicio, Proceso y Satisfactorio.',
+      'En EBR Secundaria rigen parámetros fijos por prueba oficial: Antes del proceso, Inicio, Proceso y Satisfactorio.',
   },
   {
     titulo: 'Paso 2: Acceso por roles y UGEL por provincia',
@@ -45,12 +45,12 @@ const PASOS_TOUR: TourPaso[] = [
       'Puede registrar múltiples cuentas UGEL por provincia (Ica, Chincha, Pisco, Nasca y Palpa) o probar las credenciales de demostración.',
   },
   {
-    titulo: 'Paso 3: Autocompletado de I.E. y registro de nuevas I.E.',
-    subtitulo: 'Código modular + Autocompletado de Departamento, Provincia y Distrito',
+    titulo: 'Paso 3: Autocompletado de I.E. con padrón oficial',
+    subtitulo: 'Códigos modulares oficiales de la Región Ica',
     textoVoz:
-      'Al registrarse o crear una nueva ficha diagnóstica, ingrese el código modular de siete dígitos. Si la institución existe en el catálogo se autocompleta al instante; si es nueva, el buscador de distrito completa departamento, provincia, distrito y UGEL.',
+      'Al registrarse, crear una ficha o gestionar instituciones, ingrese el código modular de siete dígitos. El sistema reconoce automáticamente la institución oficial correspondiente mostrando su nombre, nivel o modalidad, UGEL y ubicación.',
     detalle:
-      'Al guardar la ficha, la nueva institución queda registrada en la base de datos según su modalidad.',
+      'Integra los códigos modulares oficiales de la región Ica con autocompletado inmediato al ingresar los 7 dígitos.',
   },
   {
     titulo: 'Paso 4: Matriz de evaluación y gráficos D1–D10',

@@ -78,7 +78,7 @@ export const MODALIDADES_CONFIG: Record<ModalidadEducativa, ModalidadConfig> = {
     nombreCorto: 'EBR Secundaria',
     subtitulo: 'Educación Básica Regular · Nivel Secundaria',
     descripcion:
-      'Grados 1.º a 5.º: Matemática, Lectura y Escritura con asignación manual de competencias/capacidades y parámetros definitivos de logro.',
+      'Grados 1.º a 5.º: Matemática (42/43 ítems fijos) y Comunicación Lectura (18 ítems en 3 textos) con competencias/capacidades oficiales fijas y niveles de logro preestablecidos; Escritura con criterios adaptables.',
     grados: ['PRIMERO', 'SEGUNDO', 'TERCERO', 'CUARTO', 'QUINTO'],
     gradoDefecto: 'PRIMERO',
     areas: ['matematica', 'lectura', 'escritura'],
@@ -160,7 +160,7 @@ export interface Usuario {
 export interface Institucion {
   codigo_modular: string;
   nombre: string;
-  modalidad?: ModalidadEducativa;
+  modalidad?: ModalidadEducativa | null;
   nivel_modalidad: string;
   gestion: string;
   tipo_ie: 'PÚBLICA' | 'PRIVADA';
@@ -171,6 +171,8 @@ export interface Institucion {
   ugel: string;
   centro_poblado: string;
   codigo_local: string;
+  estado?: string;
+  forma_atencion?: string;
 }
 
 export interface Competencia {
@@ -283,6 +285,11 @@ export interface PreguntaDefinicion {
   competencia_nombre?: string;
   capacidad_id?: number;
   capacidad_nombre?: string;
+  situacion_titulo?: string;
+  nocion_matematica?: string;
+  desempeno_texto?: string;
+  clave_respuesta?: string;
+  enunciado?: string;
 }
 
 export interface ResumenEstudiante {
@@ -495,30 +502,145 @@ export const PARAMETROS_NIVEL_SECUNDARIA: ParametroNivelSecundaria[] = [
   {
     nivel: 'PREVIO AL INICIO',
     etiqueta: 'Antes del proceso (Previo al inicio)',
-    itemsEtiqueta: '1 – 2 respuestas correctas (0 – 2)',
+    itemsEtiqueta: '0 – 2 respuestas correctas (escala 10 ítems)',
     respuestas_min: 0,
     respuestas_max: 2,
   },
   {
     nivel: 'INICIO',
     etiqueta: 'Inicio',
-    itemsEtiqueta: '3 – 5 respuestas correctas',
+    itemsEtiqueta: '3 – 5 respuestas correctas (escala 10 ítems)',
     respuestas_min: 3,
     respuestas_max: 5,
   },
   {
     nivel: 'PROCESO',
     etiqueta: 'Proceso',
-    itemsEtiqueta: '6 – 8 respuestas correctas',
+    itemsEtiqueta: '6 – 8 respuestas correctas (escala 10 ítems)',
     respuestas_min: 6,
     respuestas_max: 8,
   },
   {
     nivel: 'SATISFACTORIO',
     etiqueta: 'Satisfactorio',
-    itemsEtiqueta: '9 – 10 respuestas correctas',
+    itemsEtiqueta: '9 – 10 respuestas correctas (escala 10 ítems)',
     respuestas_min: 9,
     respuestas_max: 10,
+  },
+];
+
+export interface TablaNivelSecundariaPrueba {
+  id: 'lectura_18' | 'matematica_42' | 'matematica_43';
+  titulo: string;
+  totalPreguntas: number;
+  rangos: ParametroNivelSecundaria[];
+}
+
+export const PARAMETROS_NIVEL_SECUNDARIA_POR_PRUEBA: TablaNivelSecundariaPrueba[] = [
+  {
+    id: 'lectura_18',
+    titulo: 'Comunicación – Lectura (1.º a 5.º Grado · 18 preguntas fijas)',
+    totalPreguntas: 18,
+    rangos: [
+      {
+        nivel: 'PREVIO AL INICIO',
+        etiqueta: 'Antes del proceso (Previo al inicio)',
+        itemsEtiqueta: '0 – 5 respuestas correctas',
+        respuestas_min: 0,
+        respuestas_max: 5,
+      },
+      {
+        nivel: 'INICIO',
+        etiqueta: 'Inicio',
+        itemsEtiqueta: '6 – 10 respuestas correctas',
+        respuestas_min: 6,
+        respuestas_max: 10,
+      },
+      {
+        nivel: 'PROCESO',
+        etiqueta: 'Proceso',
+        itemsEtiqueta: '11 – 16 respuestas correctas',
+        respuestas_min: 11,
+        respuestas_max: 16,
+      },
+      {
+        nivel: 'SATISFACTORIO',
+        etiqueta: 'Satisfactorio',
+        itemsEtiqueta: '17 – 18 respuestas correctas',
+        respuestas_min: 17,
+        respuestas_max: 18,
+      },
+    ],
+  },
+  {
+    id: 'matematica_42',
+    titulo: 'Matemática (1.º, 2.º, 4.º y 5.º Grado · 42 preguntas fijas)',
+    totalPreguntas: 42,
+    rangos: [
+      {
+        nivel: 'PREVIO AL INICIO',
+        etiqueta: 'Antes del proceso (Previo al inicio)',
+        itemsEtiqueta: '0 – 12 respuestas correctas',
+        respuestas_min: 0,
+        respuestas_max: 12,
+      },
+      {
+        nivel: 'INICIO',
+        etiqueta: 'Inicio',
+        itemsEtiqueta: '13 – 25 respuestas correctas',
+        respuestas_min: 13,
+        respuestas_max: 25,
+      },
+      {
+        nivel: 'PROCESO',
+        etiqueta: 'Proceso',
+        itemsEtiqueta: '26 – 37 respuestas correctas',
+        respuestas_min: 26,
+        respuestas_max: 37,
+      },
+      {
+        nivel: 'SATISFACTORIO',
+        etiqueta: 'Satisfactorio',
+        itemsEtiqueta: '38 – 42 respuestas correctas',
+        respuestas_min: 38,
+        respuestas_max: 42,
+      },
+    ],
+  },
+  {
+    id: 'matematica_43',
+    titulo: 'Matemática (3.º Grado · 43 preguntas fijas)',
+    totalPreguntas: 43,
+    rangos: [
+      {
+        nivel: 'PREVIO AL INICIO',
+        etiqueta: 'Antes del proceso (Previo al inicio)',
+        itemsEtiqueta: '0 – 12 respuestas correctas',
+        respuestas_min: 0,
+        respuestas_max: 12,
+      },
+      {
+        nivel: 'INICIO',
+        etiqueta: 'Inicio',
+        itemsEtiqueta: '13 – 25 respuestas correctas',
+        respuestas_min: 13,
+        respuestas_max: 25,
+      },
+      {
+        nivel: 'PROCESO',
+        etiqueta: 'Proceso',
+        itemsEtiqueta: '26 – 38 respuestas correctas',
+        respuestas_min: 26,
+        respuestas_max: 38,
+      },
+      {
+        nivel: 'SATISFACTORIO',
+        etiqueta: 'Satisfactorio',
+        itemsEtiqueta: '39 – 43 respuestas correctas',
+        respuestas_min: 39,
+        respuestas_max: 43,
+      },
+    ],
   },
 ];
 

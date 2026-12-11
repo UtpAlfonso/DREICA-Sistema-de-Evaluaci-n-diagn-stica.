@@ -1,4 +1,5 @@
 import { Capacidad } from '../types/ecre';
+import secundariaCurriculoData from './secundaria_curriculo.json';
 
 export interface CompetenciaCnebInfo {
   id: number;
@@ -577,4 +578,75 @@ export function obtenerTextosEba(grado: string): TextoPrimariaOficial[] {
   return EBA_TEXTOS_COMUNICACION.PRIMERO.map((t) => ({ ...t }));
 }
 
+export interface ItemSecundariaLecturaOficial {
+  codigo: string;
+  texto_num: number;
+  pregunta_num: number;
+  texto_titulo: string;
+  competencia_id: number; // 1..3
+  competencia_cneb: string;
+  capacidad_nombre: string;
+  enunciado: string;
+}
 
+export interface ItemSecundariaMatematicaOficial {
+  codigo: string;
+  nro: number;
+  situacion_titulo: string;
+  nocion_matematica: string;
+  competencia_id: number; // 7..10
+  competencia_nombre: string;
+  capacidad_nombre: string;
+  desempeno: string;
+  clave: string;
+}
+
+type GradoSecundariaKey = 'PRIMERO' | 'SEGUNDO' | 'TERCERO' | 'CUARTO' | 'QUINTO';
+
+function normalizarGradoSecundaria(grado: string): GradoSecundariaKey {
+  const g = (grado || '').trim().toUpperCase();
+  if (
+    g === 'PRIMERO' ||
+    g === 'SEGUNDO' ||
+    g === 'TERCERO' ||
+    g === 'CUARTO' ||
+    g === 'QUINTO'
+  ) {
+    return g;
+  }
+  return 'PRIMERO';
+}
+
+export function obtenerTextosSecundaria(grado: string): TextoPrimariaOficial[] {
+  const g = normalizarGradoSecundaria(grado);
+  const lectura = (
+    secundariaCurriculoData as {
+      lectura: Record<GradoSecundariaKey, { textos: TextoPrimariaOficial[]; preguntas: ItemSecundariaLecturaOficial[] }>;
+    }
+  ).lectura;
+  return (lectura[g]?.textos || lectura.PRIMERO.textos).map((t) => ({ ...t }));
+}
+
+export function obtenerEspecificacionSecundariaLectura(
+  grado: string
+): ItemSecundariaLecturaOficial[] {
+  const g = normalizarGradoSecundaria(grado);
+  const lectura = (
+    secundariaCurriculoData as {
+      lectura: Record<GradoSecundariaKey, { textos: TextoPrimariaOficial[]; preguntas: ItemSecundariaLecturaOficial[] }>;
+    }
+  ).lectura;
+  return lectura[g]?.preguntas || lectura.PRIMERO.preguntas;
+}
+
+export function obtenerEspecificacionSecundariaMatematica(
+  grado: string
+): ItemSecundariaMatematicaOficial[] {
+  const g = normalizarGradoSecundaria(grado);
+  const matematica = (
+    secundariaCurriculoData as {
+      matematica: Record<GradoSecundariaKey, ItemSecundariaMatematicaOficial[]>;
+    }
+  ).matematica;
+  return matematica[g] || matematica.PRIMERO;
+}

@@ -78,7 +78,7 @@ def create_app():
             _asegurar_columna_resumen_cache()
             from models import Competencia, Institucion, Usuario
 
-            if Institucion.query.count() < 15:
+            if Institucion.query.count() < 700:
                 from seed_instituciones import importar_csv
 
                 csv_path = os.path.join(

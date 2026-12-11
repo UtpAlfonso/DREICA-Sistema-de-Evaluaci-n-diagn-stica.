@@ -16,6 +16,7 @@ from utils_resumen import (
     MODALIDADES_LISTA,
     MODALIDAD_CONFIG,
     areas_por_modalidad,
+    buscar_institucion_oficial,
     cache_invalidate,
     calcular_resumen_evaluacion,
     grados_por_modalidad,
@@ -193,35 +194,58 @@ def crear_evaluacion():
             }), 403
 
     if not inst:
-        nueva_ie = data.get('institucion_nueva') or {}
-        nombre_ie = (nueva_ie.get('nombre') or '').strip().upper()
-        dep_ie = (nueva_ie.get('departamento') or '').strip().upper()
-        prov_ie = (nueva_ie.get('provincia') or '').strip().upper()
-        dist_ie = (nueva_ie.get('distrito') or '').strip().upper()
-        if len(nombre_ie) < 3 or not dep_ie or not prov_ie or not dist_ie:
-            return jsonify({
-                'error': 'I.E. nueva: complete Nombre de I.E., Departamento, Provincia y Distrito.'
-            }), 400
-        gestion_ie = (nueva_ie.get('gestion') or 'Pública - Sector Educación').strip()
-        tipo_ie = 'PRIVADA' if 'PRIVAD' in gestion_ie.upper() else 'PÚBLICA'
-        inst = Institucion(
-            codigo_modular=codigo_modular,
-            nombre=nombre_ie,
-            modalidad=modalidad,
-            nivel_modalidad=nivel_institucion_por_modalidad(modalidad),
-            gestion=gestion_ie,
-            tipo_ie=tipo_ie,
-            direccion=(nueva_ie.get('direccion') or '').strip(),
-            departamento=dep_ie,
-            provincia=prov_ie,
-            distrito=dist_ie,
-            ugel=(nueva_ie.get('ugel') or f'UGEL {prov_ie}').strip().upper(),
-            centro_poblado=dist_ie,
-            codigo_local='',
-        )
-        db.session.add(inst)
-        db.session.flush()
-        cache_invalidate('instituciones*')
+        oficial = buscar_institucion_oficial(codigo_modular)
+        if oficial:
+            mod_ie = parse_modalidad(oficial.get('modalidad'), modalidad)
+            inst = Institucion(
+                codigo_modular=codigo_modular,
+                nombre=oficial['nombre'],
+                modalidad=mod_ie,
+                nivel_modalidad=oficial.get('nivel_modalidad')
+                or nivel_institucion_por_modalidad(mod_ie),
+                gestion=oficial.get('gestion') or 'Pública - Sector Educación',
+                tipo_ie=oficial.get('tipo_ie') or 'PÚBLICA',
+                direccion=oficial.get('direccion') or '',
+                departamento=oficial.get('departamento') or 'ICA',
+                provincia=oficial.get('provincia') or 'ICA',
+                distrito=oficial.get('distrito') or 'ICA',
+                ugel=oficial.get('ugel') or 'UGEL ICA',
+                centro_poblado=oficial.get('centro_poblado') or oficial.get('distrito') or 'ICA',
+                codigo_local=oficial.get('codigo_local') or '',
+            )
+            db.session.add(inst)
+            db.session.flush()
+            cache_invalidate('instituciones*')
+        else:
+            nueva_ie = data.get('institucion_nueva') or {}
+            nombre_ie = (nueva_ie.get('nombre') or '').strip().upper()
+            dep_ie = (nueva_ie.get('departamento') or '').strip().upper()
+            prov_ie = (nueva_ie.get('provincia') or '').strip().upper()
+            dist_ie = (nueva_ie.get('distrito') or '').strip().upper()
+            if len(nombre_ie) < 3 or not dep_ie or not prov_ie or not dist_ie:
+                return jsonify({
+                    'error': 'I.E. nueva: complete Nombre de I.E., Departamento, Provincia y Distrito.'
+                }), 400
+            gestion_ie = (nueva_ie.get('gestion') or 'Pública - Sector Educación').strip()
+            tipo_ie = 'PRIVADA' if 'PRIVAD' in gestion_ie.upper() else 'PÚBLICA'
+            inst = Institucion(
+                codigo_modular=codigo_modular,
+                nombre=nombre_ie,
+                modalidad=modalidad,
+                nivel_modalidad=nivel_institucion_por_modalidad(modalidad),
+                gestion=gestion_ie,
+                tipo_ie=tipo_ie,
+                direccion=(nueva_ie.get('direccion') or '').strip(),
+                departamento=dep_ie,
+                provincia=prov_ie,
+                distrito=dist_ie,
+                ugel=(nueva_ie.get('ugel') or f'UGEL {prov_ie}').strip().upper(),
+                centro_poblado=dist_ie,
+                codigo_local='',
+            )
+            db.session.add(inst)
+            db.session.flush()
+            cache_invalidate('instituciones*')
 
     docente = (data.get('docente_aplicador') or '').strip()
     observacion = (data.get('observacion') or '').strip()
@@ -244,6 +268,13 @@ def crear_evaluacion():
             else None
         )
         num_preguntas = 10
+    elif modalidad == 'EBR_SECUNDARIA' and area in ('lectura', 'matematica'):
+        estructura_textos = (
+            obtener_estructura_textos_defecto('lectura', grado, 'EBR_SECUNDARIA')
+            if area == 'lectura'
+            else None
+        )
+        num_preguntas = preguntas_por_defecto(area, grado, 'EBR_SECUNDARIA')
     else:
         estructura_textos = data.get('estructura_textos')
         if area == 'lectura':
@@ -262,7 +293,7 @@ def crear_evaluacion():
 
     mapa_final = (
         sanitizar_mapa_preguntas(data.get('mapa_preguntas'), modalidad, area)
-        if modalidad == 'EBR_SECUNDARIA'
+        if modalidad == 'EBR_SECUNDARIA' and area == 'escritura'
         else None
     )
 
@@ -382,13 +413,20 @@ def actualizar_evaluacion(eval_id):
             else None
         )
         ev.num_preguntas = 10
+    elif mod_ev == 'EBR_SECUNDARIA' and ev.area in ('lectura', 'matematica'):
+        ev.estructura_textos = (
+            obtener_estructura_textos_defecto('lectura', ev.grado, 'EBR_SECUNDARIA')
+            if ev.area == 'lectura'
+            else None
+        )
+        ev.num_preguntas = preguntas_por_defecto(ev.area, ev.grado, 'EBR_SECUNDARIA')
     elif 'estructura_textos' in data and ev.area == 'lectura':
         ev.estructura_textos = data['estructura_textos']
         ev.num_preguntas = sum(int(t.get('num_preguntas', 5)) for t in ev.estructura_textos)
     elif 'num_preguntas' in data and ev.area != 'lectura':
         ev.num_preguntas = max(1, min(60, int(data['num_preguntas'])))
 
-    if mod_ev != 'EBR_SECUNDARIA':
+    if mod_ev != 'EBR_SECUNDARIA' or ev.area in ('lectura', 'matematica'):
         ev.mapa_preguntas = None
     elif 'mapa_preguntas' in data:
         ev.mapa_preguntas = sanitizar_mapa_preguntas(

@@ -1,8 +1,29 @@
+import json
+import os
 import threading
 import time
 from types import SimpleNamespace
 from sqlalchemy.orm import selectinload
 from models import Competencia, ConfigNivel, Estudiante
+
+_DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
+
+with open(os.path.join(_DATA_DIR, 'secundaria_curriculo.json'), 'r', encoding='utf-8') as _f:
+    _SECUNDARIA_CURRICULO = json.load(_f)
+
+with open(os.path.join(_DATA_DIR, 'codigos_modulares_oficiales.json'), 'r', encoding='utf-8') as _f:
+    _CODIGOS_OFICIALES_LIST = json.load(_f)
+
+_CODIGOS_OFICIALES_MAP = {
+    item['codigo_modular']: item for item in _CODIGOS_OFICIALES_LIST
+}
+
+
+def buscar_institucion_oficial(codigo):
+    limpio = str(codigo or '').strip()
+    item = _CODIGOS_OFICIALES_MAP.get(limpio)
+    return dict(item) if item else None
+
 
 _CACHE_LOCK = threading.RLock()
 _CACHE_STORE = {}
@@ -228,6 +249,26 @@ def obtener_textos_eba(grado):
     return [dict(item) for item in lista]
 
 
+def obtener_textos_secundaria(grado):
+    g = str(grado or 'PRIMERO').strip().upper()
+    lectura = _SECUNDARIA_CURRICULO.get('lectura', {})
+    entry = lectura.get(g) or lectura.get('PRIMERO') or {}
+    return [dict(item) for item in entry.get('textos', [])]
+
+
+def obtener_especificacion_secundaria(grado, area):
+    g = str(grado or 'PRIMERO').strip().upper()
+    if area == 'lectura':
+        lectura = _SECUNDARIA_CURRICULO.get('lectura', {})
+        entry = lectura.get(g) or lectura.get('PRIMERO') or {}
+        return [dict(item) for item in entry.get('preguntas', [])]
+    if area == 'matematica':
+        mat = _SECUNDARIA_CURRICULO.get('matematica', {})
+        lista = mat.get(g) or mat.get('PRIMERO') or []
+        return [dict(item) for item in lista]
+    return []
+
+
 def obtener_estructura_textos_defecto(area, grado='PRIMERO', modalidad='EBA'):
     if area != 'lectura':
         return None
@@ -236,6 +277,8 @@ def obtener_estructura_textos_defecto(area, grado='PRIMERO', modalidad='EBA'):
         return obtener_textos_eba(grado)
     if mod == 'EBR_PRIMARIA':
         return obtener_textos_primaria(grado)
+    if mod == 'EBR_SECUNDARIA':
+        return obtener_textos_secundaria(grado)
     return [
         {'texto_num': 1, 'titulo': 'TEXTO 01', 'num_preguntas': 5},
         {'texto_num': 2, 'titulo': 'TEXTO 02', 'num_preguntas': 6},
@@ -251,10 +294,15 @@ def preguntas_por_defecto(area, grado='CUARTO', modalidad='EBA'):
         return 10
     if area == 'escritura':
         return 6
+    if mod == 'EBR_SECUNDARIA':
+        if area == 'lectura':
+            return len(obtener_especificacion_secundaria(grado, 'lectura')) or 18
+        if area == 'matematica':
+            return len(obtener_especificacion_secundaria(grado, 'matematica')) or (
+                43 if str(grado or '').strip().upper() == 'TERCERO' else 42
+            )
     if area == 'lectura':
-        return 16
-    if mod == 'EBR_SECUNDARIA' and str(grado or '').upper() in ('CUARTO', 'QUINTO'):
-        return 28
+        return 18
     return 20
 
 
@@ -422,35 +470,43 @@ def generar_codigos_preguntas(evaluacion, competencias=None):
         if mod == 'EBA'
         else []
     )
+    spec_sec = (
+        obtener_especificacion_secundaria(grado_norm, evaluacion.area)
+        if mod == 'EBR_SECUNDARIA' and evaluacion.area in ('lectura', 'matematica')
+        else []
+    )
 
-    def buscar_competencia(codigo, indice_1_based):
+    def resolver_item(codigo, indice_1_based):
         if mod == 'EBA':
             if 1 <= indice_1_based <= len(spec_eba):
                 cid = spec_eba[indice_1_based - 1]
-                return comp_por_id.get(cid)
-            return None
+                return comp_por_id.get(cid), {}
+            return None, {}
         if mod == 'EBR_PRIMARIA':
             if 1 <= indice_1_based <= len(spec_primaria):
                 cid = spec_primaria[indice_1_based - 1]
-                return comp_por_id.get(cid)
-            return None
+                return comp_por_id.get(cid), {}
+            return None, {}
         if mod != 'EBR_SECUNDARIA':
-            return None
+            return None, {}
+        if evaluacion.area in ('lectura', 'matematica') and 1 <= indice_1_based <= len(spec_sec):
+            item_sec = spec_sec[indice_1_based - 1]
+            return comp_por_id.get(int(item_sec['competencia_id'])), item_sec
         asig = mapa_manual.get(codigo)
         if not isinstance(asig, dict):
-            return None
+            return None, {}
         try:
             comp_id = int(asig.get('competencia_id'))
         except (TypeError, ValueError):
-            return None
-        return comp_por_id.get(comp_id)
+            return None, {}
+        return comp_por_id.get(comp_id), {}
 
     if evaluacion.area == 'escritura':
         total = max(1, int(evaluacion.num_preguntas or 6))
         lista = []
         for i in range(1, total + 1):
             cod = f'CRITERIO {i:02d}'
-            comp = buscar_competencia(cod, i)
+            comp, _meta = resolver_item(cod, i)
             lista.append({
                 'codigo': cod,
                 'etiqueta': cod,
@@ -468,9 +524,13 @@ def generar_codigos_preguntas(evaluacion, competencias=None):
             obtener_textos_eba(grado_norm)
             if mod == 'EBA'
             else (
-                evaluacion.estructura_textos
-                if evaluacion.estructura_textos
-                else (obtener_textos_primaria(grado_norm) if mod == 'EBR_PRIMARIA' else [])
+                obtener_textos_secundaria(grado_norm)
+                if mod == 'EBR_SECUNDARIA'
+                else (
+                    evaluacion.estructura_textos
+                    if evaluacion.estructura_textos
+                    else (obtener_textos_primaria(grado_norm) if mod == 'EBR_PRIMARIA' else [])
+                )
             )
         )
         if textos:
@@ -483,7 +543,7 @@ def generar_codigos_preguntas(evaluacion, competencias=None):
                 for p in range(1, cant + 1):
                     global_idx += 1
                     cod = f'T{t_num}-P{p}'
-                    comp = buscar_competencia(cod, global_idx)
+                    comp, meta = resolver_item(cod, global_idx)
                     lista.append({
                         'codigo': cod,
                         'etiqueta': cod,
@@ -492,36 +552,63 @@ def generar_codigos_preguntas(evaluacion, competencias=None):
                         'competencia_id': comp.id if comp else None,
                         'competencia_nombre': comp.nombre if comp else None,
                         'capacidad_id': None,
-                        'capacidad_nombre': None,
+                        'capacidad_nombre': meta.get('capacidad_nombre'),
+                        'enunciado': meta.get('enunciado'),
                     })
             return lista
 
     default_n = preguntas_por_defecto(evaluacion.area, evaluacion.grado, mod)
-    total = 10 if mod == 'EBA' else max(1, int(evaluacion.num_preguntas or default_n))
+    if mod == 'EBR_SECUNDARIA' and evaluacion.area == 'matematica':
+        total = default_n
+    elif mod == 'EBA':
+        total = 10
+    else:
+        total = max(1, int(evaluacion.num_preguntas or default_n))
     lista = []
     for i in range(1, total + 1):
         cod = f'P{i}'
-        comp = buscar_competencia(cod, i)
+        comp, meta = resolver_item(cod, i)
         lista.append({
             'codigo': cod,
             'etiqueta': cod,
             'texto_num': None,
-            'titulo': None,
+            'titulo': meta.get('situacion_titulo'),
             'competencia_id': comp.id if comp else None,
             'competencia_nombre': comp.nombre if comp else None,
             'capacidad_id': None,
-            'capacidad_nombre': None,
+            'capacidad_nombre': meta.get('capacidad_nombre'),
+            'nocion_matematica': meta.get('nocion_matematica'),
+            'desempeno': meta.get('desempeno'),
+            'clave': meta.get('clave'),
         })
     return lista
+
+
+_RANGOS_FIJOS_SECUNDARIA = {
+    18: ((0, 5), (6, 10), (11, 16), (17, 18)),
+    42: ((0, 12), (13, 25), (26, 37), (38, 42)),
+    43: ((0, 12), (13, 25), (26, 38), (39, 43)),
+}
 
 
 def obtener_nivel_logro(adecuadas, total_preg, area, config_niveles, modalidad='EBA'):
     if total_preg <= 0:
         return 'PREVIO AL INICIO'
 
+    mod = parse_modalidad(modalidad)
+    if mod == 'EBR_SECUNDARIA' and total_preg in _RANGOS_FIJOS_SECUNDARIA:
+        r_prev, r_ini, r_proc, r_sat = _RANGOS_FIJOS_SECUNDARIA[total_preg]
+        if adecuadas >= r_sat[0]:
+            return 'SATISFACTORIO'
+        if adecuadas >= r_proc[0]:
+            return 'PROCESO'
+        if adecuadas >= r_ini[0]:
+            return 'INICIO'
+        return 'PREVIO AL INICIO'
+
     equiv10 = adecuadas if total_preg == 10 else (adecuadas * 10) // total_preg
 
-    if parse_modalidad(modalidad) in ('EBA', 'EBR_SECUNDARIA'):
+    if mod in ('EBA', 'EBR_SECUNDARIA'):
         if equiv10 >= 9:
             return 'SATISFACTORIO'
         if equiv10 >= 6:
@@ -661,7 +748,11 @@ def calcular_resumen_evaluacion(
     textos_resumen = (
         obtener_textos_eba(getattr(evaluacion, 'grado', 'PRIMERO'))
         if (mod == 'EBA' and evaluacion.area == 'lectura')
-        else (evaluacion.estructura_textos or [])
+        else (
+            obtener_textos_secundaria(getattr(evaluacion, 'grado', 'PRIMERO'))
+            if (mod == 'EBR_SECUNDARIA' and evaluacion.area == 'lectura')
+            else (evaluacion.estructura_textos or [])
+        )
     )
     if evaluacion.area == 'lectura' and textos_resumen:
         for t in textos_resumen:
@@ -722,7 +813,7 @@ def calcular_resumen_evaluacion(
     faciles = sorted(por_pregunta, key=lambda x: -x['porcentaje_logro'])[:3]
 
     return {
-        'cache_version': 5,
+        'cache_version': 6,
         'evaluacion_id': evaluacion.id,
         'total_estudiantes_registrados': n_est,
         'total_preguntas': total_preg,
@@ -781,7 +872,7 @@ def obtener_o_calcular_resumen(
 ):
     if (
         isinstance(evaluacion.resumen_cache, dict)
-        and evaluacion.resumen_cache.get('cache_version') == 5
+        and evaluacion.resumen_cache.get('cache_version') == 6
         and 'totales_globales' in evaluacion.resumen_cache
         and 'niveles' in evaluacion.resumen_cache
     ):

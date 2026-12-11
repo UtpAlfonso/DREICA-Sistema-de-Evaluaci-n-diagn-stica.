@@ -63,6 +63,65 @@ const JWT_SECRET =
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'ecre_db_v5.json');
 const UPLOAD_DIR = path.resolve(DATA_DIR, 'uploads_pdf');
+const CODIGOS_OFICIALES_FILE = path.resolve(
+  process.cwd(),
+  'src/data/codigosModularesOficiales.json'
+);
+
+interface InstitucionOficialEntry extends Institucion {
+  estado?: string;
+  forma_atencion?: string;
+}
+
+const CODIGOS_OFICIALES_LIST: InstitucionOficialEntry[] = fs.existsSync(
+  CODIGOS_OFICIALES_FILE
+)
+  ? (JSON.parse(
+      fs.readFileSync(CODIGOS_OFICIALES_FILE, 'utf-8')
+    ) as InstitucionOficialEntry[])
+  : [];
+
+const CODIGOS_OFICIALES_MAP = new Map<string, InstitucionOficialEntry>(
+  CODIGOS_OFICIALES_LIST.map((item) => [item.codigo_modular, item])
+);
+
+const INSTITUCIONES_SEED_CATALOGO: Institucion[] = (() => {
+  const mapa = new Map<string, Institucion>();
+  for (const inst of MOCK_INSTITUCIONES) {
+    mapa.set(inst.codigo_modular, { ...inst });
+  }
+  for (const item of CODIGOS_OFICIALES_LIST) {
+    if (
+      item.estado?.toLowerCase() === 'activo' &&
+      (item.modalidad === 'EBA' ||
+        item.modalidad === 'EBR_PRIMARIA' ||
+        item.modalidad === 'EBR_SECUNDARIA') &&
+      !(
+        item.modalidad === 'EBA' &&
+        (item.nivel_modalidad || '').toLowerCase().includes('secundaria de adultos')
+      )
+    ) {
+      mapa.set(item.codigo_modular, {
+        codigo_modular: item.codigo_modular,
+        nombre: item.nombre,
+        modalidad: item.modalidad,
+        nivel_modalidad: item.nivel_modalidad,
+        gestion: item.gestion,
+        tipo_ie: item.tipo_ie,
+        direccion: item.direccion || '',
+        departamento: item.departamento,
+        provincia: item.provincia,
+        distrito: item.distrito,
+        ugel: item.ugel,
+        centro_poblado: item.centro_poblado,
+        codigo_local: item.codigo_local,
+        estado: item.estado,
+        forma_atencion: item.forma_atencion,
+      });
+    }
+  }
+  return Array.from(mapa.values());
+})();
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
@@ -120,7 +179,7 @@ function createInitialDb(): DatabaseState {
       creado_en: u.creado_en,
       password_hash: hashPassword(u.password_demo),
     })),
-    instituciones: MOCK_INSTITUCIONES.map((i) => ({ ...i })),
+    instituciones: INSTITUCIONES_SEED_CATALOGO.map((i) => ({ ...i })),
     competencias: MOCK_COMPETENCIAS.map((c) => ({ ...c })),
     capacidades: MOCK_CAPACIDADES.map((cp) => ({ ...cp })),
     plantillaPreguntas: MOCK_PLANTILLA_PREGUNTAS.map((p) => ({ ...p })),
@@ -164,9 +223,11 @@ function loadDb(): DatabaseState {
       parsed.configNiveles = MOCK_CONFIG_NIVELES.map((c) => ({ ...c }));
     }
     parsed.instituciones = parsed.instituciones || [];
-    for (const instMock of MOCK_INSTITUCIONES) {
-      if (!parsed.instituciones.some((i) => i.codigo_modular === instMock.codigo_modular)) {
-        parsed.instituciones.push({ ...instMock });
+    const existingCodes = new Set(parsed.instituciones.map((i) => i.codigo_modular));
+    for (const instSeed of INSTITUCIONES_SEED_CATALOGO) {
+      if (!existingCodes.has(instSeed.codigo_modular)) {
+        parsed.instituciones.push({ ...instSeed });
+        existingCodes.add(instSeed.codigo_modular);
       }
     }
     parsed.usuarios = parsed.usuarios || [];
@@ -206,6 +267,18 @@ function loadDb(): DatabaseState {
       }
       if (mod !== 'EBR_SECUNDARIA') {
         return { ...ev, usa_parcial: true, mapa_preguntas: null };
+      }
+      if (ev.area === 'lectura' || ev.area === 'matematica') {
+        const esLectura = ev.area === 'lectura';
+        return {
+          ...ev,
+          usa_parcial: true,
+          num_preguntas: preguntasPorDefecto(ev.area, ev.grado, 'EBR_SECUNDARIA'),
+          estructura_textos: esLectura
+            ? generarEstructuraTextosDefault(3, null, 'EBR_SECUNDARIA', ev.grado)
+            : null,
+          mapa_preguntas: null,
+        };
       }
       const compValidas = filtrarCompetenciasPorModalidad(
         competenciasActuales,
@@ -513,37 +586,48 @@ async function startServer() {
         return;
       }
       if (!db.instituciones.some((i) => i.codigo_modular === codigoModular)) {
-        const nuevaIe = req.body?.institucion_nueva;
-        const nombreIe = String(nuevaIe?.nombre || '').trim().toUpperCase();
-        const depIe = String(nuevaIe?.departamento || '').trim().toUpperCase();
-        const provIe = String(nuevaIe?.provincia || '').trim().toUpperCase();
-        const distIe = String(nuevaIe?.distrito || '').trim().toUpperCase();
-        if (nombreIe.length < 3 || !depIe || !provIe || !distIe) {
-          res.status(400).json({
-            error:
-              'Código modular nuevo: complete Nombre de I.E., Departamento, Provincia y Distrito para registrarla.',
+        const oficial = CODIGOS_OFICIALES_MAP.get(codigoModular);
+        if (oficial) {
+          const modIe = parseModalidad(oficial.modalidad, modalidad);
+          db.instituciones.push({
+            ...oficial,
+            modalidad: modIe,
+            nivel_modalidad:
+              oficial.nivel_modalidad || MODALIDADES_CONFIG[modIe].nivelInstitucionLabel,
           });
-          return;
+        } else {
+          const nuevaIe = req.body?.institucion_nueva;
+          const nombreIe = String(nuevaIe?.nombre || '').trim().toUpperCase();
+          const depIe = String(nuevaIe?.departamento || '').trim().toUpperCase();
+          const provIe = String(nuevaIe?.provincia || '').trim().toUpperCase();
+          const distIe = String(nuevaIe?.distrito || '').trim().toUpperCase();
+          if (nombreIe.length < 3 || !depIe || !provIe || !distIe) {
+            res.status(400).json({
+              error:
+                'Código modular nuevo: complete Nombre de I.E., Departamento, Provincia y Distrito para registrarla.',
+            });
+            return;
+          }
+          const gestionIe = String(nuevaIe?.gestion || 'Pública - Sector Educación').trim();
+          const tipoIe: 'PÚBLICA' | 'PRIVADA' = gestionIe.toUpperCase().includes('PRIVAD')
+            ? 'PRIVADA'
+            : 'PÚBLICA';
+          db.instituciones.push({
+            codigo_modular: codigoModular,
+            nombre: nombreIe,
+            modalidad,
+            nivel_modalidad: MODALIDADES_CONFIG[modalidad].nivelInstitucionLabel,
+            gestion: gestionIe,
+            tipo_ie: tipoIe,
+            direccion: String(nuevaIe?.direccion || '').trim(),
+            departamento: depIe,
+            provincia: provIe,
+            distrito: distIe,
+            ugel: String(nuevaIe?.ugel || `UGEL ${provIe}`).trim().toUpperCase(),
+            centro_poblado: distIe,
+            codigo_local: '',
+          });
         }
-        const gestionIe = String(nuevaIe?.gestion || 'Pública - Sector Educación').trim();
-        const tipoIe: 'PÚBLICA' | 'PRIVADA' = gestionIe.toUpperCase().includes('PRIVAD')
-          ? 'PRIVADA'
-          : 'PÚBLICA';
-        db.instituciones.push({
-          codigo_modular: codigoModular,
-          nombre: nombreIe,
-          modalidad,
-          nivel_modalidad: MODALIDADES_CONFIG[modalidad].nivelInstitucionLabel,
-          gestion: gestionIe,
-          tipo_ie: tipoIe,
-          direccion: String(nuevaIe?.direccion || '').trim(),
-          departamento: depIe,
-          provincia: provIe,
-          distrito: distIe,
-          ugel: String(nuevaIe?.ugel || `UGEL ${provIe}`).trim().toUpperCase(),
-          centro_poblado: distIe,
-          codigo_local: '',
-        });
       }
     }
     if (rol === 'docente' && !areasRegistroPermitidas.includes(area as AreaUsuario)) {
@@ -611,12 +695,26 @@ async function startServer() {
       res.status(400).json({ error: 'El código modular debe tener 7 dígitos.' });
       return;
     }
+    const oficial = CODIGOS_OFICIALES_MAP.get(codigo);
     const inst = db.instituciones.find((i) => i.codigo_modular === codigo);
-    if (!inst) {
-      res.status(404).json({ error: 'Código no encontrado, contacte a la UGEL' });
+    if (inst) {
+      res.json({
+        ...inst,
+        ...(oficial
+          ? {
+              estado: oficial.estado || 'Activo',
+              forma_atencion: oficial.forma_atencion || '',
+              nivel_modalidad: oficial.nivel_modalidad || inst.nivel_modalidad,
+            }
+          : {}),
+      });
       return;
     }
-    res.json(inst);
+    if (oficial) {
+      res.json(oficial);
+      return;
+    }
+    res.status(404).json({ error: 'Código no encontrado, contacte a la UGEL' });
   });
 
   // ── CONFIGURACIÓN, COMPETENCIAS, CAPACIDADES Y PLANTILLAS ──────────────────
@@ -662,7 +760,7 @@ async function startServer() {
       if (item?.modalidad === 'EBR_SECUNDARIA') {
         res.status(400).json({
           error:
-            'En EBR Secundaria la asignación de preguntas a competencias y capacidades corresponde únicamente al docente en su matriz.',
+            'En EBR Secundaria, Lectura y Matemática usan la matriz oficial fija y Escritura permite asignación manual del docente.',
         });
         return;
       }
@@ -853,37 +951,48 @@ async function startServer() {
       return;
     }
     if (!instExistente) {
-      const nuevaIe = body.institucion_nueva;
-      const nombreIe = String(nuevaIe?.nombre || '').trim().toUpperCase();
-      const depIe = String(nuevaIe?.departamento || '').trim().toUpperCase();
-      const provIe = String(nuevaIe?.provincia || '').trim().toUpperCase();
-      const distIe = String(nuevaIe?.distrito || '').trim().toUpperCase();
-      if (nombreIe.length < 3 || !depIe || !provIe || !distIe) {
-        res.status(400).json({
-          error:
-            'I.E. nueva: complete Nombre de I.E., Departamento, Provincia y Distrito para registrarla.',
+      const oficial = CODIGOS_OFICIALES_MAP.get(codigoModular);
+      if (oficial) {
+        const modIe = parseModalidad(oficial.modalidad, modalidad);
+        db.instituciones.push({
+          ...oficial,
+          modalidad: modIe,
+          nivel_modalidad:
+            oficial.nivel_modalidad || MODALIDADES_CONFIG[modIe].nivelInstitucionLabel,
         });
-        return;
+      } else {
+        const nuevaIe = body.institucion_nueva;
+        const nombreIe = String(nuevaIe?.nombre || '').trim().toUpperCase();
+        const depIe = String(nuevaIe?.departamento || '').trim().toUpperCase();
+        const provIe = String(nuevaIe?.provincia || '').trim().toUpperCase();
+        const distIe = String(nuevaIe?.distrito || '').trim().toUpperCase();
+        if (nombreIe.length < 3 || !depIe || !provIe || !distIe) {
+          res.status(400).json({
+            error:
+              'I.E. nueva: complete Nombre de I.E., Departamento, Provincia y Distrito para registrarla.',
+          });
+          return;
+        }
+        const gestionIe = String(nuevaIe?.gestion || 'Pública - Sector Educación').trim();
+        const tipoIe: 'PÚBLICA' | 'PRIVADA' = gestionIe.toUpperCase().includes('PRIVAD')
+          ? 'PRIVADA'
+          : 'PÚBLICA';
+        db.instituciones.push({
+          codigo_modular: codigoModular,
+          nombre: nombreIe,
+          modalidad,
+          nivel_modalidad: MODALIDADES_CONFIG[modalidad].nivelInstitucionLabel,
+          gestion: gestionIe,
+          tipo_ie: tipoIe,
+          direccion: String(nuevaIe?.direccion || '').trim(),
+          departamento: depIe,
+          provincia: provIe,
+          distrito: distIe,
+          ugel: String(nuevaIe?.ugel || `UGEL ${provIe}`).trim().toUpperCase(),
+          centro_poblado: distIe,
+          codigo_local: '',
+        });
       }
-      const gestionIe = String(nuevaIe?.gestion || 'Pública - Sector Educación').trim();
-      const tipoIe: 'PÚBLICA' | 'PRIVADA' = gestionIe.toUpperCase().includes('PRIVAD')
-        ? 'PRIVADA'
-        : 'PÚBLICA';
-      db.instituciones.push({
-        codigo_modular: codigoModular,
-        nombre: nombreIe,
-        modalidad,
-        nivel_modalidad: MODALIDADES_CONFIG[modalidad].nivelInstitucionLabel,
-        gestion: gestionIe,
-        tipo_ie: tipoIe,
-        direccion: String(nuevaIe?.direccion || '').trim(),
-        departamento: depIe,
-        provincia: provIe,
-        distrito: distIe,
-        ugel: String(nuevaIe?.ugel || `UGEL ${provIe}`).trim().toUpperCase(),
-        centro_poblado: distIe,
-        codigo_local: '',
-      });
     }
     if (!seccion) {
       res.status(400).json({ error: 'Seleccione una sección.' });
@@ -909,22 +1018,26 @@ async function startServer() {
       area === 'lectura'
         ? modalidad === 'EBA'
           ? generarEstructuraTextosDefault(3, null, 'EBA', grado)
-          : body.estructura_textos ||
-            generarEstructuraTextosDefault(3, null, modalidad, grado)
+          : modalidad === 'EBR_SECUNDARIA'
+            ? generarEstructuraTextosDefault(3, null, 'EBR_SECUNDARIA', grado)
+            : body.estructura_textos ||
+              generarEstructuraTextosDefault(3, null, modalidad, grado)
         : null;
     const numPreguntas =
       modalidad === 'EBA'
         ? 10
-        : area === 'lectura' && estructuraTextos
-          ? estructuraTextos.reduce(
-              (s: number, t: { num_preguntas: number }) => s + Number(t.num_preguntas || 5),
-              0
-            )
-          : Number(body.num_preguntas || preguntasPorDefecto(area, grado, modalidad));
+        : modalidad === 'EBR_SECUNDARIA' && (area === 'lectura' || area === 'matematica')
+          ? preguntasPorDefecto(area, grado, 'EBR_SECUNDARIA')
+          : area === 'lectura' && estructuraTextos
+            ? estructuraTextos.reduce(
+                (s: number, t: { num_preguntas: number }) => s + Number(t.num_preguntas || 5),
+                0
+              )
+            : Number(body.num_preguntas || preguntasPorDefecto(area, grado, modalidad));
 
     const usaParcial = true;
     const mapaPreguntasFinal =
-      modalidad === 'EBR_SECUNDARIA'
+      modalidad === 'EBR_SECUNDARIA' && area === 'escritura'
         ? sanitizarMapaPreguntas(body.mapa_preguntas, modalidad, area)
         : null;
 
@@ -1060,6 +1173,15 @@ async function startServer() {
           ? generarEstructuraTextosDefault(3, null, 'EBA', ev.grado)
           : null;
       ev.num_preguntas = 10;
+    } else if (
+      modEv === 'EBR_SECUNDARIA' &&
+      (ev.area === 'lectura' || ev.area === 'matematica')
+    ) {
+      ev.estructura_textos =
+        ev.area === 'lectura'
+          ? generarEstructuraTextosDefault(3, null, 'EBR_SECUNDARIA', ev.grado)
+          : null;
+      ev.num_preguntas = preguntasPorDefecto(ev.area, ev.grado, 'EBR_SECUNDARIA');
     } else if (body.estructura_textos && ev.area === 'lectura') {
       ev.estructura_textos = body.estructura_textos;
       ev.num_preguntas = ev.estructura_textos!.reduce(
@@ -1070,7 +1192,11 @@ async function startServer() {
       ev.num_preguntas = Math.max(1, Math.min(60, Number(body.num_preguntas)));
     }
 
-    if (modEv !== 'EBR_SECUNDARIA') {
+    if (
+      modEv !== 'EBR_SECUNDARIA' ||
+      ev.area === 'lectura' ||
+      ev.area === 'matematica'
+    ) {
       ev.mapa_preguntas = null;
     } else if (body.mapa_preguntas !== undefined) {
       ev.mapa_preguntas = sanitizarMapaPreguntas(body.mapa_preguntas, modEv, ev.area);

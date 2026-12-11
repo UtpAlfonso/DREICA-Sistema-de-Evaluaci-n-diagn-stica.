@@ -4,8 +4,11 @@ import {
   COMPETENCIAS_MATEMATICA_SECUNDARIA,
   obtenerEspecificacionEba,
   obtenerEspecificacionPrimaria,
+  obtenerEspecificacionSecundariaLectura,
+  obtenerEspecificacionSecundariaMatematica,
   obtenerTextosEba,
   obtenerTextosPrimaria,
+  obtenerTextosSecundaria,
 } from '../data/cnebCurriculo';
 import {
   AREAS_POR_MODALIDAD,
@@ -48,10 +51,15 @@ export function preguntasPorDefecto(
     if (area === 'matematica' || area === 'lectura') return 10;
   }
   if (area === 'escritura') return 6;
-  if (area === 'lectura') return 16;
-  if (modalidad === 'EBR_SECUNDARIA' && (grado === 'CUARTO' || grado === 'QUINTO')) {
-    return 28;
+  if (modalidad === 'EBR_SECUNDARIA') {
+    if (area === 'lectura') {
+      return obtenerEspecificacionSecundariaLectura(grado).length || 18;
+    }
+    if (area === 'matematica') {
+      return obtenerEspecificacionSecundariaMatematica(grado).length || (grado === 'TERCERO' ? 43 : 42);
+    }
   }
+  if (area === 'lectura') return 18;
   return 20;
 }
 
@@ -96,7 +104,7 @@ export function filtrarCompetenciasPorModalidad(
     return [];
   }
 
-  // Competencias/capacidades aplican para EBR Secundaria (manual) y EBR Primaria (tablas oficiales)
+  // Competencias/capacidades aplican para EBR Secundaria y EBR Primaria
   if (modalidad !== 'EBR_SECUNDARIA' && modalidad !== 'EBR_PRIMARIA') {
     return [];
   }
@@ -111,8 +119,9 @@ export function filtrarCompetenciasPorModalidad(
 
 /**
  * Genera el listado ordenado de columnas de preguntas/criterios según modalidad, área y grado.
- * - En EBR Primaria: asigna automáticamente competencias (Matemática) y capacidades (Lectura) oficiales.
- * - En EBR Secundaria: usa únicamente las que asigna el docente manualmente en mapa_preguntas.
+ * - En EBA y EBR Primaria: asigna automáticamente sobre 10 ítems fijos.
+ * - En EBR Secundaria: Matemática (42/43 ítems) y Lectura (18 ítems en 3 textos) usan tabla oficial fija por grado;
+ *   Escritura permite asignar manualmente las 3 capacidades por criterio.
  */
 export function generarDefinicionPreguntas(
   evaluacion: Pick<
@@ -142,6 +151,14 @@ export function generarDefinicionPreguntas(
     modalidad === 'EBA'
       ? obtenerEspecificacionEba(evaluacion.grado, evaluacion.area)
       : [];
+  const specSecLectura =
+    modalidad === 'EBR_SECUNDARIA' && evaluacion.area === 'lectura'
+      ? obtenerEspecificacionSecundariaLectura(evaluacion.grado)
+      : [];
+  const specSecMat =
+    modalidad === 'EBR_SECUNDARIA' && evaluacion.area === 'matematica'
+      ? obtenerEspecificacionSecundariaMatematica(evaluacion.grado)
+      : [];
 
   const resolverMeta = (
     codigo: string,
@@ -150,6 +167,11 @@ export function generarDefinicionPreguntas(
     compId?: number;
     compNombre?: string;
     situacionTitulo?: string;
+    nocionMatematica?: string;
+    capacidadNombre?: string;
+    desempenoTexto?: string;
+    claveRespuesta?: string;
+    enunciado?: string;
   } => {
     if (modalidad === 'EBA') {
       const itemOficial = specEba[indiceGlobal1Based - 1];
@@ -173,6 +195,31 @@ export function generarDefinicionPreguntas(
     }
     if (modalidad !== 'EBR_SECUNDARIA') {
       return {};
+    }
+    if (evaluacion.area === 'lectura') {
+      const itemSec = specSecLectura[indiceGlobal1Based - 1];
+      if (!itemSec) return {};
+      const comp = compArea.find((c) => c.id === itemSec.competencia_id);
+      return {
+        compId: comp?.id ?? itemSec.competencia_id,
+        compNombre: comp?.nombre ?? itemSec.capacidad_nombre,
+        capacidadNombre: itemSec.capacidad_nombre,
+        enunciado: itemSec.enunciado,
+      };
+    }
+    if (evaluacion.area === 'matematica') {
+      const itemSec = specSecMat[indiceGlobal1Based - 1];
+      if (!itemSec) return {};
+      const comp = compArea.find((c) => c.id === itemSec.competencia_id);
+      return {
+        compId: comp?.id ?? itemSec.competencia_id,
+        compNombre: comp?.nombre ?? itemSec.competencia_nombre,
+        situacionTitulo: itemSec.situacion_titulo,
+        nocionMatematica: itemSec.nocion_matematica,
+        capacidadNombre: itemSec.capacidad_nombre,
+        desempenoTexto: itemSec.desempeno,
+        claveRespuesta: itemSec.clave,
+      };
     }
     const asignada = evaluacion.mapa_preguntas?.[codigo];
     if (!asignada) {
@@ -205,6 +252,8 @@ export function generarDefinicionPreguntas(
     const textos =
       modalidad === 'EBA'
         ? obtenerTextosEba(evaluacion.grado)
+        : modalidad === 'EBR_SECUNDARIA'
+        ? obtenerTextosSecundaria(evaluacion.grado)
         : evaluacion.estructura_textos && evaluacion.estructura_textos.length > 0
         ? evaluacion.estructura_textos
         : modalidad === 'EBR_PRIMARIA'
@@ -229,6 +278,8 @@ export function generarDefinicionPreguntas(
               : tituloBase,
             competencia_id: meta.compId,
             competencia_nombre: meta.compNombre,
+            capacidad_nombre: meta.capacidadNombre,
+            enunciado: meta.enunciado,
           });
         }
       }
@@ -239,6 +290,8 @@ export function generarDefinicionPreguntas(
   const total =
     modalidad === 'EBA'
       ? 10
+      : modalidad === 'EBR_SECUNDARIA' && evaluacion.area === 'matematica'
+      ? preguntasPorDefecto('matematica', evaluacion.grado, 'EBR_SECUNDARIA')
       : Math.max(
           1,
           evaluacion.num_preguntas ||
@@ -254,14 +307,18 @@ export function generarDefinicionPreguntas(
       texto_titulo: meta.situacionTitulo,
       competencia_id: meta.compId,
       competencia_nombre: meta.compNombre,
+      capacidad_nombre: meta.capacidadNombre,
+      situacion_titulo: meta.situacionTitulo,
+      nocion_matematica: meta.nocionMatematica,
+      desempeno_texto: meta.desempenoTexto,
+      clave_respuesta: meta.claveRespuesta,
     });
   }
   return lista;
 }
 
 /**
- * Conserva únicamente las asignaciones válidas ya guardadas manualmente por el docente en EBR Secundaria.
- * No realiza asignación automática de competencias ni capacidades.
+ * Conserva únicamente las asignaciones válidas ya guardadas manualmente por el docente en EBR Secundaria (Escritura).
  */
 export function construirMapaPreguntasDefecto(
   evaluacion: Pick<
@@ -301,6 +358,9 @@ export function generarEstructuraTextosDefault(
   if (modalidad === 'EBA') {
     return obtenerTextosEba(grado);
   }
+  if (modalidad === 'EBR_SECUNDARIA') {
+    return obtenerTextosSecundaria(grado);
+  }
   if (modalidad === 'EBR_PRIMARIA') {
     const oficiales = obtenerTextosPrimaria(grado);
     if (!existentes || existentes.length === 0) {
@@ -329,6 +389,15 @@ export function generarEstructuraTextosDefault(
   return resultado;
 }
 
+const RANGOS_FIJOS_SECUNDARIA: Record<
+  number,
+  { prevMax: number; iniMin: number; procMin: number; satMin: number }
+> = {
+  18: { prevMax: 5, iniMin: 6, procMin: 11, satMin: 17 },
+  42: { prevMax: 12, iniMin: 13, procMin: 26, satMin: 38 },
+  43: { prevMax: 12, iniMin: 13, procMin: 26, satMin: 39 },
+};
+
 export function calcularNivelLogro(
   adecuadas: number,
   totalPreguntas: number,
@@ -338,8 +407,16 @@ export function calcularNivelLogro(
 ): NivelLogroNombre {
   if (totalPreguntas <= 0) return 'PREVIO AL INICIO';
 
+  if (modalidad === 'EBR_SECUNDARIA' && RANGOS_FIJOS_SECUNDARIA[totalPreguntas]) {
+    const r = RANGOS_FIJOS_SECUNDARIA[totalPreguntas];
+    if (adecuadas >= r.satMin) return 'SATISFACTORIO';
+    if (adecuadas >= r.procMin) return 'PROCESO';
+    if (adecuadas >= r.iniMin) return 'INICIO';
+    return 'PREVIO AL INICIO';
+  }
+
   // Escala oficial por cantidad de respuestas correctas (base 10 ítems):
-  // 0-2 (1-2 ítems) -> PREVIO AL INICIO (en Secundaria: Antes del proceso)
+  // 0-2 -> PREVIO AL INICIO (en Secundaria: Antes del proceso)
   // 3-5 -> INICIO
   // 6-8 -> PROCESO
   // 9-10 -> SATISFACTORIO

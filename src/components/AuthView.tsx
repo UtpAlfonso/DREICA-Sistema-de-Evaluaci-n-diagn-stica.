@@ -201,7 +201,7 @@ const CREDENCIALES_POR_MODALIDAD: Record<ModalidadEducativa, CredencialDemoItem[
       rolLabel: 'Docente Matemática Secundaria',
       correo: 'vaparcana@sanluis.edu.pe',
       pass: 'Docente2026!',
-      detalle: 'Asigna manualmente 4 Competencias · 1.º a 5.º',
+      detalle: 'Matriz oficial (42/43 ítems) · 4 Competencias · 1.º a 5.º',
       destacado: false,
       icon: Calculator,
     },
@@ -282,6 +282,40 @@ export const AuthView: React.FC<AuthViewProps> = ({
         : AREAS_POR_MODALIDAD[modalidad][0]
     );
   }, [modalidad]);
+
+  useEffect(() => {
+    if (modo !== 'registro' || rolRegistro === 'ugel') return;
+    const limpio = codigoModular.replace(/\D/g, '');
+    if (limpio.length !== 7) {
+      setInstEncontrada(null);
+      setEsNuevaIe(false);
+      return;
+    }
+
+    let cancelado = false;
+    setBuscandoCodigo(true);
+    api
+      .buscarInstitucion(limpio)
+      .then((inst) => {
+        if (!cancelado) {
+          setInstEncontrada(inst);
+          setEsNuevaIe(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelado) {
+          setInstEncontrada(null);
+          setEsNuevaIe(true);
+        }
+      })
+      .finally(() => {
+        if (!cancelado) setBuscandoCodigo(false);
+      });
+
+    return () => {
+      cancelado = true;
+    };
+  }, [codigoModular, modo, rolRegistro]);
 
   const verificarCodigoModularManual = async () => {
     setError(null);
@@ -865,15 +899,47 @@ export const AuthView: React.FC<AuthViewProps> = ({
                             </button>
                           </div>
                           {instEncontrada && (
-                            <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-emerald-800">
-                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                              <span>
-                                {instEncontrada.nombre} · {instEncontrada.departamento} /{' '}
-                                {instEncontrada.provincia} / {instEncontrada.distrito}
-                              </span>
-                            </p>
+                            <div className="mt-2 rounded-lg border border-emerald-200 bg-emerald-50/90 px-3 py-2 text-xs text-emerald-950 space-y-1">
+                              <div className="flex items-center gap-1.5 font-bold text-emerald-900">
+                                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
+                                <span>{instEncontrada.nombre}</span>
+                              </div>
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-emerald-900">
+                                <span>
+                                  <strong>Nivel/Modalidad:</strong> {instEncontrada.nivel_modalidad}
+                                </span>
+                                <span aria-hidden="true">·</span>
+                                <span>
+                                  <strong>UGEL:</strong> {instEncontrada.ugel}
+                                </span>
+                                <span aria-hidden="true">·</span>
+                                <span>
+                                  {instEncontrada.departamento} / {instEncontrada.provincia} /{' '}
+                                  {instEncontrada.distrito}
+                                </span>
+                              </div>
+                              <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-slate-600">
+                                <span>
+                                  <strong>Gestión:</strong> {instEncontrada.gestion}
+                                </span>
+                                {instEncontrada.estado && (
+                                  <>
+                                    <span aria-hidden="true">·</span>
+                                    <span
+                                      className={
+                                        instEncontrada.estado.toLowerCase() === 'inactivo'
+                                          ? 'font-semibold text-amber-700'
+                                          : 'font-semibold text-emerald-700'
+                                      }
+                                    >
+                                      Estado oficial: {instEncontrada.estado}
+                                    </span>
+                                  </>
+                                )}
+                              </div>
+                            </div>
                           )}
-                          {!instEncontrada && (
+                          {!instEncontrada && !buscandoCodigo && (
                             <button
                               type="button"
                               onClick={() => setEsNuevaIe((v) => !v)}

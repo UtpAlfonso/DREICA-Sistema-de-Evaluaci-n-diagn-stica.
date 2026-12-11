@@ -142,7 +142,7 @@ export const FichaWizardModal: React.FC<FichaWizardModalProps> = ({
       setArea(fichaEditar.area);
       setObservacion(fichaEditar.observacion || '');
     } else {
-      setCodigoModular(codigoModularUsuario || codigosCatalogo[0] || '');
+      setCodigoModular(codigoModularUsuario || '');
       setInstitucionEncontrada(null);
       setGrado(cfgModalidad.gradoDefecto);
       setSeccion('A');
@@ -473,11 +473,24 @@ export const FichaWizardModal: React.FC<FichaWizardModalProps> = ({
 
                   {institucionEncontrada && !buscandoIe && (
                     <>
-                      <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-medium text-emerald-900">
-                        <Check className="h-4 w-4 text-emerald-700 shrink-0" />
-                        <span>
-                          I.E. encontrada en el sistema: datos autocompletados automáticamente.
-                        </span>
+                      <div className="flex items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-medium text-emerald-900">
+                        <div className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-emerald-700 shrink-0" />
+                          <span>
+                            I.E. identificada en el padrón oficial: datos cargados automáticamente.
+                          </span>
+                        </div>
+                        {institucionEncontrada.estado && (
+                          <span
+                            className={`font-semibold ${
+                              institucionEncontrada.estado.toLowerCase() === 'inactivo'
+                                ? 'text-amber-700'
+                                : 'text-emerald-800'
+                            }`}
+                          >
+                            {institucionEncontrada.estado}
+                          </span>
+                        )}
                       </div>
 
                       <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2">
@@ -489,6 +502,28 @@ export const FichaWizardModal: React.FC<FichaWizardModalProps> = ({
                             type="text"
                             readOnly
                             value={institucionEncontrada.nombre}
+                            className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-800"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium text-slate-500">
+                            Nivel / Modalidad oficial
+                          </label>
+                          <input
+                            type="text"
+                            readOnly
+                            value={institucionEncontrada.nivel_modalidad}
+                            className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium text-slate-500">
+                            Gestión / Tipo
+                          </label>
+                          <input
+                            type="text"
+                            readOnly
+                            value={institucionEncontrada.gestion || institucionEncontrada.tipo_ie}
                             className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-800"
                           />
                         </div>
@@ -526,17 +561,6 @@ export const FichaWizardModal: React.FC<FichaWizardModalProps> = ({
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-medium text-slate-500">
-                            Tipo de I.E.
-                          </label>
-                          <input
-                            type="text"
-                            readOnly
-                            value={institucionEncontrada.tipo_ie}
-                            className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-800"
-                          />
-                        </div>
-                        <div className="sm:col-span-2">
                           <label className="block text-xs font-medium text-slate-500">
                             UGEL
                           </label>

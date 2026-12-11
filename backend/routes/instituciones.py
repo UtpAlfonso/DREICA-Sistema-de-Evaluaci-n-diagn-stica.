@@ -2,7 +2,7 @@ from flask import Blueprint, jsonify, request
 from flask_jwt_extended import get_jwt, jwt_required
 from extensions import db
 from models import Institucion
-from utils_resumen import MODALIDADES_LISTA, cache_get
+from utils_resumen import MODALIDADES_LISTA, buscar_institucion_oficial, cache_get
 
 inst_bp = Blueprint('instituciones', __name__)
 
@@ -73,7 +73,18 @@ def obtener_institucion(codigo):
     if len(limpio) != 7 or not limpio.isdigit():
         return jsonify({'error': 'El código modular debe tener 7 dígitos.'}), 400
 
+    oficial = buscar_institucion_oficial(limpio)
     inst = db.session.get(Institucion, limpio)
-    if not inst:
-        return jsonify({'error': 'Código no encontrado, contacte a la UGEL'}), 404
-    return jsonify(inst.to_dict()), 200
+    if inst:
+        data = inst.to_dict()
+        if oficial:
+            data['estado'] = oficial.get('estado') or 'Activo'
+            data['forma_atencion'] = oficial.get('forma_atencion') or ''
+            if oficial.get('nivel_modalidad'):
+                data['nivel_modalidad'] = oficial['nivel_modalidad']
+        return jsonify(data), 200
+
+    if oficial:
+        return jsonify(oficial), 200
+
+    return jsonify({'error': 'Código no encontrado, contacte a la UGEL'}), 404

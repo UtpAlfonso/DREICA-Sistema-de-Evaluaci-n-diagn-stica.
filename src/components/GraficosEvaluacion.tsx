@@ -676,7 +676,9 @@ export const GraficosEvaluacion: React.FC<GraficosEvaluacionProps> = ({
                   ? `Proporción consolidada según tabla de especificaciones oficial (${evaluacion.grado} · 10 ítems)`
                   : modEv === 'EBA'
                   ? `Proporción consolidada según matriz oficial EBA (${evaluacion.grado} · 10 ítems fijos)`
-                  : 'Proporción consolidada de respuestas según asignación manual del docente'}
+                  : evaluacion.area === 'escritura'
+                  ? 'Proporción consolidada de criterios según asignación manual del docente'
+                  : `Proporción consolidada según matriz oficial EBR Secundaria (${evaluacion.grado})`}
               </p>
             </div>
             <button
@@ -691,9 +693,14 @@ export const GraficosEvaluacion: React.FC<GraficosEvaluacionProps> = ({
 
           {resumen.por_competencia.every((c) => c.total === 0) ? (
             <div className="rounded-lg border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs text-amber-900">
-              Aún no hay preguntas o criterios asignados manualmente. Use el botón{' '}
-              <strong>Asignar {evaluacion.area === 'matematica' ? 'competencias' : 'capacidades'}</strong>{' '}
-              en la matriz de respuestas para visualizar este desglose.
+              {evaluacion.area === 'escritura' ? (
+                <>
+                  Aún no hay criterios asignados manualmente. Use el botón{' '}
+                  <strong>Asignar capacidades</strong> en la matriz de respuestas para visualizar este desglose.
+                </>
+              ) : (
+                'Aún no hay respuestas registradas en la matriz para consolidar este desglose.'
+              )}
             </div>
           ) : (
             <div className="h-60">

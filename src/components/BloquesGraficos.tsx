@@ -724,7 +724,9 @@ export const BloquesGraficos: React.FC<BloquesGraficosProps> = ({
                 ? 'Consolidado según tablas oficiales de EBR Primaria (10 ítems)'
                 : modalidad === 'EBA'
                 ? 'Consolidado según matriz oficial EBA Ciclo Avanzado (10 ítems fijos)'
-                : 'Consolidado según asignación manual de cada docente en EBR Secundaria'}
+                : areaC === 'escritura'
+                ? 'Consolidado según asignación manual de criterios de Escritura (EBR Secundaria)'
+                : 'Consolidado según matrices oficiales fijas de EBR Secundaria (1.º a 5.º)'}
             </span>
           </div>
 

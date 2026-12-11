@@ -116,8 +116,8 @@ def actualizar_plantilla_preguntas():
         if item.get('modalidad') == 'EBR_SECUNDARIA':
             return jsonify({
                 'error': (
-                    'En EBR Secundaria la asignación de preguntas a competencias y capacidades '
-                    'corresponde únicamente al docente en su matriz.'
+                    'En EBR Secundaria, Lectura y Matemática usan matriz oficial fija por grado, '
+                    'y Escritura se asigna por criterios en la matriz del docente.'
                 )
             }), 400
         reg = db.session.get(PlantillaPregunta, item.get('id'))

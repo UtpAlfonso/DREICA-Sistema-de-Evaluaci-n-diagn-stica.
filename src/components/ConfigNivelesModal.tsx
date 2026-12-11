@@ -4,7 +4,8 @@ import {
   AreaEvaluacion,
   ConfigNivel,
   ModalidadEducativa,
-  PARAMETROS_NIVEL_SECUNDARIA,
+  PARAMETROS_NIVEL_EBA,
+  PARAMETROS_NIVEL_SECUNDARIA_POR_PRUEBA,
 } from '../types/ecre';
 
 interface ConfigNivelesModalProps {
@@ -51,7 +52,9 @@ export const ConfigNivelesModal: React.FC<ConfigNivelesModalProps> = ({
   onClose,
 }) => {
   const esSecundariaDefinitivo = modalidad === 'EBR_SECUNDARIA';
-  const bloquearEdicion = soloLectura || esSecundariaDefinitivo;
+  const esEbaDefinitivo = modalidad === 'EBA';
+  const esParametroFijo = esSecundariaDefinitivo || esEbaDefinitivo;
+  const bloquearEdicion = soloLectura || esParametroFijo;
   const [areaTab, setAreaTab] = useState<AreaEvaluacion>(areaInicial);
   const [draft, setDraft] = useState<ConfigNivel[]>([]);
   const [guardando, setGuardando] = useState(false);
@@ -142,12 +145,16 @@ export const ConfigNivelesModal: React.FC<ConfigNivelesModalProps> = ({
           <div className="flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-950">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
             <span>
-              {esSecundariaDefinitivo ? (
+              {esEbaDefinitivo ? (
                 <>
-                  <strong>Parámetros definitivos predeterminados · EBR Secundaria:</strong>{' '}
-                  Los niveles se determinan por cantidad de respuestas correctas (no por porcentaje):
-                  1–2 (0–2) Antes del proceso / Previo al inicio, 3–5 Inicio, 6–8 Proceso y 9–10 Satisfactorio
-                  (proporcional si la prueba tiene otra cantidad de ítems).
+                  <strong>Parámetros fijos permanentes · EBA Ciclo Avanzado (Comunicación y Matemática · 10 ítems):</strong>{' '}
+                  Los niveles de logro quedan asignados de forma fija según la cantidad de respuestas correctas sobre 10 preguntas:
+                  0–2 (1–2) Previo al inicio, 3–5 En inicio, 6–8 En proceso y 9–10 Satisfactorio.
+                </>
+              ) : esSecundariaDefinitivo ? (
+                <>
+                  <strong>Parámetros fijos permanentes · EBR Secundaria:</strong>{' '}
+                  Los niveles de logro (Antes del proceso, Inicio, Proceso y Satisfactorio) quedan definidos automáticamente según la cantidad exacta de respuestas correctas de cada prueba oficial: 18 ítems en Comunicación Lectura, 42 ítems en Matemática (1.º, 2.º, 4.º y 5.º) y 43 ítems en Matemática (3.º). En Escritura se ajusta proporcionalmente a los criterios evaluados.
                 </>
               ) : (
                 <>
@@ -159,7 +166,7 @@ export const ConfigNivelesModal: React.FC<ConfigNivelesModalProps> = ({
             </span>
           </div>
 
-          {!esSecundariaDefinitivo && (
+          {!esParametroFijo && (
             <div className="flex items-center gap-1 rounded-lg bg-emerald-50/80 p-1">
               <button
                 type="button"
@@ -206,16 +213,18 @@ export const ConfigNivelesModal: React.FC<ConfigNivelesModalProps> = ({
           )}
 
           <div className="overflow-hidden rounded-lg border border-slate-200">
-            {esSecundariaDefinitivo ? (
+            {esEbaDefinitivo ? (
               <table className="w-full text-sm">
                 <thead className="bg-slate-50 text-xs font-semibold text-slate-700">
                   <tr>
                     <th className="px-4 py-2.5 text-left">Nivel de logro</th>
-                    <th className="px-4 py-2.5 text-center">Respuestas correctas</th>
+                    <th className="px-4 py-2.5 text-center">
+                      Respuestas correctas (10 ítems · Com. y Mat.)
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
-                  {PARAMETROS_NIVEL_SECUNDARIA.map((p) => (
+                  {PARAMETROS_NIVEL_EBA.map((p) => (
                     <tr key={p.nivel}>
                       <td className="px-4 py-2.5 font-semibold text-slate-800">
                         {p.etiqueta}
@@ -227,6 +236,38 @@ export const ConfigNivelesModal: React.FC<ConfigNivelesModalProps> = ({
                   ))}
                 </tbody>
               </table>
+            ) : esSecundariaDefinitivo ? (
+              <div className="max-h-[340px] divide-y divide-slate-200 overflow-y-auto">
+                {PARAMETROS_NIVEL_SECUNDARIA_POR_PRUEBA.map((tabla) => (
+                  <div key={tabla.id}>
+                    <div className="bg-emerald-50/75 px-4 py-2 text-xs font-bold text-emerald-950">
+                      {tabla.titulo}
+                    </div>
+                    <table className="w-full text-xs sm:text-sm">
+                      <thead className="bg-slate-50 text-[11px] font-semibold text-slate-700">
+                        <tr>
+                          <th className="px-4 py-1.5 text-left">Nivel de logro</th>
+                          <th className="px-4 py-1.5 text-center">
+                            Respuestas correctas
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200">
+                        {tabla.rangos.map((p) => (
+                          <tr key={`${tabla.id}-${p.nivel}`}>
+                            <td className="px-4 py-2 font-semibold text-slate-800">
+                              {p.etiqueta}
+                            </td>
+                            <td className="px-4 py-2 text-center font-mono text-xs font-semibold text-emerald-900">
+                              {p.itemsEtiqueta}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ))}
+              </div>
             ) : (
               <table className="w-full text-sm">
                 <thead className="bg-slate-50 text-xs font-semibold text-slate-700">

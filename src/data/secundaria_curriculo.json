@@ -1,0 +1,3342 @@
+{
+  "lectura": {
+    "PRIMERO": {
+      "textos": [
+        {
+          "texto_num": 1,
+          "titulo": "Texto 1: Los tres hermanos, Jacob y Wilhelm Grimm",
+          "num_preguntas": 6
+        },
+        {
+          "texto_num": 2,
+          "titulo": "Texto 2: ¿Qué hacer ante una inundación? (Guía de recomendaciones / Afiche)",
+          "num_preguntas": 6
+        },
+        {
+          "texto_num": 3,
+          "titulo": "Texto 3: Cartas sobre implementar el taller de comunicación oral en la escuela",
+          "num_preguntas": 6
+        }
+      ],
+      "preguntas": [
+        {
+          "codigo": "T1-P1",
+          "texto_num": 1,
+          "pregunta_num": 1,
+          "texto_titulo": "Los tres hermanos, Jacob y Wilhelm Grimm",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Al inicio del cuento, ¿por qué el padre no sabía a cuál de sus tres hijos dejarle la casa en herencia?"
+        },
+        {
+          "codigo": "T1-P2",
+          "texto_num": 1,
+          "pregunta_num": 2,
+          "texto_titulo": "Los tres hermanos, Jacob y Wilhelm Grimm",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "Al inicio del cuento, el padre envía a sus hijos a recorrer el mundo y aprender un oficio. ¿Para qué se incluye este hecho en la historia?"
+        },
+        {
+          "codigo": "T1-P3",
+          "texto_num": 1,
+          "pregunta_num": 3,
+          "texto_titulo": "Los tres hermanos, Jacob y Wilhelm Grimm",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "Un estudiante opinó: \"Competir por la casa no dañó el cariño entre los hermanos\". ¿Qué hecho del cuento apoya esta opinión?"
+        },
+        {
+          "codigo": "T1-P4",
+          "texto_num": 1,
+          "pregunta_num": 4,
+          "texto_titulo": "Los tres hermanos, Jacob y Wilhelm Grimm",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "¿Qué ocurre inmediatamente después de que el segundo hermano (el barbero) enjabona y afeita a la liebre a toda velocidad?"
+        },
+        {
+          "codigo": "T1-P5",
+          "texto_num": 1,
+          "pregunta_num": 5,
+          "texto_titulo": "Los tres hermanos, Jacob y Wilhelm Grimm",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "El herrador trabajaba para el rey y creía que la casa sería para él. El barbero atendía a grandes señores y también pensaba que la heredaría. ¿Cómo se sentían estos hermanos antes de demostrar sus habilidades ante su padre?"
+        },
+        {
+          "codigo": "T1-P6",
+          "texto_num": 1,
+          "pregunta_num": 6,
+          "texto_titulo": "Los tres hermanos, Jacob y Wilhelm Grimm",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "Cuando los hermanos buscaban cómo demostrar sus habilidades, apareció una liebre y el barbero exclamó: \"¡Como caída del cielo!\". ¿Qué quiso decir con esta expresión?"
+        },
+        {
+          "codigo": "T2-P1",
+          "texto_num": 2,
+          "pregunta_num": 1,
+          "texto_titulo": "¿Qué hacer ante una inundación? (Guía de recomendaciones / Afiche)",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según el afiche, ¿qué se recomienda hacer con la velocidad al conducir durante una inundación?"
+        },
+        {
+          "codigo": "T2-P2",
+          "texto_num": 2,
+          "pregunta_num": 2,
+          "texto_titulo": "¿Qué hacer ante una inundación? (Guía de recomendaciones / Afiche)",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Qué título expresa mejor el contenido de todo el afiche?"
+        },
+        {
+          "codigo": "T2-P3",
+          "texto_num": 2,
+          "pregunta_num": 3,
+          "texto_titulo": "¿Qué hacer ante una inundación? (Guía de recomendaciones / Afiche)",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según el afiche, ¿qué debe hacer una persona después de que su vehículo queda atrapado en el agua?"
+        },
+        {
+          "codigo": "T2-P4",
+          "texto_num": 2,
+          "pregunta_num": 4,
+          "texto_titulo": "¿Qué hacer ante una inundación? (Guía de recomendaciones / Afiche)",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "Durante una inundación, Ricardo, un estudiante de secundaria, está en una biblioteca y observa que el agua empieza a entrar al primer piso. A partir de las recomendaciones del afiche, ¿qué debería hacer?"
+        },
+        {
+          "codigo": "T2-P5",
+          "texto_num": 2,
+          "pregunta_num": 5,
+          "texto_titulo": "¿Qué hacer ante una inundación? (Guía de recomendaciones / Afiche)",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Para qué fue elaborado principalmente este afiche?"
+        },
+        {
+          "codigo": "T2-P6",
+          "texto_num": 2,
+          "pregunta_num": 6,
+          "texto_titulo": "¿Qué hacer ante una inundación? (Guía de recomendaciones / Afiche)",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "¿Para qué se incluye la sección \"Si vas en automóvil\" en el afiche?"
+        },
+        {
+          "codigo": "T3-P1",
+          "texto_num": 3,
+          "pregunta_num": 1,
+          "texto_titulo": "Cartas sobre implementar el taller de comunicación oral en la escuela",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según las dos cartas, ¿qué beneficios tendría el taller de comunicación oral para los estudiantes?"
+        },
+        {
+          "codigo": "T3-P2",
+          "texto_num": 3,
+          "pregunta_num": 2,
+          "texto_titulo": "Cartas sobre implementar el taller de comunicación oral en la escuela",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿En qué coinciden las opiniones de Antonella Medina y Román Villanueva sobre el taller de comunicación oral?"
+        },
+        {
+          "codigo": "T3-P3",
+          "texto_num": 3,
+          "pregunta_num": 3,
+          "texto_titulo": "Cartas sobre implementar el taller de comunicación oral en la escuela",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "¿Qué afirma Román Villanueva sobre el taller de comunicación oral en su carta?"
+        },
+        {
+          "codigo": "T3-P4",
+          "texto_num": 3,
+          "pregunta_num": 4,
+          "texto_titulo": "Cartas sobre implementar el taller de comunicación oral en la escuela",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "¿Por qué resulta útil presentar juntas las dos cartas?"
+        },
+        {
+          "codigo": "T3-P5",
+          "texto_num": 3,
+          "pregunta_num": 5,
+          "texto_titulo": "Cartas sobre implementar el taller de comunicación oral en la escuela",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Para qué fueron escritas principalmente estas cartas?"
+        },
+        {
+          "codigo": "T3-P6",
+          "texto_num": 3,
+          "pregunta_num": 6,
+          "texto_titulo": "Cartas sobre implementar el taller de comunicación oral en la escuela",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "Después de leer las cartas, Lucía comentó: \"Creo que el taller nos ayudaría cuando tengamos opiniones diferentes en clase: podríamos explicar por qué pensamos así sin tratar mal a los demás\". ¿Qué idea de las cartas apoya mejor su opinión?"
+        }
+      ]
+    },
+    "SEGUNDO": {
+      "textos": [
+        {
+          "texto_num": 1,
+          "titulo": "Texto 1: Fósiles de 494 millones de años revelan un antiguo mar en Puno",
+          "num_preguntas": 6
+        },
+        {
+          "texto_num": 2,
+          "titulo": "Texto 2: Propuesta para crear un biohuerto escolar / Propuesta para organizar la Semana de la Sostenibilidad",
+          "num_preguntas": 6
+        },
+        {
+          "texto_num": 3,
+          "titulo": "Texto 3: ¿Cómo actuar ante un golpe de calor?",
+          "num_preguntas": 6
+        }
+      ],
+      "preguntas": [
+        {
+          "codigo": "T1-P1",
+          "texto_num": 1,
+          "pregunta_num": 1,
+          "texto_titulo": "Fósiles de 494 millones de años revelan un antiguo mar en Puno",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "En el texto, ¿qué significa la expresión \"huellas de un mar antiguo\"?"
+        },
+        {
+          "codigo": "T1-P2",
+          "texto_num": 1,
+          "pregunta_num": 2,
+          "texto_titulo": "Fósiles de 494 millones de años revelan un antiguo mar en Puno",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "¿Cuál de las siguientes expresiones es una opinión y no un hecho?"
+        },
+        {
+          "codigo": "T1-P3",
+          "texto_num": 1,
+          "pregunta_num": 3,
+          "texto_titulo": "Fósiles de 494 millones de años revelan un antiguo mar en Puno",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "De acuerdo con el texto, ¿cuál no es una característica de los restos fósiles hallados?"
+        },
+        {
+          "codigo": "T1-P4",
+          "texto_num": 1,
+          "pregunta_num": 4,
+          "texto_titulo": "Fósiles de 494 millones de años revelan un antiguo mar en Puno",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Para qué se ha escrito el texto?"
+        },
+        {
+          "codigo": "T1-P5",
+          "texto_num": 1,
+          "pregunta_num": 5,
+          "texto_titulo": "Fósiles de 494 millones de años revelan un antiguo mar en Puno",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "¿Para qué el autor ha incluido la sección \"Tarea pendiente\" en el texto?"
+        },
+        {
+          "codigo": "T1-P6",
+          "texto_num": 1,
+          "pregunta_num": 6,
+          "texto_titulo": "Fósiles de 494 millones de años revelan un antiguo mar en Puno",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "Vuelve a leer esta parte del texto: \"Este importante hallazgo no solo enriquece la historia geológica del país, sino que también muestra la urgencia de proteger nuestros yacimientos paleontológicos\". Dentro del siguiente enunciado, el autor utilizó letra en negrita en un fragmento: ¿Para qué crees que lo hizo?"
+        },
+        {
+          "codigo": "T2-P1",
+          "texto_num": 2,
+          "pregunta_num": 1,
+          "texto_titulo": "Propuesta para crear un biohuerto escolar / Propuesta para organizar la Semana de la Sostenibilidad",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Cuál de las siguientes ideas sobre el interés de la comunidad escolar se menciona en ambas cartas?"
+        },
+        {
+          "codigo": "T2-P2",
+          "texto_num": 2,
+          "pregunta_num": 2,
+          "texto_titulo": "Propuesta para crear un biohuerto escolar / Propuesta para organizar la Semana de la Sostenibilidad",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "¿Qué situación motivó principalmente a Elena a escribir una carta a la directora?"
+        },
+        {
+          "codigo": "T2-P3",
+          "texto_num": 2,
+          "pregunta_num": 3,
+          "texto_titulo": "Propuesta para crear un biohuerto escolar / Propuesta para organizar la Semana de la Sostenibilidad",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "Lee la siguiente parte de la carta de Elena: \"Me entusiasma la posibilidad de que los estudiantes cultiven sus propias plantas y compartan lo aprendido, fortaleciendo así su compromiso con el cuidado del ambiente\". ¿Qué emoción expresa Elena?"
+        },
+        {
+          "codigo": "T2-P4",
+          "texto_num": 2,
+          "pregunta_num": 4,
+          "texto_titulo": "Propuesta para crear un biohuerto escolar / Propuesta para organizar la Semana de la Sostenibilidad",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Para qué se presentan estas dos cartas dirigidas a la directora del colegio San Luis?"
+        },
+        {
+          "codigo": "T2-P5",
+          "texto_num": 2,
+          "pregunta_num": 5,
+          "texto_titulo": "Propuesta para crear un biohuerto escolar / Propuesta para organizar la Semana de la Sostenibilidad",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "Germán, un estudiante del colegio San Luis, expresa lo siguiente: \"Creo que nuestra escuela debería organizar una actividad en la que aprendamos, mediante experiencias directas, cómo cuidar la naturaleza y producir lo que necesitamos sin agotar los recursos ni dañar el ambiente\". ¿Qué idea de Wilson apoya de manera más directa la opinión de Germán?"
+        },
+        {
+          "codigo": "T2-P6",
+          "texto_num": 2,
+          "pregunta_num": 6,
+          "texto_titulo": "Propuesta para crear un biohuerto escolar / Propuesta para organizar la Semana de la Sostenibilidad",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "A partir de los argumentos de Wilson, ¿por qué trabajar en equipo durante la Semana de la Sostenibilidad podría mejorar la convivencia escolar?"
+        },
+        {
+          "codigo": "T3-P1",
+          "texto_num": 3,
+          "pregunta_num": 1,
+          "texto_titulo": "¿Cómo actuar ante un golpe de calor?",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según el texto, ¿en qué caso se debe retirar o aflojar la ropa de la persona afectada?"
+        },
+        {
+          "codigo": "T3-P2",
+          "texto_num": 3,
+          "pregunta_num": 2,
+          "texto_titulo": "¿Cómo actuar ante un golpe de calor?",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según el texto, ¿por qué es importante colocar compresas frías en zonas clave?"
+        },
+        {
+          "codigo": "T3-P3",
+          "texto_num": 3,
+          "pregunta_num": 3,
+          "texto_titulo": "¿Cómo actuar ante un golpe de calor?",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Para qué ha sido escrito principalmente el texto?"
+        },
+        {
+          "codigo": "T3-P4",
+          "texto_num": 3,
+          "pregunta_num": 4,
+          "texto_titulo": "¿Cómo actuar ante un golpe de calor?",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según el texto, ¿cuál de las siguientes alternativas es una acción que debemos evitar al actuar frente a un golpe de calor?"
+        },
+        {
+          "codigo": "T3-P5",
+          "texto_num": 3,
+          "pregunta_num": 5,
+          "texto_titulo": "¿Cómo actuar ante un golpe de calor?",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "Lee el siguiente texto [sobre Lucía, su compañera y su profesora ante un posible golpe de calor]. Al llegar, el personal médico señaló que Lucía y su profesora habían actuado adecuadamente. ¿Por qué afirmaron eso?"
+        },
+        {
+          "codigo": "T3-P6",
+          "texto_num": 3,
+          "pregunta_num": 6,
+          "texto_titulo": "¿Cómo actuar ante un golpe de calor?",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "Lee la oración con la que termina el texto: \"Saber cómo actuar ante un golpe de calor de manera responsable y diligente es necesario para evitar posibles complicaciones futuras para la persona afectada\". ¿Qué función cumple esta oración al final del texto?"
+        }
+      ]
+    },
+    "TERCERO": {
+      "textos": [
+        {
+          "texto_num": 1,
+          "titulo": "Texto 1: Discusión sobre el trabajo en grupo (Irma Guevara / María Fernández)",
+          "num_preguntas": 6
+        },
+        {
+          "texto_num": 2,
+          "titulo": "Texto 2: Mario Gilvonio, el genio de la UNI que hace historia",
+          "num_preguntas": 6
+        },
+        {
+          "texto_num": 3,
+          "titulo": "Texto 3: El uso de las redes sociales en los adolescentes en América Latina",
+          "num_preguntas": 6
+        }
+      ],
+      "preguntas": [
+        {
+          "codigo": "T1-P1",
+          "texto_num": 1,
+          "pregunta_num": 1,
+          "texto_titulo": "Discusión sobre el trabajo en grupo (Irma Guevara / María Fernández)",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según Irma Guevara, ¿para quién puede ser una ventaja el trabajo en grupo?"
+        },
+        {
+          "codigo": "T1-P2",
+          "texto_num": 1,
+          "pregunta_num": 2,
+          "texto_titulo": "Discusión sobre el trabajo en grupo (Irma Guevara / María Fernández)",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "¿Cuál de las siguientes ideas NO expresa la opinión de María Fernández?"
+        },
+        {
+          "codigo": "T1-P3",
+          "texto_num": 1,
+          "pregunta_num": 3,
+          "texto_titulo": "Discusión sobre el trabajo en grupo (Irma Guevara / María Fernández)",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "En el texto de María Fernández, ¿a qué se refiere el enunciado \"¡Se puede estar en desacuerdo con las ideas, no con las personas!\"?"
+        },
+        {
+          "codigo": "T1-P4",
+          "texto_num": 1,
+          "pregunta_num": 4,
+          "texto_titulo": "Discusión sobre el trabajo en grupo (Irma Guevara / María Fernández)",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿En qué están de acuerdo María Fernández e Irma Guevara?"
+        },
+        {
+          "codigo": "T1-P5",
+          "texto_num": 1,
+          "pregunta_num": 5,
+          "texto_titulo": "Discusión sobre el trabajo en grupo (Irma Guevara / María Fernández)",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "¿A quién le resultaría útil la lectura de este texto?"
+        },
+        {
+          "codigo": "T1-P6",
+          "texto_num": 1,
+          "pregunta_num": 6,
+          "texto_titulo": "Discusión sobre el trabajo en grupo (Irma Guevara / María Fernández)",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "¿Con qué propósito comunicativo María Fernández utiliza los signos de exclamación al final de su texto?"
+        },
+        {
+          "codigo": "T2-P1",
+          "texto_num": 2,
+          "pregunta_num": 1,
+          "texto_titulo": "Mario Gilvonio, el genio de la UNI que hace historia",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según el texto, ¿qué acción determinante realizó Mario para concretar su ingreso al MIT?"
+        },
+        {
+          "codigo": "T2-P2",
+          "texto_num": 2,
+          "pregunta_num": 2,
+          "texto_titulo": "Mario Gilvonio, el genio de la UNI que hace historia",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "¿A qué institución irá Mario a especializarse en astronomía?"
+        },
+        {
+          "codigo": "T2-P3",
+          "texto_num": 2,
+          "pregunta_num": 3,
+          "texto_titulo": "Mario Gilvonio, el genio de la UNI que hace historia",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Cuál es el propósito principal del texto?"
+        },
+        {
+          "codigo": "T2-P4",
+          "texto_num": 2,
+          "pregunta_num": 4,
+          "texto_titulo": "Mario Gilvonio, el genio de la UNI que hace historia",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "Según el texto, ¿qué significa que su interés por las competencias se convirtió en un \"compromiso más serio\"?"
+        },
+        {
+          "codigo": "T2-P5",
+          "texto_num": 2,
+          "pregunta_num": 5,
+          "texto_titulo": "Mario Gilvonio, el genio de la UNI que hace historia",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "Estás preparando un mensaje para tus compañeros que están desanimados porque no lograron ingresar a la universidad. ¿Qué idea del texto te ayudaría a sustentar tu mensaje?"
+        },
+        {
+          "codigo": "T2-P6",
+          "texto_num": 2,
+          "pregunta_num": 6,
+          "texto_titulo": "Mario Gilvonio, el genio de la UNI que hace historia",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "El autor decidió incluir la cita textual de Mario al final del texto. ¿Qué propósito cumple este recurso?"
+        },
+        {
+          "codigo": "T3-P1",
+          "texto_num": 3,
+          "pregunta_num": 1,
+          "texto_titulo": "El uso de las redes sociales en los adolescentes en América Latina",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según el texto, ¿cuál es la red social más popular en Perú?"
+        },
+        {
+          "codigo": "T3-P2",
+          "texto_num": 3,
+          "pregunta_num": 2,
+          "texto_titulo": "El uso de las redes sociales en los adolescentes en América Latina",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Cuál es el propósito del autor cuando señala \"especial atención merece el caso de Chile\"?"
+        },
+        {
+          "codigo": "T3-P3",
+          "texto_num": 3,
+          "pregunta_num": 3,
+          "texto_titulo": "El uso de las redes sociales en los adolescentes en América Latina",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según los investigadores, ¿cuál es la razón principal por la que los adolescentes prefieren Tik Tok, Instagram y YouTube?"
+        },
+        {
+          "codigo": "T3-P4",
+          "texto_num": 3,
+          "pregunta_num": 4,
+          "texto_titulo": "El uso de las redes sociales en los adolescentes en América Latina",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "De acuerdo con el texto, ¿qué podemos deducir respecto al uso de las redes sociales por parte de los adolescentes en América Latina?"
+        },
+        {
+          "codigo": "T3-P5",
+          "texto_num": 3,
+          "pregunta_num": 5,
+          "texto_titulo": "El uso de las redes sociales en los adolescentes en América Latina",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "¿A qué persona le sería más útil este texto?"
+        },
+        {
+          "codigo": "T3-P6",
+          "texto_num": 3,
+          "pregunta_num": 6,
+          "texto_titulo": "El uso de las redes sociales en los adolescentes en América Latina",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Cuál es el tema principal del texto?"
+        }
+      ]
+    },
+    "CUARTO": {
+      "textos": [
+        {
+          "texto_num": 1,
+          "titulo": "Texto 1: ¿La inteligencia artificial en el colegio nos ayuda a pensar o piensa por nosotros? (Texto A)",
+          "num_preguntas": 6
+        },
+        {
+          "texto_num": 2,
+          "titulo": "Texto 2: El santuario histórico de los bosques de Pómac",
+          "num_preguntas": 6
+        },
+        {
+          "texto_num": 3,
+          "titulo": "Texto 3: Las chichas y las chicherías",
+          "num_preguntas": 6
+        }
+      ],
+      "preguntas": [
+        {
+          "codigo": "T1-P1",
+          "texto_num": 1,
+          "pregunta_num": 1,
+          "texto_titulo": "¿La inteligencia artificial en el colegio nos ayuda a pensar o piensa por nosotros? (Texto A)",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según el texto, ¿a qué riesgo se exponen los estudiantes si la IA los reemplaza en el desarrollo de las tareas escolares?"
+        },
+        {
+          "codigo": "T1-P2",
+          "texto_num": 1,
+          "pregunta_num": 2,
+          "texto_titulo": "¿La inteligencia artificial en el colegio nos ayuda a pensar o piensa por nosotros? (Texto A)",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Qué relación causa-efecto se puede inferir en el texto respecto al desarrollo cognitivo de los estudiantes?"
+        },
+        {
+          "codigo": "T1-P3",
+          "texto_num": 1,
+          "pregunta_num": 3,
+          "texto_titulo": "¿La inteligencia artificial en el colegio nos ayuda a pensar o piensa por nosotros? (Texto A)",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "¿Según el autor, cuál es el reto más significativo respecto al uso de la IA en la escuela?"
+        },
+        {
+          "codigo": "T1-P4",
+          "texto_num": 1,
+          "pregunta_num": 4,
+          "texto_titulo": "¿La inteligencia artificial en el colegio nos ayuda a pensar o piensa por nosotros? (Texto A)",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "¿Cuál de las siguientes afirmaciones del texto expresa una opinión del autor?"
+        },
+        {
+          "codigo": "T1-P5",
+          "texto_num": 1,
+          "pregunta_num": 5,
+          "texto_titulo": "¿La inteligencia artificial en el colegio nos ayuda a pensar o piensa por nosotros? (Texto A)",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Cuál es la intención principal del autor al redactar este artículo de opinión?"
+        },
+        {
+          "codigo": "T1-P6",
+          "texto_num": 1,
+          "pregunta_num": 6,
+          "texto_titulo": "¿La inteligencia artificial en el colegio nos ayuda a pensar o piensa por nosotros? (Texto A)",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "En el recreo, un estudiante afirma lo siguiente: \"Yo uso chat GPT porque es rápido y fácil. No pierdo tiempo haciendo las tareas\". ¿Qué idea del texto permite refutar esta opinión?"
+        },
+        {
+          "codigo": "T2-P1",
+          "texto_num": 2,
+          "pregunta_num": 1,
+          "texto_titulo": "El santuario histórico de los bosques de Pómac",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según el texto, ¿por qué el bosque de Pómac tiene la categoría de Santuario Histórico?"
+        },
+        {
+          "codigo": "T2-P2",
+          "texto_num": 2,
+          "pregunta_num": 2,
+          "texto_titulo": "El santuario histórico de los bosques de Pómac",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Cuál es el tema central del texto?"
+        },
+        {
+          "codigo": "T2-P3",
+          "texto_num": 2,
+          "pregunta_num": 3,
+          "texto_titulo": "El santuario histórico de los bosques de Pómac",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según el texto, ¿qué información es correcta?"
+        },
+        {
+          "codigo": "T2-P4",
+          "texto_num": 2,
+          "pregunta_num": 4,
+          "texto_titulo": "El santuario histórico de los bosques de Pómac",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Cuál es el propósito comunicativo central del texto?"
+        },
+        {
+          "codigo": "T2-P5",
+          "texto_num": 2,
+          "pregunta_num": 5,
+          "texto_titulo": "El santuario histórico de los bosques de Pómac",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "Juan es un viajero acostumbrado a los climas fríos. ¿Qué sección del texto le será particularmente útil si quiere visitar este Santuario?"
+        },
+        {
+          "codigo": "T2-P6",
+          "texto_num": 2,
+          "pregunta_num": 6,
+          "texto_titulo": "El santuario histórico de los bosques de Pómac",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "Si una persona afirma que los algarrobos no pueden vivir más de cien años, ¿qué información del texto podría refutar esta afirmación?"
+        },
+        {
+          "codigo": "T3-P1",
+          "texto_num": 3,
+          "pregunta_num": 1,
+          "texto_titulo": "Las chichas y las chicherías",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según el texto, ¿para qué se utilizaba la chicha durante el incanato?"
+        },
+        {
+          "codigo": "T3-P2",
+          "texto_num": 3,
+          "pregunta_num": 2,
+          "texto_titulo": "Las chichas y las chicherías",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "En el párrafo final del texto, la autora menciona que \"A pesar de las prohibiciones y evaluaciones negativas, hoy en día, la preparación y el consumo de la chicha en los hogares peruanos es un símbolo de resistencia cultural\". ¿Qué emoción podemos deducir?"
+        },
+        {
+          "codigo": "T3-P3",
+          "texto_num": 3,
+          "pregunta_num": 3,
+          "texto_titulo": "Las chichas y las chicherías",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "Según el texto, ¿qué ocurrió con el consumo de la chicha durante el siglo XVII?"
+        },
+        {
+          "codigo": "T3-P4",
+          "texto_num": 3,
+          "pregunta_num": 4,
+          "texto_titulo": "Las chichas y las chicherías",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "La autora afirma que el consumo de chicha fue \"percibido como una amenaza\" por el imperio colonial. ¿Cuál es su intención al incluir esta idea?"
+        },
+        {
+          "codigo": "T3-P5",
+          "texto_num": 3,
+          "pregunta_num": 5,
+          "texto_titulo": "Las chichas y las chicherías",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "A partir de lo leído, ¿por qué la autora afirma que la chicha \"dejó de ser una bebida sagrada para convertirse en una bebida profana\" durante la época colonial?"
+        },
+        {
+          "codigo": "T3-P6",
+          "texto_num": 3,
+          "pregunta_num": 6,
+          "texto_titulo": "Las chichas y las chicherías",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "En el párrafo 3, la autora señala que los colonizadores asociaron a la chicha con comportamientos de \"mal vivir\". ¿Qué propósito comunicativo tienen las comillas en el enunciado \"mal vivir\"?"
+        }
+      ]
+    },
+    "QUINTO": {
+      "textos": [
+        {
+          "texto_num": 1,
+          "titulo": "Texto 1: Cara y sello: ¿El ingreso a las universidades debería estar exento de examen de admisión? (Ingreso libre: el falso logro, por Juan Antonio Trelles / La educación como derecho y no privilegio, por Luciana Reátegui)",
+          "num_preguntas": 6
+        },
+        {
+          "texto_num": 2,
+          "titulo": "Texto 2: El Niño 2026-2027: impactos para Perú (Infografía)",
+          "num_preguntas": 6
+        },
+        {
+          "texto_num": 3,
+          "titulo": "Texto 3: La apuesta ambiental",
+          "num_preguntas": 6
+        }
+      ],
+      "preguntas": [
+        {
+          "codigo": "T1-P1",
+          "texto_num": 1,
+          "pregunta_num": 1,
+          "texto_titulo": "Cara y sello: ¿El ingreso a las universidades debería estar exento de examen de admisión? (Ingreso libre: el falso logro, por Juan Antonio Trelles / La educación como derecho y no privilegio, por Luciana Reátegui)",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "A partir de los argumentos de Juan Antonio Trelles, ¿qué consecuencia se puede deducir si se aplicara el ingreso libre en las universidades públicas?"
+        },
+        {
+          "codigo": "T1-P2",
+          "texto_num": 1,
+          "pregunta_num": 2,
+          "texto_titulo": "Cara y sello: ¿El ingreso a las universidades debería estar exento de examen de admisión? (Ingreso libre: el falso logro, por Juan Antonio Trelles / La educación como derecho y no privilegio, por Luciana Reátegui)",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "¿Cuál de las siguientes afirmaciones constituye una opinión de Trelles?"
+        },
+        {
+          "codigo": "T1-P3",
+          "texto_num": 1,
+          "pregunta_num": 3,
+          "texto_titulo": "Cara y sello: ¿El ingreso a las universidades debería estar exento de examen de admisión? (Ingreso libre: el falso logro, por Juan Antonio Trelles / La educación como derecho y no privilegio, por Luciana Reátegui)",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿En qué aspecto coinciden Trelles y Reátegui?"
+        },
+        {
+          "codigo": "T1-P4",
+          "texto_num": 1,
+          "pregunta_num": 4,
+          "texto_titulo": "Cara y sello: ¿El ingreso a las universidades debería estar exento de examen de admisión? (Ingreso libre: el falso logro, por Juan Antonio Trelles / La educación como derecho y no privilegio, por Luciana Reátegui)",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "Imaginemos que un municipio inaugura un hospital que garantiza atención médica gratuita e inmediata a toda la población, pero sin haber contratado más médicos, ampliado el número de camas ni incrementado su presupuesto anual. De acuerdo con el planteamiento de Trelles, ¿qué ocurriría con mayor probabilidad?"
+        },
+        {
+          "codigo": "T1-P5",
+          "texto_num": 1,
+          "pregunta_num": 5,
+          "texto_titulo": "Cara y sello: ¿El ingreso a las universidades debería estar exento de examen de admisión? (Ingreso libre: el falso logro, por Juan Antonio Trelles / La educación como derecho y no privilegio, por Luciana Reátegui)",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "Si el Estado peruano lograra estandarizar la calidad de la educación básica en todas las regiones del país, ¿qué efecto tendría esto sobre el argumento central de Trelles a favor del examen de admisión?"
+        },
+        {
+          "codigo": "T1-P6",
+          "texto_num": 1,
+          "pregunta_num": 6,
+          "texto_titulo": "Cara y sello: ¿El ingreso a las universidades debería estar exento de examen de admisión? (Ingreso libre: el falso logro, por Juan Antonio Trelles / La educación como derecho y no privilegio, por Luciana Reátegui)",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "¿Qué dato sobre la educación en el Perú se menciona tanto en el texto de Trelles como en el de Reátegui?"
+        },
+        {
+          "codigo": "T2-P1",
+          "texto_num": 2,
+          "pregunta_num": 1,
+          "texto_titulo": "El Niño 2026-2027: impactos para Perú (Infografía)",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "¿Cuál de las siguientes es una consecuencia del fenómeno de El Niño?"
+        },
+        {
+          "codigo": "T2-P2",
+          "texto_num": 2,
+          "pregunta_num": 2,
+          "texto_titulo": "El Niño 2026-2027: impactos para Perú (Infografía)",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "A partir del mapa y el texto que lo acompaña, ¿qué se puede inferir sobre el nivel de exposición de las regiones frente al fenómeno?"
+        },
+        {
+          "codigo": "T2-P3",
+          "texto_num": 2,
+          "pregunta_num": 3,
+          "texto_titulo": "El Niño 2026-2027: impactos para Perú (Infografía)",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "¿A qué refiere el concepto de \"impactos\" del fenómeno de El Niño en la lectura?"
+        },
+        {
+          "codigo": "T2-P4",
+          "texto_num": 2,
+          "pregunta_num": 4,
+          "texto_titulo": "El Niño 2026-2027: impactos para Perú (Infografía)",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "La infografía muestra diversas proyecciones en porcentajes y cifras sobre los posibles daños de El Niño durante el período 2026-2027. ¿Qué elemento del texto permite sustentar que esta información es válida y confiable para el lector?"
+        },
+        {
+          "codigo": "T2-P5",
+          "texto_num": 2,
+          "pregunta_num": 5,
+          "texto_titulo": "El Niño 2026-2027: impactos para Perú (Infografía)",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "De acuerdo con la infografía, ¿cuál de los siguientes enunciados corresponde a un hecho comprobable y ya ocurrido, a diferencia de las proyecciones o estimaciones?"
+        },
+        {
+          "codigo": "T2-P6",
+          "texto_num": 2,
+          "pregunta_num": 6,
+          "texto_titulo": "El Niño 2026-2027: impactos para Perú (Infografía)",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "Considerando la información presentada, ¿qué medida sería más coherente que el Gobierno priorizara frente al fenómeno de El Niño 2026-2027?"
+        },
+        {
+          "codigo": "T3-P1",
+          "texto_num": 3,
+          "pregunta_num": 1,
+          "texto_titulo": "La apuesta ambiental",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "¿Cuál de las siguientes preguntas puede responderse con información explícita del texto?"
+        },
+        {
+          "codigo": "T3-P2",
+          "texto_num": 3,
+          "pregunta_num": 2,
+          "texto_titulo": "La apuesta ambiental",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "De acuerdo con lo leído, ¿qué llevó a la humanidad a asumir el desafío de construir modelos de desarrollo sostenibles?"
+        },
+        {
+          "codigo": "T3-P3",
+          "texto_num": 3,
+          "pregunta_num": 3,
+          "texto_titulo": "La apuesta ambiental",
+          "competencia_id": 2,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Infiere e interpreta información del texto",
+          "enunciado": "¿Qué se puede concluir sobre la gestión ambiental del Perú en los últimos 18 años a partir de la lectura?"
+        },
+        {
+          "codigo": "T3-P4",
+          "texto_num": 3,
+          "pregunta_num": 4,
+          "texto_titulo": "La apuesta ambiental",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "El autor combina adjetivos valorativos, como «paso histórico» y «extraordinaria riqueza», con cifras millonarias de inversión. ¿Por qué esta estrategia discursiva resulta eficaz para la intención comunicativa del texto?"
+        },
+        {
+          "codigo": "T3-P5",
+          "texto_num": 3,
+          "pregunta_num": 5,
+          "texto_titulo": "La apuesta ambiental",
+          "competencia_id": 3,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Reflexiona y evalúa la forma, el contenido y el contexto del texto",
+          "enunciado": "¿Qué función cumple, dentro del sentido global del texto, la imagen que aparece al inicio?"
+        },
+        {
+          "codigo": "T3-P6",
+          "texto_num": 3,
+          "pregunta_num": 6,
+          "texto_titulo": "La apuesta ambiental",
+          "competencia_id": 1,
+          "competencia_cneb": "Lee diversos tipos de textos escritos en su lengua materna",
+          "capacidad_nombre": "Obtiene información del texto escrito",
+          "enunciado": "¿Cuál es la meta ambiental que el Perú se ha propuesto alcanzar para el año 2050?"
+        }
+      ]
+    }
+  },
+  "matematica": {
+    "PRIMERO": [
+      {
+        "codigo": "P1",
+        "nro": 1,
+        "situacion_titulo": "Uso responsable del agua",
+        "nocion_matematica": "Representación de gráfica de datos",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Representa datos con gráficos y medidas estadísticas o probabilísticas",
+        "desempeno": "Identifica la representación gráfica que corresponde a un conjunto de datos en una situación",
+        "clave": "A"
+      },
+      {
+        "codigo": "P2",
+        "nro": 2,
+        "situacion_titulo": "Uso responsable del agua",
+        "nocion_matematica": "Organización de datos en tablas",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Comunica la comprensión de los conceptos estadísticos y probabilísticos",
+        "desempeno": "Interpreta información presentada en una tabla de datos s para describir y comunicar las variaciones de una cantidad",
+        "clave": "B"
+      },
+      {
+        "codigo": "P3",
+        "nro": 3,
+        "situacion_titulo": "Uso responsable del agua",
+        "nocion_matematica": "Medidas de tendencia central",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Sustenta conclusiones o decisiones con base en la información obtenida",
+        "desempeno": "Sustenta conclusiones haciendo uso de la mediana y moda de un conjunto de datos no agrupaos",
+        "clave": "D"
+      },
+      {
+        "codigo": "P4",
+        "nro": 4,
+        "situacion_titulo": "Uso responsable del agua",
+        "nocion_matematica": "Inecuaciones lineales de primer grado",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre cantidades y porcentajes en una situación, y las expresa mediante una desigualdad",
+        "clave": "D"
+      },
+      {
+        "codigo": "P5",
+        "nro": 5,
+        "situacion_titulo": "Uso responsable del agua",
+        "nocion_matematica": "Porcentajes",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Selecciona procedimientos para determinar el porcentaje que representa una cantidad respecto a otra en una situación",
+        "clave": "A"
+      },
+      {
+        "codigo": "P6",
+        "nro": 6,
+        "situacion_titulo": "Distribución de refrigerio",
+        "nocion_matematica": "Proporcionalidad",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones",
+        "desempeno": "Evalúa afirmaciones sobre relaciones multiplicativas y propiedades de operaciones con números naturales en situaciones de reparto",
+        "clave": "D"
+      },
+      {
+        "codigo": "P7",
+        "nro": 7,
+        "situacion_titulo": "Distribución de refrigerio",
+        "nocion_matematica": "Aumentos porcentuales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre cantidades que involucran incrementos porcentuales y las representa mediante expresiones numéricas",
+        "clave": "A"
+      },
+      {
+        "codigo": "P8",
+        "nro": 8,
+        "situacion_titulo": "Distribución de refrigerio",
+        "nocion_matematica": "Equivalencia de fracciones y decimales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Comunica su comprensión sobre los números y las operaciones",
+        "desempeno": "Interpreta la equivalencia de representaciones de una misma cantidad con números decimales y fracciones",
+        "clave": "A"
+      },
+      {
+        "codigo": "P9",
+        "nro": 9,
+        "situacion_titulo": "Distribución de refrigerio",
+        "nocion_matematica": "Operaciones con números naturales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Emplea procedimientos de operaciones de adición y multiplicación de números naturales para determinar cantidades",
+        "clave": "C"
+      },
+      {
+        "codigo": "P10",
+        "nro": 10,
+        "situacion_titulo": "Distribución de refrigerio",
+        "nocion_matematica": "Relaciones de equivalencias en soporte grafico",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Usa estrategias y procedimientos para encontrar equivalencias y reglas generales",
+        "desempeno": "Selecciona procedimientos diversos para determinar equivalencias y transformar relaciones de equivalencia",
+        "clave": "C"
+      },
+      {
+        "codigo": "P11",
+        "nro": 11,
+        "situacion_titulo": "Diseño de huerto escolar",
+        "nocion_matematica": "Figuras planas compuestas por segmentos rectos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Comunica su comprensión sobre las formas y relaciones geométricas",
+        "desempeno": "Expresa su comprensión sobre la relación entre los perímetros de figuras planas compuestas para identificar aquellas que tienen igual perímetro",
+        "clave": "A"
+      },
+      {
+        "codigo": "P12",
+        "nro": 12,
+        "situacion_titulo": "Diseño de huerto escolar",
+        "nocion_matematica": "Figuras planas compuestas por segmentos rectos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Establece relaciones entre las medidas de figuras planas compuestas y las representa mediante formas geométricas que cumplen las condiciones de un espacio determinado",
+        "clave": "B"
+      },
+      {
+        "codigo": "P13",
+        "nro": 13,
+        "situacion_titulo": "Diseño de huerto escolar",
+        "nocion_matematica": "Figuras planas compuestas por segmentos rectos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Emplea estrategias y procedimientos para determinar el perímetro de figuras planas compuestas",
+        "clave": "D"
+      },
+      {
+        "codigo": "P14",
+        "nro": 14,
+        "situacion_titulo": "Diseño de huerto escolar",
+        "nocion_matematica": "Figuras planas compuestas por segmentos rectos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones geométricas",
+        "desempeno": "Evalúa afirmaciones sobre propiedades de las ffiguras geométricas compuestas",
+        "clave": "A"
+      },
+      {
+        "codigo": "P15",
+        "nro": 15,
+        "situacion_titulo": "Diseño de huerto escolar",
+        "nocion_matematica": "Escala",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Comunica su comprensión sobre las formas y relaciones geométricas",
+        "desempeno": "Expresa su comprension sobre escalas de medida en una figura compuesta.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P16",
+        "nro": 16,
+        "situacion_titulo": "Diseño de huerto escolar",
+        "nocion_matematica": "Figuras planas compuestas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Emplea procedimientos para obtener el perímetro de figuras planas compuestas y verificar una condición dada",
+        "clave": "A"
+      },
+      {
+        "codigo": "P17",
+        "nro": 17,
+        "situacion_titulo": "Uso de espacios deportivos",
+        "nocion_matematica": "Medidas de tendencia central",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Representa datos con gráficos y medidas estadísticas o probabilísticas",
+        "desempeno": "Representa un conjunto de datos mediante la media aritmética en una situación",
+        "clave": "B"
+      },
+      {
+        "codigo": "P18",
+        "nro": 18,
+        "situacion_titulo": "Uso de espacios deportivos",
+        "nocion_matematica": "Gráficos estadisticos",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Comunica la comprensión de los conceptos estadísticos y probabilísticos",
+        "desempeno": "Identifica la representación gráfica que corresponde a la información presentada en una tabla de frecuencias de datos cualitativos nominales",
+        "clave": "A"
+      },
+      {
+        "codigo": "P19",
+        "nro": 19,
+        "situacion_titulo": "Uso de espacios deportivos",
+        "nocion_matematica": "Tablas de frecuencias para datos no agrupados",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Sustenta conclusiones o decisiones con base en la información obtenida",
+        "desempeno": "Evalúa afirmaciones referidas a la comparación de frecuencias relativas y porcentuales a partir de información estadística presentada en diferentes registros",
+        "clave": "C"
+      },
+      {
+        "codigo": "P20",
+        "nro": 20,
+        "situacion_titulo": "Uso de espacios deportivos",
+        "nocion_matematica": "Tablas de frecuencias para datos no agrupados",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Usa estrategias y procedimientos para recopilar y procesar datos",
+        "desempeno": "Identifica los resultados de operaciones de frecuencias relativas y porcentuales a partir de datos presentados en una situación.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P21",
+        "nro": 21,
+        "situacion_titulo": "Uso de espacios deportivos",
+        "nocion_matematica": "Tablas de frecuencias para datos no agrupados",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Sustenta conclusiones o decisiones con base en la información obtenida",
+        "desempeno": "Evalúa una conclusión o decisión y determina si está respaldada por la información estadística disponible.",
+        "clave": "C"
+      },
+      {
+        "codigo": "P22",
+        "nro": 22,
+        "situacion_titulo": "Jornada de reforestación",
+        "nocion_matematica": "Operaciones con fracciones, decimales y porcentaje",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre cantidades y las representa mediante expresiones numéricas con números racionales.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P23",
+        "nro": 23,
+        "situacion_titulo": "Jornada de reforestación",
+        "nocion_matematica": "Equivalencia de fracciones y decimales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Comunica su comprensión sobre los números y las operaciones",
+        "desempeno": "Interpreta la equivalencia entre representaciones gráficas, fraccionarias y porcentuales de una cantidad en una situación.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P24",
+        "nro": 24,
+        "situacion_titulo": "Jornada de reforestación",
+        "nocion_matematica": "Operaciones con fraciones y decimales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Selecciona procedimientos de cálculo con decimales y fracciones al resolver un problema.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P25",
+        "nro": 25,
+        "situacion_titulo": "Jornada de reforestación",
+        "nocion_matematica": "Equivalencia de fracciones y decimales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones",
+        "desempeno": "Evalúa afirmaciones sobre relaciones de orden entre números racionales en una situación de distribución de cantidades.",
+        "clave": "D"
+      },
+      {
+        "codigo": "P26",
+        "nro": 26,
+        "situacion_titulo": "Remodelación de una plaza",
+        "nocion_matematica": "Sucesión aritmética",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre los datos y variables de una sucesión para seleccionar un modelo algebraico que permita determinar el término general.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P27",
+        "nro": 27,
+        "situacion_titulo": "Remodelación de una plaza",
+        "nocion_matematica": "Sucesión aritmética",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Representa relaciones entre los elementos de una sucesión en una tabla.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P28",
+        "nro": 28,
+        "situacion_titulo": "Remodelación de una plaza",
+        "nocion_matematica": "Sucesión aritmética",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones de cambio y equivalencia",
+        "desempeno": "Evalúa afirmaciones sobre elementos de una sucesión a partir de las regularidades observadas.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P29",
+        "nro": 29,
+        "situacion_titulo": "Remodelación de una plaza",
+        "nocion_matematica": "Sucesión aritmética",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Representa gráficamente la relación entre dos magnitudes que presentan regularidades numéricas",
+        "clave": "A"
+      },
+      {
+        "codigo": "P30",
+        "nro": 30,
+        "situacion_titulo": "Servicio de transporte de escolares",
+        "nocion_matematica": "Operaciones con números naturales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre datos de comparación de cantidades y las representa mediante expresiones numéricas con números naturales.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P31",
+        "nro": 31,
+        "situacion_titulo": "Servicio de transporte de escolares",
+        "nocion_matematica": "Operaciones con números naturales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Comunica su comprensión sobre los números y las operaciones",
+        "desempeno": "Interpreta el significado de una expresión numérica que relaciona cantidades y operaciones en una situación.",
+        "clave": "D"
+      },
+      {
+        "codigo": "P32",
+        "nro": 32,
+        "situacion_titulo": "Servicio de transporte de escolares",
+        "nocion_matematica": "Operaciones con números naturales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones",
+        "desempeno": "Evalúa afirmaciones sobre propiedades multiplicativas de los números naturales y comparación de productos en una situación.",
+        "clave": "C"
+      },
+      {
+        "codigo": "P33",
+        "nro": 33,
+        "situacion_titulo": "Servicio de transporte de escolares",
+        "nocion_matematica": "Inecuaciones de primer grado",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre datos y condiciones de una situación y las representa mediante inecuaciones lineales.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P34",
+        "nro": 34,
+        "situacion_titulo": "Servicio de transporte de escolares",
+        "nocion_matematica": "Pendiente de una recta.",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Usa estrategias y procedimientos para encontrar equivalencias y reglas generales",
+        "desempeno": "Selecciona procedimientos para hallar la pendiente de una recta a partir del gráfico en el plano cartesiano",
+        "clave": "A"
+      },
+      {
+        "codigo": "P35",
+        "nro": 35,
+        "situacion_titulo": "Instalación de una carpa de lona",
+        "nocion_matematica": "Solidos compuestos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Comunica su comprensión sobre las formas y relaciones geométricas",
+        "desempeno": "Expresa su comprensión de las características geométricas de un sólido compuesto por prismas.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P36",
+        "nro": 36,
+        "situacion_titulo": "Instalación de una carpa de lona",
+        "nocion_matematica": "Solidos compuestos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Establece relaciones entre las dimensiones de un sólido compuesto por prismas y las representa mediante expresiones que permiten determinar el área de su superficie.",
+        "clave": "C"
+      },
+      {
+        "codigo": "P37",
+        "nro": 37,
+        "situacion_titulo": "Instalación de una carpa de lona",
+        "nocion_matematica": "Solidos compuestos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones geométricas",
+        "desempeno": "Evalúa afirmaciones referidas a las características y propiedades de prismas y cuadriláteros.",
+        "clave": "D"
+      },
+      {
+        "codigo": "P38",
+        "nro": 38,
+        "situacion_titulo": "Instalación de una carpa de lona",
+        "nocion_matematica": "Solidos compuestos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Descuento porcentual",
+        "clave": "A"
+      },
+      {
+        "codigo": "P39",
+        "nro": 39,
+        "situacion_titulo": "Control de calidad de envases",
+        "nocion_matematica": "Probabilidad de un suceso.",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Comunica la comprensión de los conceptos estadísticos y probabilísticos",
+        "desempeno": "Interpreta la probabilidad de un evento y compara la posibilidad de ocurrencia de diferentes sucesos",
+        "clave": "B"
+      },
+      {
+        "codigo": "P40",
+        "nro": 40,
+        "situacion_titulo": "Control de calidad de envases",
+        "nocion_matematica": "Probabilidad de un suceso.",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Usa estrategias y procedimientos para recopilar y procesar datos",
+        "desempeno": "Selecciona procedimiento para determinar la probabilidad de ocurrencia de un evento",
+        "clave": "D"
+      },
+      {
+        "codigo": "P41",
+        "nro": 41,
+        "situacion_titulo": "Control de calidad de envases",
+        "nocion_matematica": "Descuento porcentual",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre datos y las transforma en expresiones numéricas que incluyen operaciones con expresiones fraccionarias o decimales y porcentajes.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P42",
+        "nro": 42,
+        "situacion_titulo": "Control de calidad de envases",
+        "nocion_matematica": "Probabilidad de un suceso.",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Comunica la comprensión de los conceptos estadísticos y probabilísticos",
+        "desempeno": "Comunica su comprensión sobre la probabilidad de ocurrencia de sucesos haciendo uso de escalas de probabilidad",
+        "clave": "A"
+      }
+    ],
+    "SEGUNDO": [
+      {
+        "codigo": "P1",
+        "nro": 1,
+        "situacion_titulo": "Distribución de ayuda a familias afectadas",
+        "nocion_matematica": "Operaciones con fracciones, decimales y porcentaje",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre datos y las expresa mediante operaciones con fracciones y decimales que representa las condiciones de una situación",
+        "clave": "A"
+      },
+      {
+        "codigo": "P2",
+        "nro": 2,
+        "situacion_titulo": "Distribución de ayuda a familias afectadas",
+        "nocion_matematica": "Fracciones, decimales y porcentajes",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Comunica su comprensión sobre los números y las operaciones",
+        "desempeno": "Interpreta representaciones fraccionarias, decimales y porcentuales equivalentes de una cantidad",
+        "clave": "B"
+      },
+      {
+        "codigo": "P3",
+        "nro": 3,
+        "situacion_titulo": "Distribución de ayuda a familias afectadas",
+        "nocion_matematica": "Operaciones con fracciones, decimales y porcentaje",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Selecciona el procedimiento de cálculo con expresiones porcentuales y decimales al resolver un problema",
+        "clave": "A"
+      },
+      {
+        "codigo": "P4",
+        "nro": 4,
+        "situacion_titulo": "Propuesta de elaboración de banners",
+        "nocion_matematica": "Función lineal y afin",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre datos que muestran una regularidad y las expresa mediante una expresión algebraica referida a una función afín",
+        "clave": "B"
+      },
+      {
+        "codigo": "P5",
+        "nro": 5,
+        "situacion_titulo": "Propuesta de elaboración de banners",
+        "nocion_matematica": "Función lineal y afin",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Identifica la correspondencia entre una condición dada y su representación basada en una función lineal que relaciona dos magnitudes",
+        "clave": "C"
+      },
+      {
+        "codigo": "P6",
+        "nro": 6,
+        "situacion_titulo": "Propuesta de elaboración de banners",
+        "nocion_matematica": "Función lineal y afin",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones de cambio y equivalencia",
+        "desempeno": "Evalúa afirmaciones sobre relaciones de cambio entre dos magnitudes en situaciones que involucran funciones lineales y afín",
+        "clave": "C"
+      },
+      {
+        "codigo": "P7",
+        "nro": 7,
+        "situacion_titulo": "Propuesta de elaboración de banners",
+        "nocion_matematica": "Operaciones con números racionales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Selecciona procedimientos de cálculo que involucran operaciones con números racionales para determinar el costo total de un servicio, considerando costos variables y fijos.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P8",
+        "nro": 8,
+        "situacion_titulo": "Mejora del centro recreativo familiar",
+        "nocion_matematica": "Escala",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Comunica su comprensión sobre las formas y relaciones geométricas",
+        "desempeno": "Interpreta representaciones de una figura plana compuesta en diferentes escalas y establece correspondencias entre sus dimensiones reales y las del plano, reconociendo las relaciones de proporcionalidad que se conservan",
+        "clave": "B"
+      },
+      {
+        "codigo": "P9",
+        "nro": 9,
+        "situacion_titulo": "Mejora del centro recreativo familiar",
+        "nocion_matematica": "Figuras planas compuestas por segmentos rectos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Selecciona procedimientos para determinar el área de figuras planas compuestas",
+        "clave": "B"
+      },
+      {
+        "codigo": "P10",
+        "nro": 10,
+        "situacion_titulo": "Mejora del centro recreativo familiar",
+        "nocion_matematica": "Figuras planas compuestas por segmentos rectos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Establece relaciones entre las características y medidas de figuras planas compuestas y las representa mediante formas geométricas que cumplen con las condiciones de un espacio determinado",
+        "clave": "D"
+      },
+      {
+        "codigo": "P11",
+        "nro": 11,
+        "situacion_titulo": "Mejora del centro recreativo familiar",
+        "nocion_matematica": "Figuras planas compuestas por segmentos rectos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones geométricas",
+        "desempeno": "Evalúa afirmaciones sobre la igualdad de perímetros y las condiciones de congruencia y semejanza entre figuras planas",
+        "clave": "C"
+      },
+      {
+        "codigo": "P12",
+        "nro": 12,
+        "situacion_titulo": "Registro de mascotas en campaña veterinaria",
+        "nocion_matematica": "Tablas de frecuencias para datos no agrupados",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Representa datos con gráficos y medidas estadísticas o probabilísticas",
+        "desempeno": "Representa información de una situación mediante una tabla de frecuencias absolutas a partir de datos",
+        "clave": "C"
+      },
+      {
+        "codigo": "P13",
+        "nro": 13,
+        "situacion_titulo": "Registro de mascotas en campaña veterinaria",
+        "nocion_matematica": "Gráficos estadísticos - Histograma",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Comunica la comprensión de los conceptos estadísticos y probabilísticos",
+        "desempeno": "Identifica el histograma que corresponde a una distribución de frecuencias de datos agrupados en intervalos",
+        "clave": "D"
+      },
+      {
+        "codigo": "P14",
+        "nro": 14,
+        "situacion_titulo": "Registro de mascotas en campaña veterinaria",
+        "nocion_matematica": "Tablas de frecuencias para datos agrupados",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Usa estrategias y procedimientos para recopilar y procesar datos",
+        "desempeno": "Selecciona procedimientos para determinar la marca de clase del intervalo de mayor frecuencia a partir de una tabla de datos agrupados en intervalos",
+        "clave": "B"
+      },
+      {
+        "codigo": "P15",
+        "nro": 15,
+        "situacion_titulo": "Registro de mascotas en campaña veterinaria",
+        "nocion_matematica": "Tablas de frecuencias para datos no agrupados",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Comunica la comprensión de los conceptos estadísticos y probabilísticos",
+        "desempeno": "Interpreta información presentada en tablas estadísticas para identificar y comparar frecuencias",
+        "clave": "C"
+      },
+      {
+        "codigo": "P16",
+        "nro": 16,
+        "situacion_titulo": "Registro de mascotas en campaña veterinaria",
+        "nocion_matematica": "Tablas de frecuencias para datos agrupados",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Sustenta conclusiones o decisiones con base en la información obtenida",
+        "desempeno": "Evalúa afirmaciones sobre la distribución de frecuencias acumuladas a partir de información presentada en una tabla de datos agrupados en intervalos",
+        "clave": "C"
+      },
+      {
+        "codigo": "P17",
+        "nro": 17,
+        "situacion_titulo": "Organización de paquetes en un centro de distribución",
+        "nocion_matematica": "Ecuaciones lineales",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones de equivalencia y las expresa mediante ecuaciones de primer grado",
+        "clave": "A"
+      },
+      {
+        "codigo": "P18",
+        "nro": 18,
+        "situacion_titulo": "Organización de paquetes en un centro de distribución",
+        "nocion_matematica": "Ecuaciones lineales",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Expresa con lenguaje verbal su comprensión sobre la equivalencia entre dos miembros de una igualdad",
+        "clave": "C"
+      },
+      {
+        "codigo": "P19",
+        "nro": 19,
+        "situacion_titulo": "Organización de paquetes en un centro de distribución",
+        "nocion_matematica": "Ecuaciones lineales",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Usa estrategias y procedimientos para encontrar equivalencias y reglas generales",
+        "desempeno": "Selecciona y verifica procedimientos para resolver ecuaciones de primer grado",
+        "clave": "D"
+      },
+      {
+        "codigo": "P20",
+        "nro": 20,
+        "situacion_titulo": "Organización de paquetes en un centro de distribución",
+        "nocion_matematica": "Ecuaciones lineales",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones de cambio y equivalencia",
+        "desempeno": "Justifica afirmaciones sobre las propiedades de la igualdad en ecuaciones de primer grado",
+        "clave": "A"
+      },
+      {
+        "codigo": "P21",
+        "nro": 21,
+        "situacion_titulo": "Organización de paquetes en un centro de distribución",
+        "nocion_matematica": "Inecuaciones de primer grado",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre datos y condiciones de desigualdad, y las transforma en inecuaciones de primer grado",
+        "clave": "B"
+      },
+      {
+        "codigo": "P22",
+        "nro": 22,
+        "situacion_titulo": "Campaña de reciclaje",
+        "nocion_matematica": "Aumentos porcentuales sucesivos",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre cantidades y magnitudes que implican aumentos porcentuales sucesivos y las transforma en expresiones numéricas que expresa las condiciones de la situación",
+        "clave": "A"
+      },
+      {
+        "codigo": "P23",
+        "nro": 23,
+        "situacion_titulo": "Campaña de reciclaje",
+        "nocion_matematica": "Operaciones con fracciones, decimales y porcentaje",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Selecciona el procedimiento de cálculo con expresiones porcentuales y decimales al resolver un problema",
+        "clave": "C"
+      },
+      {
+        "codigo": "P24",
+        "nro": 24,
+        "situacion_titulo": "Campaña de reciclaje",
+        "nocion_matematica": "Aumentos porcentuales sucesivos",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones",
+        "desempeno": "Evalúa afirmaciones referidas a las propiedades de los aumentos porcentuales sucesivos",
+        "clave": "D"
+      },
+      {
+        "codigo": "P25",
+        "nro": 25,
+        "situacion_titulo": "Fabricación de una pieza mecánica",
+        "nocion_matematica": "Solidos compuestos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Establece relaciones entre las características de un objeto compuesto y sus atributos medibles, y expresa su volumen",
+        "clave": "A"
+      },
+      {
+        "codigo": "P26",
+        "nro": 26,
+        "situacion_titulo": "Fabricación de una pieza mecánica",
+        "nocion_matematica": "Solidos compuestos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Comunica su comprensión sobre las formas y relaciones geométricas",
+        "desempeno": "Relaciona las características de una pieza tridimensional compuesta con sus respectivas vistas frontal, lateral derecha y superior",
+        "clave": "D"
+      },
+      {
+        "codigo": "P27",
+        "nro": 27,
+        "situacion_titulo": "Fabricación de una pieza mecánica",
+        "nocion_matematica": "Solidos compuestos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Selecciona el procedimiento para obtener el volumen de un cilindro",
+        "clave": "B"
+      },
+      {
+        "codigo": "P28",
+        "nro": 28,
+        "situacion_titulo": "Fabricación de una pieza mecánica",
+        "nocion_matematica": "inecuaciones de primer grado",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre datos, valores desconocidos y condiciones de desigualdad, y las transforma en una inecuación de primer grado con una incógnita",
+        "clave": "A"
+      },
+      {
+        "codigo": "P29",
+        "nro": 29,
+        "situacion_titulo": "Diseño de espacios públicos",
+        "nocion_matematica": "Progresión aritmética",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre los términos de una sucesión aritmética y las expresa mediante una regla de formación",
+        "clave": "A"
+      },
+      {
+        "codigo": "P30",
+        "nro": 30,
+        "situacion_titulo": "Diseño de espacios públicos",
+        "nocion_matematica": "Proporcionalidad directa",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Establece correspondencia entre la representación tabular y gráfica de una relación lineal entre dos cantidades",
+        "clave": "B"
+      },
+      {
+        "codigo": "P31",
+        "nro": 31,
+        "situacion_titulo": "Diseño de espacios públicos",
+        "nocion_matematica": "Progresión aritmética",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones de cambio y equivalencia",
+        "desempeno": "Evalúa afirmaciones referidas a la progresión aritmética en una situación",
+        "clave": "D"
+      },
+      {
+        "codigo": "P32",
+        "nro": 32,
+        "situacion_titulo": "Diseño de espacios públicos",
+        "nocion_matematica": "Progresión aritmética",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Usa estrategias y procedimientos para encontrar equivalencias y reglas generales",
+        "desempeno": "Selecciona procedimientos para determinar un término de una progresión aritmética al resolver un problema",
+        "clave": "B"
+      },
+      {
+        "codigo": "P33",
+        "nro": 33,
+        "situacion_titulo": "Organización de una fiesta familiar",
+        "nocion_matematica": "Equivalencia de cantidades monetarias",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Comunica su comprensión sobre los números y las operaciones",
+        "desempeno": "Identifica la equivalencia entre expresiones y unidades monetarias relacionadas con una expresión decimal",
+        "clave": "B"
+      },
+      {
+        "codigo": "P34",
+        "nro": 34,
+        "situacion_titulo": "Organización de una fiesta familiar",
+        "nocion_matematica": "Operaciones con números decimales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre cantidades y las transforma en expresiones numéricas con operaciones de números decimales que representan las condiciones de la situación",
+        "clave": "C"
+      },
+      {
+        "codigo": "P35",
+        "nro": 35,
+        "situacion_titulo": "Organización de una fiesta familiar",
+        "nocion_matematica": "Operaciones con números decimales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Selecciona procedimientos de cálculo con números decimales",
+        "clave": "B"
+      },
+      {
+        "codigo": "P36",
+        "nro": 36,
+        "situacion_titulo": "Organización de una fiesta familiar",
+        "nocion_matematica": "Proporcionalidad directa",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Interpreta la información de una tabla y la relaciona con su representación gráfica en una situación de proporcionalidad directa",
+        "clave": "A"
+      },
+      {
+        "codigo": "P37",
+        "nro": 37,
+        "situacion_titulo": "Organización de una fiesta familiar",
+        "nocion_matematica": "Fracciones, decimales y porcentajes",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones",
+        "desempeno": "Justifica la validez de afirmaciones referidas a las propiedades de las operaciones con números racionales en una situación",
+        "clave": "B"
+      },
+      {
+        "codigo": "P38",
+        "nro": 38,
+        "situacion_titulo": "Organización de una fiesta familiar",
+        "nocion_matematica": "Equivalencia entre unidades de masa",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Comunica su comprensión sobre los números y las operaciones",
+        "desempeno": "Expresa la equivalencia entre unidades de masa mediante representaciones numéricas decimales, relacionando gramos y kilogramos",
+        "clave": "C"
+      },
+      {
+        "codigo": "P39",
+        "nro": 39,
+        "situacion_titulo": "Adopción de mascotas",
+        "nocion_matematica": "Probabilidad de un suceso",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Representa datos con gráficos y medidas estadísticas o probabilísticas",
+        "desempeno": "Representa la probabilidad de un suceso como una fracción de casos favorables respecto del total de casos posibles",
+        "clave": "C"
+      },
+      {
+        "codigo": "P40",
+        "nro": 40,
+        "situacion_titulo": "Adopción de mascotas",
+        "nocion_matematica": "Probabilidad de un suceso",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Comunica la comprensión de los conceptos estadísticos y probabilísticos",
+        "desempeno": "Expresa, con lenguaje probabilístico, la posibilidad de ocurrencia de un suceso a partir de su frecuencia y su ubicación en la escala de probabilidad",
+        "clave": "B"
+      },
+      {
+        "codigo": "P41",
+        "nro": 41,
+        "situacion_titulo": "Adopción de mascotas",
+        "nocion_matematica": "Probabilidad de un suceso.",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Usa estrategias y procedimientos para recopilar y procesar datos",
+        "desempeno": "Selecciona procedimientos para calcular probabilidades mediante la regla de Laplace, identificando los casos favorables y el total de casos posibles",
+        "clave": "A"
+      },
+      {
+        "codigo": "P42",
+        "nro": 42,
+        "situacion_titulo": "Adopción de mascotas",
+        "nocion_matematica": "Probabilidad de un suceso.",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Sustenta conclusiones o decisiones con base en la información obtenida",
+        "desempeno": "Evalúa afirmaciones sobre la probabilidad de sucesos, a partir de la información obtenida",
+        "clave": "B"
+      }
+    ],
+    "TERCERO": [
+      {
+        "codigo": "P1",
+        "nro": 1,
+        "situacion_titulo": "Registro de bacterias",
+        "nocion_matematica": "Potencias de base 10",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre datos de una situación y las expresa mediante operaciones con potencias de base 10.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P2",
+        "nro": 2,
+        "situacion_titulo": "Registro de bacterias",
+        "nocion_matematica": "Potencias de base 10",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Comunica su comprensión sobre los números y las operaciones",
+        "desempeno": "Establece equivalencias entre cantidades expresadas mediante potencias de base 10 y unidades de longitud en una situación.",
+        "clave": "C"
+      },
+      {
+        "codigo": "P3",
+        "nro": 3,
+        "situacion_titulo": "Registro de bacterias",
+        "nocion_matematica": "Potencias de base 10",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Selecciona la operación con potencias de base 10 que permite determinar el aumento total de un microscopio en una situación.",
+        "clave": "D"
+      },
+      {
+        "codigo": "P4",
+        "nro": 4,
+        "situacion_titulo": "Registro de bacterias",
+        "nocion_matematica": "Potencias de base 10",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones",
+        "desempeno": "Evalúa afirmaciones referidas a la comparación y equivalencia de cantidades expresadas mediante potencias de base 10 en una situación.",
+        "clave": "C"
+      },
+      {
+        "codigo": "P5",
+        "nro": 5,
+        "situacion_titulo": "Toma de decisiones financieras",
+        "nocion_matematica": "Interés simple",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre datos y condiciones de una situación financiera y las expresa mediante operaciones con números racionales que involucran el interés simple.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P6",
+        "nro": 6,
+        "situacion_titulo": "Toma de decisiones financieras",
+        "nocion_matematica": "Interés simple",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Selecciona el procedimiento que permite calcular el monto acumulado de un depósito considerando el interés simple y los costos asociados en una situación financiera.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P7",
+        "nro": 7,
+        "situacion_titulo": "Toma de decisiones financieras",
+        "nocion_matematica": "Interés simple",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Comunica su comprensión sobre los números y las operaciones",
+        "desempeno": "Establece correspondencia entre una representación tabular y su representación gráfica referida al monto acumulado de un depósito con interés simple en una situación financiera.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P8",
+        "nro": 8,
+        "situacion_titulo": "Toma de decisiones financieras",
+        "nocion_matematica": "Interés simple",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones",
+        "desempeno": "Evalúa afirmaciones referidas al interés simple y su relación con el capital, la tasa de interés y el tiempo en una situación financiera.",
+        "clave": "D"
+      },
+      {
+        "codigo": "P9",
+        "nro": 9,
+        "situacion_titulo": "Toma de decisiones financieras",
+        "nocion_matematica": "Interés simple",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Emplea procedimientos para determinar el tiempo necesario para alcanzar un monto mediante el interés simple en una situación financiera.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P10",
+        "nro": 10,
+        "situacion_titulo": "Analizamos el consumo de agua",
+        "nocion_matematica": "Medidas de tendencia central",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Comunica la comprensión de los conceptos estadísticos y probabilísticos",
+        "desempeno": "Interpreta las medidas de tendencia central de un conjunto de datos y selecciona la medida más representativa en una situación.",
+        "clave": "C"
+      },
+      {
+        "codigo": "P11",
+        "nro": 11,
+        "situacion_titulo": "Analizamos el consumo de agua",
+        "nocion_matematica": "Medidas de tendencia central",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Sustenta conclusiones o decisiones con base en la información obtenida",
+        "desempeno": "Evalúa afirmaciones referidas a la interpretación de las medidas de tendencia central de un conjunto de datos en una situación.",
+        "clave": "C"
+      },
+      {
+        "codigo": "P12",
+        "nro": 12,
+        "situacion_titulo": "Analizamos el consumo de agua",
+        "nocion_matematica": "Medidas de tendencia central",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Usa estrategias y procedimientos para recopilar y procesar datos",
+        "desempeno": "Selecciona el procedimiento que permite determinar la variación de la media aritmética de un conjunto de datos en una situación.",
+        "clave": "C"
+      },
+      {
+        "codigo": "P13",
+        "nro": 13,
+        "situacion_titulo": "Analizamos el consumo de una campaña de ahorro de agua",
+        "nocion_matematica": "Medidas de tendencia central",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Usa estrategias y procedimientos para recopilar y procesar datos",
+        "desempeno": "Selecciona el procedimiento que permite determinar la variación de la media aritmética de un conjunto de datos en una situación.",
+        "clave": "C"
+      },
+      {
+        "codigo": "P14",
+        "nro": 14,
+        "situacion_titulo": "Diseño de escaleras con baldosas",
+        "nocion_matematica": "Sucesión aritmética",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre datos y regularidades, y las expresa mediante una regla de formación de una sucesión aritmética en una situación.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P15",
+        "nro": 15,
+        "situacion_titulo": "Diseño de escaleras con baldosas",
+        "nocion_matematica": "Sucesión aritmética",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Usa estrategias y procedimientos para encontrar equivalencias y reglas generales",
+        "desempeno": "Selecciona el procedimiento que permite determinar un término de una sucesión aritmética en una situación.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P16",
+        "nro": 16,
+        "situacion_titulo": "Diseño de escaleras con baldosas",
+        "nocion_matematica": "Proporcionalidad",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Establece la correspondencia entre una representación tabular y su representación gráfica referida a una relación de proporcionalidad directa en una situación.",
+        "clave": "C"
+      },
+      {
+        "codigo": "P17",
+        "nro": 17,
+        "situacion_titulo": "Diseño de escaleras con baldosas",
+        "nocion_matematica": "Sucesión geométrica",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Usa estrategias y procedimientos para encontrar equivalencias y reglas generales",
+        "desempeno": "Selecciona el procedimiento que permite determinar los términos de una sucesión geométrica en una situación.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P18",
+        "nro": 18,
+        "situacion_titulo": "Diseño de una plaza comunitaria",
+        "nocion_matematica": "Figuras planas compuestas por segmentos rectos y curvos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Establece relaciones entre las características de una figura geométrica compuesta y las representa mediante su descomposición en figuras geométricas simples.",
+        "clave": "C"
+      },
+      {
+        "codigo": "P19",
+        "nro": 19,
+        "situacion_titulo": "Diseño de una plaza comunitaria",
+        "nocion_matematica": "Figuras planas compuestas por segmentos rectos y curvos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones geométricas",
+        "desempeno": "Evalúa afirmaciones referidas a la semejanza de triángulos a partir de las relaciones entre sus ángulos en una situación.",
+        "clave": "D"
+      },
+      {
+        "codigo": "P20",
+        "nro": 20,
+        "situacion_titulo": "Diseño de una plaza comunitaria",
+        "nocion_matematica": "Figuras planas compuestas por segmentos rectos y curvos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Selecciona el procedimiento que permite determinar el perímetro de una figura compuesta por segmentos rectos y un arco de circunferencia en una situación.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P21",
+        "nro": 21,
+        "situacion_titulo": "Diseño de una plaza comunitaria",
+        "nocion_matematica": "Figuras planas compuestas por segmentos rectos y curvos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones geométricas",
+        "desempeno": "Evalúa afirmaciones referidas a las propiedades de figuras geométricas planas y a las relaciones entre sus perímetros en una situación.",
+        "clave": "D"
+      },
+      {
+        "codigo": "P22",
+        "nro": 22,
+        "situacion_titulo": "Diseño de una plaza comunitaria",
+        "nocion_matematica": "Escala",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Establece relaciones entre las características de figuras geométricas y las representa mediante ampliaciones que conservan su forma y proporciones en una situación.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P23",
+        "nro": 23,
+        "situacion_titulo": "Experimentación con bacterias",
+        "nocion_matematica": "Función exponencial",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Establece correspondencia entre una representación tabular y su representación gráfica referida a una función exponencial en una situación.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P24",
+        "nro": 24,
+        "situacion_titulo": "Experimentación con bacterias",
+        "nocion_matematica": "Función exponencial",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre datos y condiciones de una situación de crecimiento exponencial y las expresa mediante una función exponencial.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P25",
+        "nro": 25,
+        "situacion_titulo": "Experimentación con bacterias",
+        "nocion_matematica": "Función exponencial",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones de cambio y equivalencia",
+        "desempeno": "Evalúa afirmaciones referidas al comportamiento de funciones exponenciales a partir de la comparación de sus representaciones tabulares y gráficas en una situación.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P26",
+        "nro": 26,
+        "situacion_titulo": "Experimentación con bacterias",
+        "nocion_matematica": "Función exponencial",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Interpreta la información de una gráfica referida al comportamiento de una función y establece correspondencia con las descripciones de sus fases de crecimiento.",
+        "clave": "D"
+      },
+      {
+        "codigo": "P27",
+        "nro": 27,
+        "situacion_titulo": "Medición del consumo de agua en el hogar",
+        "nocion_matematica": "Porcentajes y fracciones",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre datos y condiciones de una situación de ahorro y las expresa mediante operaciones con números racionales que involucran porcentajes y fracciones.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P28",
+        "nro": 28,
+        "situacion_titulo": "Medición del consumo de agua en el hogar",
+        "nocion_matematica": "Porcentajes y fracciones",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Comunica su comprensión sobre los números y las operaciones",
+        "desempeno": "Interpreta el significado de un incremento porcentual y establece su equivalencia con una relación entre cantidades en una situación.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P29",
+        "nro": 29,
+        "situacion_titulo": "Medición del consumo de agua en el hogar",
+        "nocion_matematica": "Operaciones con números racionales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Selecciona el procedimiento referido a operaciones con números racionales y conversiones de unidades de volumen en una situación.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P30",
+        "nro": 30,
+        "situacion_titulo": "Medición del consumo de agua en el hogar",
+        "nocion_matematica": "Operaciones con números racionales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones",
+        "desempeno": "Evalúa afirmaciones referidas a las propiedades de las operaciones con números racionales y a la equivalencia entre fracciones y porcentajes en una situación.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P31",
+        "nro": 31,
+        "situacion_titulo": "Medición del consumo de agua en el hogar",
+        "nocion_matematica": "Gráficos estadísticos - Histograma",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Representa datos con gráficos y medidas estadísticas o probabilísticas",
+        "desempeno": "Representa la distribución de un conjunto de datos cuantitativos mediante un histograma de frecuencias en una situación.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P32",
+        "nro": 32,
+        "situacion_titulo": "Medición del consumo de agua en el hogar",
+        "nocion_matematica": "Función afín",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre datos y condiciones de una situación y las expresa mediante una función afín que representa el costo de un servicio.",
+        "clave": "C"
+      },
+      {
+        "codigo": "P33",
+        "nro": 33,
+        "situacion_titulo": "Creación de estrategias para reducir plaga de cultivos",
+        "nocion_matematica": "Probabilidad de sucesos",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Representa datos con gráficos y medidas estadísticas o probabilísticas",
+        "desempeno": "Representa la probabilidad condicional de un suceso mediante una expresión fraccionaria, a partir de los datos de una situación.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P34",
+        "nro": 34,
+        "situacion_titulo": "Creación de estrategias para reducir plaga de cultivos",
+        "nocion_matematica": "Probabilidad de sucesos",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Comunica la comprensión de los conceptos estadísticos y probabilísticos",
+        "desempeno": "Interpreta la probabilidad de un suceso a partir de los datos de una situación y la expresa mediante una fracción.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P35",
+        "nro": 35,
+        "situacion_titulo": "Creación de estrategias para reducir plaga de cultivos",
+        "nocion_matematica": "Probabilidad de sucesos",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Usa estrategias y procedimientos para recopilar y procesar datos",
+        "desempeno": "Evalúa un procedimiento para determinar la probabilidad de la unión de dos sucesos e identifica el error cometido en su cálculo en una situación.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P36",
+        "nro": 36,
+        "situacion_titulo": "Incremento de espacio de cultivo",
+        "nocion_matematica": "Ecuaciones cuadráticas",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre datos y condiciones de una situación geométrica y las expresa mediante una ecuación cuadrática.",
+        "clave": "D"
+      },
+      {
+        "codigo": "P37",
+        "nro": 37,
+        "situacion_titulo": "Incremento de espacio de cultivo",
+        "nocion_matematica": "Ecuaciones cuadráticas",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Establece correspondencia entre una representación geométrica y una expresión algebraica que representa el área de una figura compuesta en una situación.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P38",
+        "nro": 38,
+        "situacion_titulo": "Incremento de espacio de cultivo",
+        "nocion_matematica": "Ecuaciones cuadráticas",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Usa estrategias y procedimientos para encontrar equivalencias y reglas generales",
+        "desempeno": "Emplea procedimientos de resolución de ecuaciones cuadráticas para determinar el valor de una incógnita en una situación.",
+        "clave": "B"
+      },
+      {
+        "codigo": "P39",
+        "nro": 39,
+        "situacion_titulo": "Incremento de espacio de cultivo",
+        "nocion_matematica": "Ecuaciones cuadráticas",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones de cambio y equivalencia",
+        "desempeno": "Evalúa afirmaciones referidas a las soluciones de una ecuación cuadrática y a las transformaciones que conservan su conjunto solución en una situación.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P40",
+        "nro": 40,
+        "situacion_titulo": "Construcción de monumento conmemorativo en una plaza",
+        "nocion_matematica": "Sólidos geométricos compuestos, prisma y piramide",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Establece relaciones entre las características y medidas de dos sólidos geométricos y las expresa mediante una relación entre sus volúmenes en una situación.",
+        "clave": "D"
+      },
+      {
+        "codigo": "P41",
+        "nro": 41,
+        "situacion_titulo": "Construcción de monumento conmemorativo en una plaza",
+        "nocion_matematica": "Desarrollo plano de sólidos geométrico",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Comunica su comprensión sobre las formas y relaciones geométricas",
+        "desempeno": "Establece correspondencia entre la representación tridimensional de una pirámide de base cuadrada y su desarrollo plano en una situación.",
+        "clave": "D"
+      },
+      {
+        "codigo": "P42",
+        "nro": 42,
+        "situacion_titulo": "Construcción de monumento conmemorativo en una plaza",
+        "nocion_matematica": "Sólidos geométricos compuestos, prisma y piramide",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Selecciona el procedimiento que permite determinar el área de la superficie exterior de un sólido geométrico compuesto en una situación.",
+        "clave": "C"
+      },
+      {
+        "codigo": "P43",
+        "nro": 43,
+        "situacion_titulo": "Construcción de monumento conmemorativo en una plaza",
+        "nocion_matematica": "Sólidos geométricos compuestos, prisma y piramide",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones geométricas",
+        "desempeno": "Evalúa afirmaciones referidas a las características y propiedades de las caras laterales de prismas y pirámides en una situación.",
+        "clave": "A"
+      }
+    ],
+    "CUARTO": [
+      {
+        "codigo": "P1",
+        "nro": 1,
+        "situacion_titulo": "Renovamos los equipos de un negocio familiar",
+        "nocion_matematica": "Interés compuesto",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre capitales, tasas de interés y periodos de capitalización mediante expresiones numéricas al resolver un problema",
+        "clave": "B"
+      },
+      {
+        "codigo": "P2",
+        "nro": 2,
+        "situacion_titulo": "Renovamos los equipos de un negocio familiar",
+        "nocion_matematica": "Interés compuesto",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Selecciona procedimientos para determinar montos acumulados y saldos netos sujetos a capitalización y costos periódicos al resolver un problema",
+        "clave": "D"
+      },
+      {
+        "codigo": "P3",
+        "nro": 3,
+        "situacion_titulo": "Renovamos los equipos de un negocio familiar",
+        "nocion_matematica": "Interés compuesto",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Comunica su comprensión sobre los números y las operaciones",
+        "desempeno": "Identifica la explicación referido al significado de la capitalización de intereses en situaciones de crecimiento de cantidades",
+        "clave": "B"
+      },
+      {
+        "codigo": "P4",
+        "nro": 4,
+        "situacion_titulo": "Renovamos los equipos de un negocio familiar",
+        "nocion_matematica": "Interés compuesto",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones",
+        "desempeno": "Evalúa afirmaciones sobre las propiedades del interés compuesto y la variación de montos acumulados en una situación",
+        "clave": "A"
+      },
+      {
+        "codigo": "P5",
+        "nro": 5,
+        "situacion_titulo": "El agua de los reservorios del barrio",
+        "nocion_matematica": "Notación científica",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre magnitudes expresadas en notación científica mediante expresiones numéricas al resolver un problema",
+        "clave": "B"
+      },
+      {
+        "codigo": "P6",
+        "nro": 6,
+        "situacion_titulo": "El agua de los reservorios del barrio",
+        "nocion_matematica": "Intervalos numéricos",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Comunica su comprensión sobre los números y las operaciones",
+        "desempeno": "Interpreta intervalos numéricos y sus extremos para reconocer el cumplimiento de condiciones expresadas mediante desigualdades en una situación",
+        "clave": "C"
+      },
+      {
+        "codigo": "P7",
+        "nro": 7,
+        "situacion_titulo": "El agua de los reservorios del barrio",
+        "nocion_matematica": "Operaciones con números reales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones",
+        "desempeno": "Justifica afirmaciones referidas a las propiedades de las operaciones con números reales en una situación",
+        "clave": "B"
+      },
+      {
+        "codigo": "P8",
+        "nro": 8,
+        "situacion_titulo": "El agua de los reservorios del barrio",
+        "nocion_matematica": "Medidas de dispersión",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Sustenta conclusiones o decisiones con base en la información obtenida",
+        "desempeno": "Evalúa conclusiones sobre la dispersión de datos y el cumplimiento de condiciones a partir de medidas estadísticas",
+        "clave": "C"
+      },
+      {
+        "codigo": "P9",
+        "nro": 9,
+        "situacion_titulo": "Diseñamos paneles decorativos",
+        "nocion_matematica": "Progresiones geométricas",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones en una situacion referida a una regularidad y lo expresa en términos de una sucesión mediante una expresión algebraica al resolver un problema",
+        "clave": "B"
+      },
+      {
+        "codigo": "P10",
+        "nro": 10,
+        "situacion_titulo": "Diseñamos paneles decorativos",
+        "nocion_matematica": "Progresiones geométricas",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Establece correspondencias entre representaciones tabulares y gráficas de una sucesión y sus términos acumulados en una situación",
+        "clave": "C"
+      },
+      {
+        "codigo": "P11",
+        "nro": 11,
+        "situacion_titulo": "Diseñamos paneles decorativos",
+        "nocion_matematica": "Progresiones geométricas",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Usa estrategias y procedimientos para encontrar equivalencias y reglas generales",
+        "desempeno": "Selecciona procedimientos para determinar términos de una progresión geométrica al resolver un problema",
+        "clave": "C"
+      },
+      {
+        "codigo": "P12",
+        "nro": 12,
+        "situacion_titulo": "Diseñamos paneles decorativos",
+        "nocion_matematica": "Progresiones geométricas. Suma de términos",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones de cambio y equivalencia",
+        "desempeno": "Evalúa afirmaciones sobre las diferencias, razones y sumas de términos de sucesiones numéricas",
+        "clave": "C"
+      },
+      {
+        "codigo": "P13",
+        "nro": 13,
+        "situacion_titulo": "Campaña de recolección de plástico y papel",
+        "nocion_matematica": "Sistemas de ecuaciones lineales",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre datos y condiciones de igualdad mediante sistemas de ecuaciones lineales al resolver un problema",
+        "clave": "C"
+      },
+      {
+        "codigo": "P14",
+        "nro": 14,
+        "situacion_titulo": "Campaña de recolección de plástico y papel",
+        "nocion_matematica": "Sistemas de ecuaciones lineales",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Interpreta el significado de las coordenadas de un punto en la representación gráfica de un sistema de ecuaciones lineales en una situación",
+        "clave": "B"
+      },
+      {
+        "codigo": "P15",
+        "nro": 15,
+        "situacion_titulo": "Campaña de recolección de plástico y papel",
+        "nocion_matematica": "Sistemas de ecuaciones lineales",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Usa estrategias y procedimientos para encontrar equivalencias y reglas generales",
+        "desempeno": "Emplea procedimientos para determinar valores que satisfacen condiciones lineales y optimizan una cantidad al resolver un problema",
+        "clave": "A"
+      },
+      {
+        "codigo": "P16",
+        "nro": 16,
+        "situacion_titulo": "Campaña de recolección de plástico y papel",
+        "nocion_matematica": "Sistemas de ecuaciones lineales",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones de cambio y equivalencia",
+        "desempeno": "Evalúa afirmaciones sobre las condiciones de equivalencia y el número de soluciones de sistemas de ecuaciones lineales",
+        "clave": "D"
+      },
+      {
+        "codigo": "P17",
+        "nro": 17,
+        "situacion_titulo": "Riego por aspersión de un biohuerto",
+        "nocion_matematica": "Funciones cuadráticas",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones de cambio y equivalencia",
+        "desempeno": "Justifica afirmaciones sobre el dominio, el rango y la simetría de una función cuadrática en una situación",
+        "clave": "B"
+      },
+      {
+        "codigo": "P18",
+        "nro": 18,
+        "situacion_titulo": "Riego por aspersión de un biohuerto",
+        "nocion_matematica": "Funciones cuadráticas",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Establece correspondencias entre representaciones tabulares y gráficas de una función cuadrática en una situación",
+        "clave": "C"
+      },
+      {
+        "codigo": "P19",
+        "nro": 19,
+        "situacion_titulo": "Riego por aspersión de un biohuerto",
+        "nocion_matematica": "Funciones cuadráticas",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre dos magnitudes mediante expresiones algebraicas de funciones cuadráticas al resolver un problema",
+        "clave": "C"
+      },
+      {
+        "codigo": "P20",
+        "nro": 20,
+        "situacion_titulo": "Riego por aspersión de un biohuerto",
+        "nocion_matematica": "Ecuaciones cuadráticas",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Usa estrategias y procedimientos para encontrar equivalencias y reglas generales",
+        "desempeno": "Selecciona procedimientos de factorización para determinar soluciones de ecuaciones cuadráticas al resolver un problema",
+        "clave": "A"
+      },
+      {
+        "codigo": "P21",
+        "nro": 21,
+        "situacion_titulo": "Riego por aspersión de un biohuerto",
+        "nocion_matematica": "Probabilidad de sucesos independientes",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Usa estrategias y procedimientos para recopilar y procesar datos",
+        "desempeno": "Selecciona procedimientos para determinar la probabilidad de sucesos independientes y de sus combinaciones al resolver un problema",
+        "clave": "C"
+      },
+      {
+        "codigo": "P22",
+        "nro": 22,
+        "situacion_titulo": "Diseñamos sistemas para almacenar agua de lluvia",
+        "nocion_matematica": "Vistas de cuerpos geométricos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Comunica su comprensión sobre las formas y relaciones geométricas",
+        "desempeno": "Establece correspondencias entre cuerpos geométricos compuestos y sus representaciones mediante vistas",
+        "clave": "B"
+      },
+      {
+        "codigo": "P23",
+        "nro": 23,
+        "situacion_titulo": "Diseñamos sistemas para almacenar agua de lluvia",
+        "nocion_matematica": "Volumen de cuerpos geométricos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Selecciona procedimientos para determinar el volumen de cuerpos geométricos compuestos al resolver un problema",
+        "clave": "D"
+      },
+      {
+        "codigo": "P24",
+        "nro": 24,
+        "situacion_titulo": "Diseñamos sistemas para almacenar agua de lluvia",
+        "nocion_matematica": "Volumen de cuerpos geométricos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones geométricas",
+        "desempeno": "Evalúa afirmaciones sobre las relaciones entre los volúmenes de cuerpos geométricos en una situación",
+        "clave": "D"
+      },
+      {
+        "codigo": "P25",
+        "nro": 25,
+        "situacion_titulo": "Diseñamos sistemas para almacenar agua de lluvia",
+        "nocion_matematica": "Áreas de superficies de cuerpos geométricos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Establece relaciones entre las formas y medidas de cuerpos geométricos compuestos mediante expresiones de área al resolver un problema",
+        "clave": "C"
+      },
+      {
+        "codigo": "P26",
+        "nro": 26,
+        "situacion_titulo": "Diseñamos sistemas para almacenar agua de lluvia",
+        "nocion_matematica": "Relaciones entre magnitudes",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Interpreta representaciones gráficas de la variación de una magnitud en relación con las características de cuerpos geométricos en una situación",
+        "clave": "B"
+      },
+      {
+        "codigo": "P27",
+        "nro": 27,
+        "situacion_titulo": "Renovación de pasillos con baldosas",
+        "nocion_matematica": "Áreas de figuras geométricas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Establece relaciones entre figuras geométricas y sus medidas mediante expresiones de áreas compuestas al resolver un problema",
+        "clave": "A"
+      },
+      {
+        "codigo": "P28",
+        "nro": 28,
+        "situacion_titulo": "Renovación de pasillos con baldosas",
+        "nocion_matematica": "Propiedades de triángulos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Comunica su comprensión sobre las formas y relaciones geométricas",
+        "desempeno": "Interpreta las características y propiedades de triángulos a partir de sus representaciones geométricas",
+        "clave": "A"
+      },
+      {
+        "codigo": "P29",
+        "nro": 29,
+        "situacion_titulo": "Renovación de pasillos con baldosas",
+        "nocion_matematica": "Áreas de figuras geométricas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones geométricas",
+        "desempeno": "Evalúa afirmaciones sobre las propiedades de las áreas de figuras geométricas",
+        "clave": "C"
+      },
+      {
+        "codigo": "P30",
+        "nro": 30,
+        "situacion_titulo": "Desafío en el videojuego",
+        "nocion_matematica": "Transformaciones geométricas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Representa la posición y orientación de figuras mediante transformaciones geométricas sucesivas al resolver un problema",
+        "clave": "A"
+      },
+      {
+        "codigo": "P31",
+        "nro": 31,
+        "situacion_titulo": "Desafío en el videojuego",
+        "nocion_matematica": "Transformaciones geométricas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones geométricas",
+        "desempeno": "Evalúa afirmaciones sobre las propiedades y la composición de transformaciones geométricas",
+        "clave": "D"
+      },
+      {
+        "codigo": "P32",
+        "nro": 32,
+        "situacion_titulo": "Planificación de rutas en la montaña",
+        "nocion_matematica": "Curvas de nivel",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Establece correspondencias entre representaciones planas del relieve y perfiles de altura de un recorrido",
+        "clave": "C"
+      },
+      {
+        "codigo": "P33",
+        "nro": 33,
+        "situacion_titulo": "Planificación de rutas en la montaña",
+        "nocion_matematica": "Curvas de nivel",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Selecciona procedimientos para comparar pendientes a partir de relaciones entre variaciones de magnitudes al resolver un problema",
+        "clave": "B"
+      },
+      {
+        "codigo": "P34",
+        "nro": 34,
+        "situacion_titulo": "Planificación de rutas en la montaña",
+        "nocion_matematica": "Curvas de nivel",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones geométricas",
+        "desempeno": "Evalúa afirmaciones referidas a la interpretación de curvas de nivel y variaciones de altura del terreno en una situación",
+        "clave": "D"
+      },
+      {
+        "codigo": "P35",
+        "nro": 35,
+        "situacion_titulo": "Construcción de una rampa de acceso",
+        "nocion_matematica": "Razones trigonométricas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Establece relaciones entre ángulos y longitudes en una situación mediante razones trigonométricas al resolver un problema",
+        "clave": "A"
+      },
+      {
+        "codigo": "P36",
+        "nro": 36,
+        "situacion_titulo": "Construcción de una rampa de acceso",
+        "nocion_matematica": "Razones trigonométricas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Selecciona procedimientos que emplean razones trigonométricas para determinar longitudes al resolver un problema",
+        "clave": "D"
+      },
+      {
+        "codigo": "P37",
+        "nro": 37,
+        "situacion_titulo": "Construcción de una rampa de acceso",
+        "nocion_matematica": "Medidas de tendencia central y dispersión",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Comunica la comprensión de los conceptos estadísticos y probabilísticos",
+        "desempeno": "Interpreta medidas de tendencia central y dispersión para comparar la distribución de datos en una situación",
+        "clave": "B"
+      },
+      {
+        "codigo": "P38",
+        "nro": 38,
+        "situacion_titulo": "Construcción de una rampa de acceso",
+        "nocion_matematica": "Medidas de tendencia central y dispersión",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Sustenta conclusiones o decisiones con base en la información obtenida",
+        "desempeno": "Evalúa conclusiones sobre distribuciones de datos a partir de frecuencias relativas y medidas estadísticas",
+        "clave": "C"
+      },
+      {
+        "codigo": "P39",
+        "nro": 39,
+        "situacion_titulo": "Análisis de los tiempos de un circuito deportivo",
+        "nocion_matematica": "Tablas de distribución de frecuencias",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Representa datos con gráficos y medidas estadísticas o probabilísticas",
+        "desempeno": "Organiza datos cuantitativos mediante intervalos y frecuencias absolutas y relativas",
+        "clave": "A"
+      },
+      {
+        "codigo": "P40",
+        "nro": 40,
+        "situacion_titulo": "Análisis de los tiempos de un circuito deportivo",
+        "nocion_matematica": "Cuartiles",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Comunica la comprensión de los conceptos estadísticos y probabilísticos",
+        "desempeno": "Interpreta el significado de los cuartiles en distribuciones de datos agrupados",
+        "clave": "A"
+      },
+      {
+        "codigo": "P41",
+        "nro": 41,
+        "situacion_titulo": "Análisis de los tiempos de un circuito deportivo",
+        "nocion_matematica": "Desviación estándar",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Usa estrategias y procedimientos para recopilar y procesar datos",
+        "desempeno": "Selecciona procedimientos para determinar la desviación estándar de datos agrupados al resolver un problema",
+        "clave": "B"
+      },
+      {
+        "codigo": "P42",
+        "nro": 42,
+        "situacion_titulo": "Análisis de los tiempos de un circuito deportivo",
+        "nocion_matematica": "Interpretación de medidas de dispersión",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Sustenta conclusiones o decisiones con base en la información obtenida",
+        "desempeno": "Evalúa conclusiones sobre la distribución de datos a partir de las propiedades de un modelo probabilístico",
+        "clave": "B"
+      }
+    ],
+    "QUINTO": [
+      {
+        "codigo": "P1",
+        "nro": 1,
+        "situacion_titulo": "Incremento del almacenamiento digital de una empresa",
+        "nocion_matematica": "Notación científica y operaciones con potencias",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre cantidades expresadas en notación científica y las transforma en expresiones numéricas al resolver un problema",
+        "clave": "D"
+      },
+      {
+        "codigo": "P2",
+        "nro": 2,
+        "situacion_titulo": "Incremento del almacenamiento digital de una empresa",
+        "nocion_matematica": "Notación científica y equivalencias de unidades",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Comunica su comprensión sobre los números y las operaciones",
+        "desempeno": "Identifica equivalencias entre cantidades y unidades de medida expresadas mediante potencias de base diez en una situación",
+        "clave": "C"
+      },
+      {
+        "codigo": "P3",
+        "nro": 3,
+        "situacion_titulo": "Incremento del almacenamiento digital de una empresa",
+        "nocion_matematica": "Notación científica y operaciones con potencias",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Selecciona el procedimiento que resuelve un problema referido a operaciones con cantidades expresadas en notación científica",
+        "clave": "C"
+      },
+      {
+        "codigo": "P4",
+        "nro": 4,
+        "situacion_titulo": "Incremento del almacenamiento digital de una empresa",
+        "nocion_matematica": "Notación científica y operaciones con potencias",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones",
+        "desempeno": "Evalúa afirmaciones referidas a las propiedades de las operaciones con cantidades expresadas en notación científica",
+        "clave": "B"
+      },
+      {
+        "codigo": "P5",
+        "nro": 5,
+        "situacion_titulo": "Proyección de publicidad digital",
+        "nocion_matematica": "Inecuaciones",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre datos y condiciones de desigualdad y las transforma en expresiones algebraicas que representan inecuaciones en una situación",
+        "clave": "D"
+      },
+      {
+        "codigo": "P6",
+        "nro": 6,
+        "situacion_titulo": "Proyección de publicidad digital",
+        "nocion_matematica": "Funciones exponenciales y cuadráticas",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Establece correspondencias entre representaciones tabulares y gráficas referidas a funciones exponenciales y cuadráticas",
+        "clave": "C"
+      },
+      {
+        "codigo": "P7",
+        "nro": 7,
+        "situacion_titulo": "Proyección de publicidad digital",
+        "nocion_matematica": "Funciones exponenciales y cuadráticas",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones de cambio y equivalencia",
+        "desempeno": "Evalúa afirmaciones referidas al comportamiento y las propiedades de funciones exponenciales y cuadráticas en una situación",
+        "clave": "C"
+      },
+      {
+        "codigo": "P8",
+        "nro": 8,
+        "situacion_titulo": "Proyección de publicidad digital",
+        "nocion_matematica": "Ecuaciones cuadráticas",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Usa estrategias y procedimientos para encontrar equivalencias y reglas generales",
+        "desempeno": "Emplea procedimientos referido a ecuaciones cuadráticas al resolver un problema",
+        "clave": "D"
+      },
+      {
+        "codigo": "P9",
+        "nro": 9,
+        "situacion_titulo": "Recolección de agua de lluvia para un huerto",
+        "nocion_matematica": "Volumen de cuerpos geométricos compuestos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Establece relaciones entre las características y los atributos medibles de cuerpos geométricos compuestos y los representa mediante expresiones de volumen al resolver un problema",
+        "clave": "C"
+      },
+      {
+        "codigo": "P10",
+        "nro": 10,
+        "situacion_titulo": "Recolección de agua de lluvia para un huerto",
+        "nocion_matematica": "Desarrollo plano de cuerpos geométricos compuestos",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Comunica su comprensión sobre las formas y relaciones geométricas",
+        "desempeno": "Establece correspondencias entre la representación de cuerpos geométricos compuestos y sus desarrollos planos",
+        "clave": "B"
+      },
+      {
+        "codigo": "P11",
+        "nro": 11,
+        "situacion_titulo": "Recolección de agua de lluvia para un huerto",
+        "nocion_matematica": "Relaciones entre volúmenes de cilindros",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Selecciona el procedimiento que resuelve un problema referido al volumen de cuerpos geométricos compuestos",
+        "clave": "C"
+      },
+      {
+        "codigo": "P12",
+        "nro": 12,
+        "situacion_titulo": "Recolección de agua de lluvia para un huerto",
+        "nocion_matematica": "Relaciones entre volúmenes de cilindros",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones geométricas",
+        "desempeno": "Evalúa afirmaciones referidas a las relaciones entre las dimensiones y los volúmenes de cuerpos geométricos en una situación",
+        "clave": "D"
+      },
+      {
+        "codigo": "P13",
+        "nro": 13,
+        "situacion_titulo": "Masa de paquetes de café",
+        "nocion_matematica": "Tablas de frecuencias para datos agrupados",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Representa datos con gráficos y medidas estadísticas o probabilísticas",
+        "desempeno": "Representa datos cuantitativos agrupados en intervalos mediante tablas de frecuencias absolutas y relativas en una situación",
+        "clave": "A"
+      },
+      {
+        "codigo": "P14",
+        "nro": 14,
+        "situacion_titulo": "Masa de paquetes de café",
+        "nocion_matematica": "Medidas de posición",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Comunica la comprensión de los conceptos estadísticos y probabilísticos",
+        "desempeno": "Interpreta el significado de una medida de posición en una distribución de datos agrupados",
+        "clave": "A"
+      },
+      {
+        "codigo": "P15",
+        "nro": 15,
+        "situacion_titulo": "Masa de paquetes de café",
+        "nocion_matematica": "Medidas de dispersión",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Usa estrategias y procedimientos para recopilar y procesar datos",
+        "desempeno": "Selecciona el procedimiento que permite determinar medidas de dispersión de un conjunto de datos agrupados al resolver un problema",
+        "clave": "B"
+      },
+      {
+        "codigo": "P16",
+        "nro": 16,
+        "situacion_titulo": "Masa de paquetes de café",
+        "nocion_matematica": "Medidas de tendencia central y dispersión",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Sustenta conclusiones o decisiones con base en la información obtenida",
+        "desempeno": "Evalúa afirmaciones referidas a la variación de la media y la desviación estándar ante transformaciones de los datos.",
+        "clave": "A"
+      },
+      {
+        "codigo": "P17",
+        "nro": 17,
+        "situacion_titulo": "Instalación de paneles solares en una institución educativa",
+        "nocion_matematica": "Razones trigonométricas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Selecciona el procedimiento que resuelve un problema referido a la determinación de longitudes mediante razones trigonométricas al resolver un problema",
+        "clave": "C"
+      },
+      {
+        "codigo": "P18",
+        "nro": 18,
+        "situacion_titulo": "Instalación de paneles solares en una institución educativa",
+        "nocion_matematica": "Razones trigonométricas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Selecciona el procedimiento que involucran razones trigonométricas para determinar longitudes al resolver un problema",
+        "clave": "B"
+      },
+      {
+        "codigo": "P19",
+        "nro": 19,
+        "situacion_titulo": "Instalación de paneles solares en una institución educativa",
+        "nocion_matematica": "Razones trigonométricas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Comunica su comprensión sobre las formas y relaciones geométricas",
+        "desempeno": "Establece correspondencias entre las razones trigonométricas y las medidas de los elementos de un triángulo rectángulo en una situación",
+        "clave": "B"
+      },
+      {
+        "codigo": "P20",
+        "nro": 20,
+        "situacion_titulo": "Instalación de paneles solares en una institución educativa",
+        "nocion_matematica": "Relaciones geométricas referidas a un triangulo rectangulo",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones geométricas",
+        "desempeno": "Evalúa afirmaciones referidas al triangulo rectangulo en una situación",
+        "clave": "B"
+      },
+      {
+        "codigo": "P21",
+        "nro": 21,
+        "situacion_titulo": "Instalación de paneles solares en una institución educativa",
+        "nocion_matematica": "Razones trigonométricas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Emplea procedimientos que involucran razones trigonométricas para resolver un problema referido a longitudes en triángulos rectángulos",
+        "clave": "C"
+      },
+      {
+        "codigo": "P22",
+        "nro": 22,
+        "situacion_titulo": "Comparación de alimentos y necesidades nutricionales para la actividad deportiva",
+        "nocion_matematica": "Operaciones con números racionales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre datos referidos a variaciones de magnitudes y las transforma en expresiones numéricas al resolver un problema que involucra números racionales",
+        "clave": "C"
+      },
+      {
+        "codigo": "P23",
+        "nro": 23,
+        "situacion_titulo": "Comparación de alimentos y necesidades nutricionales para la actividad deportiva",
+        "nocion_matematica": "Proporcionalidad y operaciones con números racionales",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Selecciona el procedimiento que resuelve un problema referido a la comparación de variaciones de cantidades con números racionales en una situación",
+        "clave": "B"
+      },
+      {
+        "codigo": "P24",
+        "nro": 24,
+        "situacion_titulo": "Comparación de alimentos y necesidades nutricionales para la actividad deportiva",
+        "nocion_matematica": "Intervalos y desigualdades",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones",
+        "desempeno": "Evalúa afirmaciones referidas a las relaciones de orden entre cantidades representadas mediante intervalos en una situación",
+        "clave": "A"
+      },
+      {
+        "codigo": "P25",
+        "nro": 25,
+        "situacion_titulo": "Organización de sorteos en una feria regional",
+        "nocion_matematica": "Probabilidad de sucesos compuestos",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Representa datos con gráficos y medidas estadísticas o probabilísticas",
+        "desempeno": "Representa las probabilidades de sucesos compuestos mediante diagramas de árbol en una situación aleatoria",
+        "clave": "A"
+      },
+      {
+        "codigo": "P26",
+        "nro": 26,
+        "situacion_titulo": "Organización de sorteos en una feria regional",
+        "nocion_matematica": "Probabilidad condicional",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Comunica la comprensión de los conceptos estadísticos y probabilísticos",
+        "desempeno": "Interpreta información de una tabla referida a la probabilidad condicional de un suceso en una situación aleatoria",
+        "clave": "B"
+      },
+      {
+        "codigo": "P27",
+        "nro": 27,
+        "situacion_titulo": "Organización de sorteos en una feria regional",
+        "nocion_matematica": "Probabilidad de sucesos compuestos",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Usa estrategias y procedimientos para recopilar y procesar datos",
+        "desempeno": "Selecciona el procedimiento que resuelve un problema referido a la probabilidad de sucesos compuestos en experimentos aleatorios sucesivos",
+        "clave": "B"
+      },
+      {
+        "codigo": "P28",
+        "nro": 28,
+        "situacion_titulo": "Organización de sorteos en una feria regional",
+        "nocion_matematica": "Probabilidad de sucesos dependientes",
+        "competencia_id": 10,
+        "competencia_nombre": "Resuelve problemas de gestión de datos e incertidumbre",
+        "capacidad_nombre": "Sustenta conclusiones o decisiones con base en la información obtenida",
+        "desempeno": "Evalúa afirmaciones referidas a las probabilidades de sucesos dependientes en una situación aleatoria",
+        "clave": "B"
+      },
+      {
+        "codigo": "P29",
+        "nro": 29,
+        "situacion_titulo": "Construcción de una piscigranja de truchas",
+        "nocion_matematica": "Homotecia de figuras geométricas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Establece relaciones entre las características y posiciones de figuras geométricas y las representa mediante transformaciones de homotecia en una situación",
+        "clave": "B"
+      },
+      {
+        "codigo": "P30",
+        "nro": 30,
+        "situacion_titulo": "Construcción de una piscigranja de truchas",
+        "nocion_matematica": "Homotecia y perímetro",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Selecciona el procedimiento que resuelve un problema referido al perímetro de figuras geométricas relacionadas por homotecia",
+        "clave": "D"
+      },
+      {
+        "codigo": "P31",
+        "nro": 31,
+        "situacion_titulo": "Ahorro para modernizar una panadería",
+        "nocion_matematica": "Interés compuesto",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Traduce cantidades a expresiones numéricas",
+        "desempeno": "Establece relaciones entre cantidades y condiciones de capitalización y las transforma en expresiones numéricas de interés compuesto al resolver un problema",
+        "clave": "D"
+      },
+      {
+        "codigo": "P32",
+        "nro": 32,
+        "situacion_titulo": "Ahorro para modernizar una panadería",
+        "nocion_matematica": "Interés compuesto",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Comunica su comprensión sobre los números y las operaciones",
+        "desempeno": "Establece correspondencias entre representaciones tabulares y gráficas referidas a la variación de cantidades en una situación de interés compuesto",
+        "clave": "B"
+      },
+      {
+        "codigo": "P33",
+        "nro": 33,
+        "situacion_titulo": "Ahorro para modernizar una panadería",
+        "nocion_matematica": "Interés compuesto",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Usa estrategias y procedimientos de estimación y cálculo",
+        "desempeno": "Emplea procedimientos para determinar cantidades que varían por capitalización compuesta al resolver un problema",
+        "clave": "A"
+      },
+      {
+        "codigo": "P34",
+        "nro": 34,
+        "situacion_titulo": "Ahorro para modernizar una panadería",
+        "nocion_matematica": "Interés compuesto",
+        "competencia_id": 7,
+        "competencia_nombre": "Resuelve problemas de cantidad",
+        "capacidad_nombre": "Argumenta afirmaciones sobre las relaciones numéricas y las operaciones",
+        "desempeno": "Evalúa afirmaciones referidas a las relaciones entre tasas de interés y cantidades obtenidas mediante interés compuesto en una situación",
+        "clave": "D"
+      },
+      {
+        "codigo": "P35",
+        "nro": 35,
+        "situacion_titulo": "Diseño de un jardín ornamental",
+        "nocion_matematica": "Áreas de figuras geométricas curvas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Modela objetos con formas geométricas y sus transformaciones",
+        "desempeno": "Establece relaciones entre las características y los atributos medibles de figuras geométricas compuestas curvas y las representa mediante expresiones de área al resolver un problema",
+        "clave": "A"
+      },
+      {
+        "codigo": "P36",
+        "nro": 36,
+        "situacion_titulo": "Diseño de un jardín ornamental",
+        "nocion_matematica": "Relaciones entre áreas de figuras geométricas curvas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Comunica su comprensión sobre las formas y relaciones geométricas",
+        "desempeno": "Establece correspondencias entre expresiones referidas a las relaciones entre áreas de figuras geométricas",
+        "clave": "B"
+      },
+      {
+        "codigo": "P37",
+        "nro": 37,
+        "situacion_titulo": "Diseño de un jardín ornamental",
+        "nocion_matematica": "Relaciones angulares en figuras geométricas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Usa estrategias y procedimientos para orientarse en el espacio",
+        "desempeno": "Emplea procedimientos que involucran propiedades geométricas para determinar medidas de ángulos al resolver un problema",
+        "clave": "C"
+      },
+      {
+        "codigo": "P38",
+        "nro": 38,
+        "situacion_titulo": "Diseño de un jardín ornamental",
+        "nocion_matematica": "Propiedades de figuras geométricas curvas",
+        "competencia_id": 9,
+        "competencia_nombre": "Resuelve problemas de forma, movimiento y localización",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones geométricas",
+        "desempeno": "Evalúa afirmaciones referidas a propiedades y relaciones entre áreas de figuras circulares en una situación",
+        "clave": "D"
+      },
+      {
+        "codigo": "P39",
+        "nro": 39,
+        "situacion_titulo": "Compra de plantones para un biohuerto",
+        "nocion_matematica": "Sistema de ecuaciones e inecuaciones lineales",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Traduce datos y condiciones a expresiones algebraicas",
+        "desempeno": "Establece relaciones entre datos y condiciones de una situación y las transforma en expresiones algebraicas que representan ecuaciones e inecuaciones lineales",
+        "clave": "D"
+      },
+      {
+        "codigo": "P40",
+        "nro": 40,
+        "situacion_titulo": "Compra de plantones para un biohuerto",
+        "nocion_matematica": "Sistemas de inecuaciones lineales",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Comunica su comprensión sobre las relaciones algebraicas",
+        "desempeno": "Establece correspondencias entre un sistema de inecuaciones lineales y su representación gráfica",
+        "clave": "C"
+      },
+      {
+        "codigo": "P41",
+        "nro": 41,
+        "situacion_titulo": "Compra de plantones para un biohuerto",
+        "nocion_matematica": "Sistemas de inecuaciones lineales",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Usa estrategias y procedimientos para encontrar equivalencias y reglas generales",
+        "desempeno": "Emplea procedimientos al resolver un problema referido a sistemas de inecuaciones lineales",
+        "clave": "C"
+      },
+      {
+        "codigo": "P42",
+        "nro": 42,
+        "situacion_titulo": "Compra de plantones para un biohuerto",
+        "nocion_matematica": "Sistemas de inecuaciones lineales",
+        "competencia_id": 8,
+        "competencia_nombre": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "capacidad_nombre": "Argumenta afirmaciones sobre relaciones de cambio y equivalencia",
+        "desempeno": "Evalúa afirmaciones referidas al conjunto solución y la región factible de un sistema de inecuaciones lineales en una situación",
+        "clave": "C"
+      }
+    ]
+  }
+}

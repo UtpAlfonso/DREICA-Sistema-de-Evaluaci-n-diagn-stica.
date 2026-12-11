@@ -42,6 +42,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [ugel, setUgel] = useState('UGEL ICA');
   const [direccion, setDireccion] = useState('');
   const [msgIe, setMsgIe] = useState<string | null>(null);
+  const [ieDetectada, setIeDetectada] = useState<Institucion | null>(null);
 
   // Nuevo usuario UGEL (separado por modalidad)
   const [nombreUgel, setNombreUgel] = useState('');
@@ -55,6 +56,40 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     api.listarInstituciones().then(setInstituciones);
     api.listarUsuariosAdmin().then(setUsuarios);
   }, []);
+
+  useEffect(() => {
+    const limpio = codigo.replace(/\D/g, '');
+    if (limpio.length !== 7) {
+      setIeDetectada(null);
+      return;
+    }
+    let cancelado = false;
+    api
+      .buscarInstitucion(limpio)
+      .then((inst) => {
+        if (cancelado) return;
+        setIeDetectada(inst);
+        if (inst.nombre) setNombreIe(inst.nombre);
+        if (inst.departamento) setDepartamento(inst.departamento);
+        if (inst.provincia) setProvincia(inst.provincia);
+        if (inst.distrito) setDistrito(inst.distrito);
+        if (inst.ugel) setUgel(inst.ugel);
+        if (inst.gestion) setGestion(inst.gestion);
+        if (
+          inst.modalidad === 'EBA' ||
+          inst.modalidad === 'EBR_PRIMARIA' ||
+          inst.modalidad === 'EBR_SECUNDARIA'
+        ) {
+          setModalidadIe(inst.modalidad);
+        }
+      })
+      .catch(() => {
+        if (!cancelado) setIeDetectada(null);
+      });
+    return () => {
+      cancelado = true;
+    };
+  }, [codigo]);
 
   const handleToggleEscritura = async () => {
     const actualizado = await api.actualizarSistemaConfig({
@@ -204,6 +239,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 placeholder="0912345"
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-xs"
               />
+              {ieDetectada && (
+                <p className="mt-1 text-[11px] font-medium text-emerald-800">
+                  Padrón oficial: <strong>{ieDetectada.nombre}</strong> ({ieDetectada.nivel_modalidad} · {ieDetectada.ugel}
+                  {ieDetectada.estado ? ` · ${ieDetectada.estado}` : ''}).
+                </p>
+              )}
             </div>
             <div>
               <label className="block text-xs font-medium text-slate-700">

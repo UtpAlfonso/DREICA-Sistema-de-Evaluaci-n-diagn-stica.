@@ -121,6 +121,11 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
   const esEba = modEv === 'EBA';
   const esEbrSecundaria = modEv === 'EBR_SECUNDARIA';
   const esEbrPrimaria = modEv === 'EBR_PRIMARIA';
+  const esSecundariaFija =
+    esEbrSecundaria &&
+    (evaluacion.area === 'matematica' || evaluacion.area === 'lectura');
+  const esSecundariaManual =
+    esEbrSecundaria && evaluacion.area === 'escritura';
   const mostrarCompetencias = esEbrSecundaria || esEbrPrimaria || esEba;
   const compArea = useMemo(
     () => filtrarCompetenciasPorModalidad(competencias, evaluacion.area, modEv),
@@ -150,7 +155,7 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
     mapaActual: Evaluacion['mapa_preguntas'],
     compsValidas: Competencia[]
   ): Record<string, AsignacionPreguntaDocente> => {
-    if (!esEbrSecundaria || !mapaActual) return {};
+    if (!esSecundariaManual || !mapaActual) return {};
     const compIds = new Set(compsValidas.map((c) => c.id));
     const limpio: Record<string, AsignacionPreguntaDocente> = {};
     for (const [cod, val] of Object.entries(mapaActual)) {
@@ -180,13 +185,13 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
   }, [evaluacion.id, evaluacion.num_preguntas, evaluacion.area]);
 
   useEffect(() => {
-    if (esEbrSecundaria) {
+    if (esSecundariaManual) {
       setDraftMapa(construirBorradorManual(evaluacion.mapa_preguntas, compArea));
     } else {
       setDraftMapa({});
       setMostrarAsignacionCurricular(false);
     }
-  }, [esEbrSecundaria, evaluacion.id, evaluacion.area, evaluacion.mapa_preguntas, compArea]);
+  }, [esSecundariaManual, evaluacion.id, evaluacion.area, evaluacion.mapa_preguntas, compArea]);
 
   const debounceRef = useRef<number | null>(null);
 
@@ -363,9 +368,10 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
     }
   };
 
-  const asignadasCount = soloLectura
-    ? preguntas.filter((p) => Boolean(p.competencia_id)).length
-    : preguntas.filter((p) => Boolean(draftMapa[p.codigo]?.competencia_id)).length;
+  const asignadasCount =
+    soloLectura || esSecundariaFija
+      ? preguntas.filter((p) => Boolean(p.competencia_id)).length
+      : preguntas.filter((p) => Boolean(draftMapa[p.codigo]?.competencia_id)).length;
 
   const etiquetaCortaComp = (compId?: number) => {
     if (compId === 1) return 'Obt.';
@@ -426,9 +432,9 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
             {esEbrSecundaria && (
               <p className="pt-1 text-[11px] font-medium text-emerald-800">
                 {evaluacion.area === 'matematica'
-                  ? 'Asignación manual (EBR Secundaria): el docente asigna cada pregunta a una de las 4 competencias de Matemática.'
+                  ? `Matriz oficial EBR Secundaria (${evaluacion.grado}): ${preguntas.length} ítems fijos con las 4 competencias de Matemática preestablecidas automáticamente.`
                   : evaluacion.area === 'lectura'
-                  ? 'Asignación manual (EBR Secundaria): el docente asigna cada pregunta a una de las 3 capacidades de Lectura.'
+                  ? `Matriz oficial EBR Secundaria (${evaluacion.grado}): 18 ítems fijos (3 textos × 6 preguntas) · Lee diversos tipos de textos con las 3 capacidades preestablecidas.`
                   : 'Asignación manual (EBR Secundaria): el docente asigna cada criterio a una de las 3 capacidades de Escritura.'}
               </p>
             )}
@@ -518,13 +524,15 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
         <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-4">
             {evaluacion.area === 'matematica' ? (
-              esEba ? (
+              esEba || esEbrSecundaria ? (
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="font-semibold text-slate-700">
                     Cantidad de preguntas evaluadas:
                   </span>
                   <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono font-bold text-emerald-900">
-                    10 ítems fijos (permanente)
+                    {esEba
+                      ? '10 ítems fijos (permanente)'
+                      : `${preguntas.length} ítems fijos (matriz oficial ${evaluacion.grado})`}
                   </span>
                 </div>
               ) : (
@@ -597,10 +605,12 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
                   (✔ · X -)
                 </div>
               </div>
-            ) : esEba ? (
+            ) : esEba || esEbrSecundaria ? (
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono font-bold text-emerald-900">
-                  10 ítems fijos (permanente)
+                  {esEba
+                    ? '10 ítems fijos (permanente)'
+                    : '18 ítems fijos (3 textos × 6 preg.)'}
                 </span>
                 <div className="flex flex-wrap items-center gap-1.5">
                   {generarEstructuraTextosDefault(0, evaluacion.estructura_textos, modEv, evaluacion.grado).map((t) => (
@@ -688,7 +698,9 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
               >
                 <ListChecks className="h-3.5 w-3.5 text-emerald-700" />
                 <span>
-                  {soloLectura
+                  {esSecundariaFija
+                    ? `Matriz oficial (${asignadasCount}/${preguntas.length})`
+                    : soloLectura
                     ? `${etiquetaCurricularCap}s por ítem (${asignadasCount}/${preguntas.length})`
                     : `Asignar ${etiquetaCurricular} (${asignadasCount}/${preguntas.length})`}
                 </span>
@@ -707,7 +719,11 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
             >
               <SlidersHorizontal className="h-3.5 w-3.5 text-emerald-700" />
               <span>
-                {esEba ? 'Rangos de nivel fijos (10 ítems)' : 'Rangos de nivel (MINEDU)'}
+                {esEba
+                  ? 'Rangos de nivel fijos (10 ítems)'
+                  : esSecundariaFija
+                  ? `Rangos de nivel fijos (${preguntas.length} ítems)`
+                  : 'Rangos de nivel (MINEDU)'}
               </span>
             </button>
 
@@ -779,87 +795,131 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
         )}
       </div>
 
-      {/* Asignación manual por el docente (exclusiva de EBR Secundaria) */}
+      {/* Especificación curricular de EBR Secundaria (fija oficial en Lectura/Matemática; manual en Escritura) */}
       {esEbrSecundaria && compArea.length > 0 && mostrarAsignacionCurricular && (
-        <div className="rounded-xl border border-emerald-200 bg-white p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 pb-3">
-            <div>
+        esSecundariaFija ? (
+          <div className="rounded-xl border border-emerald-200 bg-white p-5 space-y-4">
+            <div className="border-b border-emerald-100 pb-3">
               <h3 className="font-display text-sm font-bold text-slate-900">
-                Asignación Manual de {etiquetaCurricularCap}s por Ítem (Docente · EBR Secundaria)
+                Matriz Oficial de Preguntas y {etiquetaCurricularCap}s ({evaluacion.grado} · EBR Secundaria)
               </h3>
               <p className="text-xs text-slate-600">
                 {evaluacion.area === 'matematica'
-                  ? 'Las preguntas no se asignan automáticamente. Seleccione manualmente una de las 4 competencias de Matemática para cada pregunta.'
-                  : evaluacion.area === 'lectura'
-                  ? 'Las preguntas no se asignan automáticamente. Seleccione manualmente una de las 3 capacidades de Lectura para cada pregunta.'
-                  : 'Los criterios no se asignan automáticamente. Seleccione manualmente una de las 3 capacidades de Escritura para cada criterio.'}
+                  ? `Las ${preguntas.length} preguntas quedan fijas con su competencia CNEB, situación y desempeño asignados según la matriz oficial de ${evaluacion.grado}.`
+                  : `Las 18 preguntas (3 textos × 6 ítems) quedan fijas bajo la competencia "Lee diversos tipos de textos escritos en su lengua materna" y su capacidad preestablecida para ${evaluacion.grado}.`}
               </p>
             </div>
-            {!soloLectura && (
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  disabled={guardandoMapa}
-                  onClick={handleGuardarMapaDocente}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
-                >
-                  <Save className="h-3.5 w-3.5" />
-                  <span>
-                    {guardandoMapa ? 'Guardando...' : 'Guardar asignación'}
-                  </span>
-                </button>
-              </div>
-            )}
-          </div>
 
-          {msgMapa && (
-            <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900">
-              <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0" />
-              <span>{msgMapa}</span>
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {preguntas.map((preg) => {
-              const actual = draftMapa[preg.codigo];
-              const compSel = actual?.competencia_id
-                ? String(actual.competencia_id)
-                : '';
-
-              return (
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {preguntas.map((preg) => (
                 <div
                   key={preg.codigo}
-                  className="rounded-lg border border-slate-200 bg-slate-50/80 p-2.5 space-y-1.5 text-xs"
+                  className="rounded-lg border border-slate-200 bg-slate-50/80 p-3 space-y-1 text-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-bold text-emerald-900 shrink-0">
+                    <span className="font-mono font-bold text-emerald-900">
                       {preg.codigo}
                     </span>
-                    <select
-                      aria-label={`${etiquetaCurricularCap} de ${preg.codigo}`}
-                      disabled={soloLectura}
-                      value={compSel}
-                      onChange={(e) =>
-                        handleCambiarCompPreguntaDocente(
-                          preg.codigo,
-                          e.target.value
-                        )
-                      }
-                      className="w-full rounded border border-slate-300 bg-white px-2 py-1 text-[11px] text-slate-800 disabled:bg-slate-100"
-                    >
-                      <option value="">-- Sin asignar --</option>
-                      {compArea.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.nombre}
-                        </option>
-                      ))}
-                    </select>
+                    {preg.clave_respuesta && (
+                      <span className="rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-900">
+                        Clave: {preg.clave_respuesta}
+                      </span>
+                    )}
                   </div>
+                  <div className="font-semibold text-emerald-800">
+                    {preg.competencia_nombre}
+                  </div>
+                  {(preg.texto_titulo || preg.situacion_titulo) && (
+                    <div className="text-[11px] font-medium text-slate-700">
+                      {preg.texto_titulo || preg.situacion_titulo}
+                    </div>
+                  )}
+                  {(preg.enunciado || preg.nocion_matematica) && (
+                    <div className="text-[11px] text-slate-600 line-clamp-2">
+                      {preg.enunciado || preg.nocion_matematica}
+                    </div>
+                  )}
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="rounded-xl border border-emerald-200 bg-white p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 pb-3">
+              <div>
+                <h3 className="font-display text-sm font-bold text-slate-900">
+                  Asignación Manual de {etiquetaCurricularCap}s por Criterio (Docente · EBR Secundaria)
+                </h3>
+                <p className="text-xs text-slate-600">
+                  Seleccione manualmente una de las 3 capacidades de Escritura para cada criterio de la rúbrica.
+                </p>
+              </div>
+              {!soloLectura && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={guardandoMapa}
+                    onClick={handleGuardarMapaDocente}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                  >
+                    <Save className="h-3.5 w-3.5" />
+                    <span>
+                      {guardandoMapa ? 'Guardando...' : 'Guardar asignación'}
+                    </span>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {msgMapa && (
+              <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900">
+                <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0" />
+                <span>{msgMapa}</span>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {preguntas.map((preg) => {
+                const actual = draftMapa[preg.codigo];
+                const compSel = actual?.competencia_id
+                  ? String(actual.competencia_id)
+                  : '';
+
+                return (
+                  <div
+                    key={preg.codigo}
+                    className="rounded-lg border border-slate-200 bg-slate-50/80 p-2.5 space-y-1.5 text-xs"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono font-bold text-emerald-900 shrink-0">
+                        {preg.codigo}
+                      </span>
+                      <select
+                        aria-label={`${etiquetaCurricularCap} de ${preg.codigo}`}
+                        disabled={soloLectura}
+                        value={compSel}
+                        onChange={(e) =>
+                          handleCambiarCompPreguntaDocente(
+                            preg.codigo,
+                            e.target.value
+                          )
+                        }
+                        className="w-full rounded border border-slate-300 bg-white px-2 py-1 text-[11px] text-slate-800 disabled:bg-slate-100"
+                      >
+                        <option value="">-- Sin asignar --</option>
+                        {compArea.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.nombre}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )
       )}
 
       {/* Tabla de matriz */}
@@ -905,7 +965,15 @@ export const MatrizEvaluacion: React.FC<MatrizEvaluacionProps> = ({
                   <th
                     key={preg.codigo}
                     title={
-                      [preg.texto_titulo, preg.competencia_nombre]
+                      [
+                        preg.texto_titulo || preg.situacion_titulo,
+                        preg.competencia_nombre,
+                        preg.capacidad_nombre,
+                        preg.nocion_matematica,
+                        preg.enunciado,
+                        preg.desempeno_texto,
+                        preg.clave_respuesta ? `Clave: ${preg.clave_respuesta}` : '',
+                      ]
                         .filter(Boolean)
                         .join(' · ') || preg.codigo
                     }

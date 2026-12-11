@@ -269,13 +269,13 @@ export const ModalidadSelectorView: React.FC<ModalidadSelectorViewProps> = ({
                             <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-2.5 py-1.5">
                               <Calculator className="mt-0.5 h-3.5 w-3.5 text-emerald-700 shrink-0" />
                               <span>
-                                <strong>Matemática</strong>: 4 competencias (asignación manual docente · ✔ · X -)
+                                <strong>Matemática</strong>: matriz fija oficial (42/43 ítems · 4 competencias · ✔ · X -)
                               </span>
                             </div>
                             <div className="flex items-start gap-2 rounded-lg border border-emerald-100 bg-emerald-50/40 px-2.5 py-1.5">
                               <BookOpen className="mt-0.5 h-3.5 w-3.5 text-emerald-700 shrink-0" />
                               <span>
-                                <strong>Lectura</strong>: 3 capacidades · por textos (asignación manual · ✔ · X -)
+                                <strong>Comunicación (Lectura)</strong>: 18 ítems fijos en 3 textos · 3 capacidades · ✔ · X -
                               </span>
                             </div>
                             <div className="flex items-start gap-2 rounded-lg border border-emerald-100 bg-emerald-50/40 px-2.5 py-1.5">
@@ -313,7 +313,7 @@ export const ModalidadSelectorView: React.FC<ModalidadSelectorViewProps> = ({
           >
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-                Marco Curricular CNEB · EBA y EBR Primaria (automático 10 ítems) · EBR Secundaria (manual)
+                Marco Curricular CNEB · Tablas Oficiales Fijas en EBA, Primaria y Secundaria (Lectura/Matemática)
               </p>
               <h2 className="font-display text-base font-bold text-slate-900">
                 Ver competencias de Matemática (4) y capacidades de Lectura (3) y Escritura (3)
@@ -332,7 +332,7 @@ export const ModalidadSelectorView: React.FC<ModalidadSelectorViewProps> = ({
           {mostrarCurriculoSec && (
             <div className="mt-5 space-y-6 border-t border-emerald-100 pt-5">
               <p className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-xs text-emerald-950">
-                En <strong>EBA Avanzado (1.º a 4.º)</strong> los instrumentos constan de 10 ítems fijos (no modificables): Comunicación evalúa <em>Lee diversos tipos de textos</em> (P1–P9) y <em>Escribe diversos tipos de textos</em> (P10), mientras Matemática asigna automáticamente las 4 competencias CNEB. En <strong>EBR Primaria (2.º, 4.º y 6.º)</strong> las competencias y capacidades también se asignan automáticamente sobre 10 ítems. En <strong>EBR Secundaria (1.º a 5.º)</strong> el docente las selecciona manualmente en cada ficha.
+                En <strong>EBA Avanzado (1.º a 4.º)</strong> y <strong>EBR Primaria (2.º, 4.º y 6.º)</strong> los instrumentos son de 10 ítems fijos con competencias/capacidades preestablecidas. En <strong>EBR Secundaria (1.º a 5.º)</strong>, <strong>Comunicación Lectura</strong> (18 ítems en 3 textos) y <strong>Matemática</strong> (42 ítems en 1.º, 2.º, 4.º y 5.º; 43 en 3.º) ya cuentan con su matriz oficial fija y rangos fijos de logro; únicamente <strong>Escritura</strong> mantiene criterios manuales adaptables.
               </p>
 
               <div>
