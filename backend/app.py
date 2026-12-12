@@ -47,7 +47,12 @@ def create_app():
     app.config.from_object(Config)
     app.url_map.strict_slashes = False
 
-    os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+    try:
+        os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+    except OSError:
+        fallback_upload = '/tmp/uploads_pdf'
+        app.config['UPLOAD_FOLDER'] = fallback_upload
+        os.makedirs(fallback_upload, exist_ok=True)
 
     db.init_app(app)
     jwt.init_app(app)
@@ -78,7 +83,7 @@ def create_app():
             _asegurar_columna_resumen_cache()
             from models import Competencia, Institucion, Usuario
 
-            if Institucion.query.count() < 700:
+            if Institucion.query.count() < 15:
                 from seed_instituciones import importar_csv
 
                 csv_path = os.path.join(
@@ -89,7 +94,7 @@ def create_app():
                 if os.path.exists(csv_path):
                     importar_csv(csv_path)
 
-            if Competencia.query.count() < 12 or Usuario.query.count() < 18:
+            if Competencia.query.count() == 0 or Usuario.query.count() < 18:
                 from seed_competencias import seed_todo
 
                 seed_todo()
