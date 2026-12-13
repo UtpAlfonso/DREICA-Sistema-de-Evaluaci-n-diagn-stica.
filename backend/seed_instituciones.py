@@ -48,6 +48,9 @@ def importar_csv(ruta_csv: str):
     actualizadas = 0
     omitidas = 0
 
+    existentes = {i.codigo_modular: i for i in Institucion.query.all()}
+    nuevas = []
+
     with open(ruta_csv, mode='r', encoding='utf-8-sig') as f:
         reader = csv.DictReader(f)
         for row in reader:
@@ -76,10 +79,11 @@ def importar_csv(ruta_csv: str):
             nombre = (row.get('Nombre de SS.EE.') or row.get('Nombre de IE') or '').strip().upper()
             ugel = (row.get('DRE/UGEL') or row.get('UGEL') or 'UGEL ICA').strip().upper()
 
-            inst = db.session.get(Institucion, codigo)
+            inst = existentes.get(codigo)
             if not inst:
                 inst = Institucion(codigo_modular=codigo)
-                db.session.add(inst)
+                existentes[codigo] = inst
+                nuevas.append(inst)
                 insertadas += 1
             else:
                 actualizadas += 1
@@ -97,6 +101,8 @@ def importar_csv(ruta_csv: str):
             inst.centro_poblado = (row.get('Centro Poblado') or dist).strip().upper()
             inst.codigo_local = (row.get('Código Local') or '').strip()
 
+    if nuevas:
+        db.session.add_all(nuevas)
     db.session.commit()
     print(
         f"Catálogo BD-IIEE procesado -> Insertadas: {insertadas}, "

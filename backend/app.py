@@ -77,27 +77,35 @@ def create_app():
 
     registrar_rutas(app)
 
+    app.config['DB_INIT_ERROR'] = None
     if os.environ.get('AUTO_INIT_DB', 'false').lower() == 'true':
         with app.app_context():
-            db.create_all()
-            _asegurar_columna_resumen_cache()
-            from models import Competencia, Institucion, Usuario
+            try:
+                db.create_all()
+                _asegurar_columna_resumen_cache()
+                from models import Competencia, Institucion, Usuario
 
-            if Institucion.query.count() < 700:
-                from seed_instituciones import importar_csv
+                if Institucion.query.count() < 700:
+                    from seed_instituciones import importar_csv
 
-                csv_path = os.path.join(
-                    os.path.dirname(os.path.abspath(__file__)),
-                    'data',
-                    'instituciones_ica_ejemplo.csv',
+                    csv_path = os.path.join(
+                        os.path.dirname(os.path.abspath(__file__)),
+                        'data',
+                        'instituciones_ica_ejemplo.csv',
+                    )
+                    if os.path.exists(csv_path):
+                        importar_csv(csv_path)
+
+                if Competencia.query.count() < 12 or Usuario.query.count() < 18:
+                    from seed_competencias import seed_todo
+
+                    seed_todo()
+            except Exception as exc:
+                db.session.rollback()
+                app.config['DB_INIT_ERROR'] = (
+                    f'{type(exc).__name__}: {str(exc).splitlines()[0][:220]}'
                 )
-                if os.path.exists(csv_path):
-                    importar_csv(csv_path)
-
-            if Competencia.query.count() < 12 or Usuario.query.count() < 18:
-                from seed_competencias import seed_todo
-
-                seed_todo()
+                app.logger.exception('Error en AUTO_INIT_DB: %s', exc)
     else:
         with app.app_context():
             _asegurar_columna_resumen_cache()
@@ -105,14 +113,14 @@ def create_app():
     @app.get('/api/health')
     def health():
         db_estado = 'ok'
-        db_error = None
+        db_error = app.config.get('DB_INIT_ERROR')
         try:
             db.session.execute(text('SELECT 1'))
             db.session.execute(text('SELECT 1 FROM instituciones LIMIT 1'))
         except Exception as exc:
             db.session.rollback()
             db_estado = 'error'
-            db_error = f'{type(exc).__name__}: {str(exc).splitlines()[0][:200]}'
+            db_error = f'{type(exc).__name__}: {str(exc).splitlines()[0][:220]}'
 
         payload = {
             'status': 'ok',

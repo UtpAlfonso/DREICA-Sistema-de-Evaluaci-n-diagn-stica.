@@ -382,18 +382,22 @@ def seed_todo():
         ),
     ]
 
+    existentes_id = {u.id for u in Usuario.query.all()}
+    existentes_correo = {u.correo for u in Usuario.query.all()}
+    hashes_cache = {}
+
     for uid, nombre, correo, password, rol, modalidad, cod_mod, area, ugel_asig in cuentas:
-        existente = Usuario.query.filter_by(correo=correo).first()
-        if not existente and not db.session.get(Usuario, uid):
-            pw_hash = bcrypt.hashpw(
-                password.encode('utf-8'), bcrypt.gensalt()
-            ).decode('utf-8')
+        if correo not in existentes_correo and uid not in existentes_id:
+            if password not in hashes_cache:
+                hashes_cache[password] = bcrypt.hashpw(
+                    password.encode('utf-8'), bcrypt.gensalt()
+                ).decode('utf-8')
             db.session.add(
                 Usuario(
                     id=uid,
                     nombre=nombre,
                     correo=correo,
-                    password_hash=pw_hash,
+                    password_hash=hashes_cache[password],
                     rol=rol,
                     modalidad=modalidad,
                     codigo_modular=cod_mod,
@@ -401,6 +405,8 @@ def seed_todo():
                     ugel_asignada=ugel_asig,
                 )
             )
+            existentes_id.add(uid)
+            existentes_correo.add(correo)
             print(f"Usuario {rol} ({modalidad or 'ADMIN'}) creado: {correo}")
 
     db.session.commit()
