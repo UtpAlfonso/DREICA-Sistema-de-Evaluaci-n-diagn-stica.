@@ -1,13 +1,29 @@
 import os
 import secrets
+import ssl
+import tempfile
 from datetime import timedelta
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 import certifi
 
 
+def _resolver_ssl_ca_pem():
+    raw_pem = (os.environ.get('DB_SSL_CA_PEM') or '').strip()
+    if not raw_pem:
+        return ''
+    pem_normalizado = raw_pem.replace('\\n', '\n')
+    ca_file = os.path.join(tempfile.gettempdir(), 'ecre_db_ca.pem')
+    with open(ca_file, 'w', encoding='utf-8') as f:
+        f.write(pem_normalizado)
+        if not pem_normalizado.endswith('\n'):
+            f.write('\n')
+    return ca_file
+
+
 def _build_db_config():
-    raw_url = os.environ.get(
-        'DATABASE_URL', 'mysql+pymysql://root:@localhost:3306/ecre_dre_ica'
+    raw_url = (
+        os.environ.get('DATABASE_URL')
+        or 'mysql+pymysql://root:@localhost:3306/ecre_dre_ica'
     ).strip()
     if raw_url.startswith('mysql://'):
         raw_url = 'mysql+pymysql://' + raw_url[len('mysql://') :]
@@ -35,15 +51,33 @@ def _build_db_config():
         'max_overflow': 8,
         'pool_timeout': 20,
     }
+    es_aiven = 'aivencloud.com' in clean_url.lower()
     use_ssl = (
         'tidbcloud.com' in clean_url.lower()
+        or es_aiven
         or os.environ.get('DB_SSL', '').lower() == 'true'
         or bool(os.environ.get('DB_SSL_CA'))
+        or bool(os.environ.get('DB_SSL_CA_PEM'))
         or had_ssl_param
     )
     if use_ssl:
-        ca_path = os.environ.get('DB_SSL_CA') or ssl_ca_param or certifi.where()
-        engine_options['connect_args'] = {'ssl': {'ca': ca_path}}
+        pem_path = _resolver_ssl_ca_pem()
+        env_ca = (os.environ.get('DB_SSL_CA') or '').strip()
+        verify_env = os.environ.get('DB_SSL_VERIFY', '').strip().lower()
+
+        if pem_path:
+            engine_options['connect_args'] = {'ssl': {'ca': pem_path}}
+        elif env_ca and os.path.exists(env_ca):
+            engine_options['connect_args'] = {'ssl': {'ca': env_ca}}
+        elif ssl_ca_param and os.path.exists(ssl_ca_param):
+            engine_options['connect_args'] = {'ssl': {'ca': ssl_ca_param}}
+        elif verify_env == 'false' or (es_aiven and verify_env != 'true'):
+            ctx = ssl.create_default_context()
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+            engine_options['connect_args'] = {'ssl': ctx}
+        else:
+            engine_options['connect_args'] = {'ssl': {'ca': certifi.where()}}
 
     return clean_url, engine_options
 
