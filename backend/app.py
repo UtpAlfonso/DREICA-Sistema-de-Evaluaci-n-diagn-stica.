@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 from flask import Flask, jsonify
 from flask_cors import CORS
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
 _BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
 if _BACKEND_DIR not in sys.path:
@@ -50,9 +51,8 @@ def create_app():
     try:
         os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
     except OSError:
-        fallback_upload = '/tmp/uploads_pdf'
-        app.config['UPLOAD_FOLDER'] = fallback_upload
-        os.makedirs(fallback_upload, exist_ok=True)
+        app.config['UPLOAD_FOLDER'] = '/tmp/uploads_pdf'
+        os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
     db.init_app(app)
     jwt.init_app(app)
@@ -83,7 +83,7 @@ def create_app():
             _asegurar_columna_resumen_cache()
             from models import Competencia, Institucion, Usuario
 
-            if Institucion.query.count() < 15:
+            if Institucion.query.count() < 700:
                 from seed_instituciones import importar_csv
 
                 csv_path = os.path.join(
@@ -94,7 +94,7 @@ def create_app():
                 if os.path.exists(csv_path):
                     importar_csv(csv_path)
 
-            if Competencia.query.count() == 0 or Usuario.query.count() < 18:
+            if Competencia.query.count() < 12 or Usuario.query.count() < 18:
                 from seed_competencias import seed_todo
 
                 seed_todo()
@@ -104,10 +104,36 @@ def create_app():
 
     @app.get('/api/health')
     def health():
-        return jsonify({
+        db_estado = 'ok'
+        db_error = None
+        try:
+            db.session.execute(text('SELECT 1'))
+            db.session.execute(text('SELECT 1 FROM instituciones LIMIT 1'))
+        except Exception as exc:
+            db.session.rollback()
+            db_estado = 'error'
+            db_error = f'{type(exc).__name__}: {str(exc).splitlines()[0][:200]}'
+
+        payload = {
             'status': 'ok',
-            'servicio': 'ECRE Diagnóstica 2026 – DRE Ica (EBA · Primaria · Secundaria)',
-        })
+            'servicio': 'ECRE Cierre 2026 – DRE Ica (EBA · Primaria · Secundaria)',
+            'db': db_estado,
+        }
+        if db_error:
+            payload['db_error'] = db_error
+        return jsonify(payload)
+
+    @app.errorhandler(SQLAlchemyError)
+    def error_base_datos(err):
+        db.session.rollback()
+        app.logger.exception('Error de base de datos en API: %s', err)
+        return (
+            jsonify({
+                'error': 'Error de conexión o esquema en la base de datos. Verifique DATABASE_URL, DB_SSL=true y AUTO_INIT_DB=true.',
+                'detalle': f'{type(err).__name__}: {str(err).splitlines()[0][:200]}',
+            }),
+            500,
+        )
 
     @app.errorhandler(413)
     def archivo_muy_grande(_err):
